@@ -6,7 +6,7 @@
 **Host Environment:** macOS (Darwin arm64), Python 3.11.14, Docker Compose 27.x  
 **Primary Database:** PostgreSQL 16 Alpine (`wingman-postgres`, containerized)  
 **LLM Target:** Google Gemini 3.5 Flash-Lite (`gemini-3.5-flash-lite`, Free Tier API)  
-**Raw Benchmark Artifacts Directory:** [`benchmarks/results/`](file:///Users/dheerajalamuri/Documents/Wingman%20AI/benchmarks/results/)
+**Raw Benchmark Artifacts Directory:** [`benchmarks/results/`](../benchmarks/results/)
 
 ---
 
@@ -35,7 +35,7 @@ This report provides a formal **Benchmark Validity Audit** of the performance cl
 - **Corrected Results:**
   - **Single-Shot Gemini Accuracy:** **83.33% (5/6)**
   - **Single-Shot Gemini Latency:** **Mean = 1,794.3 ms | p50 = 1,341.7 ms | p95 = 3,139.8 ms**
-  - **Raw Output:** Captured verified diagnostic reasoning text from `gemini-3.5-flash-lite` in [`benchmarks/results/ai_baselines_audited.json`](file:///Users/dheerajalamuri/Documents/Wingman%20AI/benchmarks/results/ai_baselines_audited.json).
+  - **Raw Output:** Captured verified diagnostic reasoning text from `gemini-3.5-flash-lite` in [`benchmarks/results/ai_baselines_audited.json`](../benchmarks/results/ai_baselines_audited.json).
 
 ---
 
@@ -172,14 +172,14 @@ To prevent technical embarrassment or failure in senior engineering interviews, 
 ## 5. Raw Artifact Verification Manifest
 
 All claims and metrics in this report are verifiable via local artifacts on disk:
-- **ML Anomaly & Classifier Baseline:** [`benchmarks/results/ml_benchmark_baseline.json`](file:///Users/dheerajalamuri/Documents/Wingman%20AI/benchmarks/results/ml_benchmark_baseline.json)
-- **ML Anomaly & Classifier Optimized:** [`benchmarks/results/ml_benchmark_optimized.json`](file:///Users/dheerajalamuri/Documents/Wingman%20AI/benchmarks/results/ml_benchmark_optimized.json)
-- **ML Summary Comparison CSV:** [`benchmarks/results/ml_benchmark_comparison.csv`](file:///Users/dheerajalamuri/Documents/Wingman%20AI/benchmarks/results/ml_benchmark_comparison.csv)
-- **Audited AI Baselines (Live Gemini + Rule Engine):** [`benchmarks/results/ai_baselines_audited.json`](file:///Users/dheerajalamuri/Documents/Wingman%20AI/benchmarks/results/ai_baselines_audited.json)
-- **LangGraph 16-Node Investigation Results:** [`benchmarks/results/ai_benchmark_optimized.json`](file:///Users/dheerajalamuri/Documents/Wingman%20AI/benchmarks/results/ai_benchmark_optimized.json)
-- **AI Summary Comparison CSV:** [`benchmarks/results/ai_benchmark_comparison.csv`](file:///Users/dheerajalamuri/Documents/Wingman%20AI/benchmarks/results/ai_benchmark_comparison.csv)
-- **Expanded Backend Load Test (15,000 requests):** [`benchmarks/results/backend_benchmark_optimized.json`](file:///Users/dheerajalamuri/Documents/Wingman%20AI/benchmarks/results/backend_benchmark_optimized.json)
-- **Backend Summary Comparison CSV:** [`benchmarks/results/backend_benchmark_comparison.csv`](file:///Users/dheerajalamuri/Documents/Wingman%20AI/benchmarks/results/backend_benchmark_comparison.csv)
-- **Remediation 30-Trial Baseline & Optimized:** [`benchmarks/results/remediation_benchmark_baseline.json`](file:///Users/dheerajalamuri/Documents/Wingman%20AI/benchmarks/results/remediation_benchmark_baseline.json), [`benchmarks/results/remediation_benchmark_optimized.json`](file:///Users/dheerajalamuri/Documents/Wingman%20AI/benchmarks/results/remediation_benchmark_optimized.json)
-- **Remediation Summary Comparison CSV:** [`benchmarks/results/remediation_benchmark_comparison.csv`](file:///Users/dheerajalamuri/Documents/Wingman%20AI/benchmarks/results/remediation_benchmark_comparison.csv)
-- **Infrastructure & PostgreSQL Latency Benchmarks:** [`benchmarks/results/infra_benchmark_baseline.json`](file:///Users/dheerajalamuri/Documents/Wingman%20AI/benchmarks/results/infra_benchmark_baseline.json)
+- **ML Anomaly & Classifier Baseline:** [`benchmarks/results/ml_benchmark_baseline.json`](../benchmarks/results/ml_benchmark_baseline.json)
+- **ML Anomaly & Classifier Optimized:** [`benchmarks/results/ml_benchmark_optimized.json`](../benchmarks/results/ml_benchmark_optimized.json)
+- **ML Summary Comparison CSV:** [`benchmarks/results/ml_benchmark_comparison.csv`](../benchmarks/results/ml_benchmark_comparison.csv)
+- **Audited AI Baselines (Live Gemini + Rule Engine):** [`benchmarks/results/ai_baselines_audited.json`](../benchmarks/results/ai_baselines_audited.json)
+- **LangGraph 16-Node Investigation Results:** [`benchmarks/results/ai_benchmark_optimized.json`](../benchmarks/results/ai_benchmark_optimized.json)
+- **AI Summary Comparison CSV:** [`benchmarks/results/ai_benchmark_comparison.csv`](../benchmarks/results/ai_benchmark_comparison.csv)
+- **Expanded Backend Load Test (15,000 requests):** [`benchmarks/results/backend_benchmark_optimized.json`](../benchmarks/results/backend_benchmark_optimized.json)
+- **Backend Summary Comparison CSV:** [`benchmarks/results/backend_benchmark_comparison.csv`](../benchmarks/results/backend_benchmark_comparison.csv)
+- **Remediation 30-Trial Baseline & Optimized:** [`benchmarks/results/remediation_benchmark_baseline.json`](../benchmarks/results/remediation_benchmark_baseline.json), [`benchmarks/results/remediation_benchmark_optimized.json`](../benchmarks/results/remediation_benchmark_optimized.json)
+- **Remediation Summary Comparison CSV:** [`benchmarks/results/remediation_benchmark_comparison.csv`](../benchmarks/results/remediation_benchmark_comparison.csv)
+- **Infrastructure & PostgreSQL Latency Benchmarks:** [`benchmarks/results/infra_benchmark_baseline.json`](../benchmarks/results/infra_benchmark_baseline.json)

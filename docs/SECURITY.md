@@ -30,8 +30,8 @@ The following endpoints require administrative authentication in production mode
 ## 2. Secrets Management & API Key Protection
 
 1. **Frontend Isolation:** The Google Gemini API key (`GEMINI_API_KEY`) and database credentials are strictly server-side environment variables. They are never compiled into the Vite frontend bundle, never rendered in HTML, and never exposed in public API responses.
-2. **Git Hygiene:** Local configuration files (`.env`, `.env.local`), database files (`*.db`, `*.sqlite3`), and logs are strictly ignored via [`.gitignore`](file:///Users/dheerajalamuri/Documents/Wingman%20AI/.gitignore).
-3. **Template Sanitization:** [`.env.example`](file:///Users/dheerajalamuri/Documents/Wingman%20AI/.env.example) contains placeholder tokens only with zero hardcoded credentials.
+2. **Git Hygiene:** Local configuration files (`.env`, `.env.local`), database files (`*.db`, `*.sqlite3`), and logs are strictly ignored via [`.gitignore`](../.gitignore).
+3. **Template Sanitization:** [`.env.example`](../.env.example) contains placeholder tokens only with zero hardcoded credentials.
 
 ---
 

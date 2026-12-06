@@ -3,7 +3,7 @@
 > **Your AI-powered production incident investigator.**  
 > *Machine learning detects WHAT is going wrong. The investigation agent determines WHY it is happening. Closed-loop remediation and evaluation ensure the system recovers reliably.*
 
-[![CI](https://github.com/dheerajalamuri/wingman-ai/actions/workflows/ci.yml/badge.svg)](https://github.com/dheerajalamuri/wingman-ai)
+[![CI](https://github.com/solitarybear/wingman-ai/actions/workflows/ci.yml/badge.svg)](https://github.com/solitarybear/wingman-ai)
 [![Python 3.11](https://img.shields.io/badge/Python-3.11-blue.svg)](https://www.python.org/)
 [![FastAPI](https://img.shields.io/badge/FastAPI-0.110+-green.svg)](https://fastapi.tiangolo.com/)
 [![React 19](https://img.shields.io/badge/React-19.0-blue.svg)](https://react.dev/)
@@ -130,7 +130,7 @@ All metrics below represent **empirically measured values** captured during stan
 
 1. **Clone the Repository**:
    ```bash
-   git clone https://github.com/dheerajalamuri/wingman-ai.git
+   git clone https://github.com/solitarybear/wingman-ai.git
    cd wingman-ai
    ```
 
