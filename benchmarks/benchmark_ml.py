@@ -47,7 +47,9 @@ def prepare_datasets(random_seed: int = 42) -> Tuple[np.ndarray, np.ndarray, np.
 
 def benchmark_anomaly_detection(X_train, y_train, X_val, y_val, X_test, y_test, test_records, if_threshold=0.52, calibrate=False) -> Dict[str, Any]:
     """
-    Compares Isolation Forest against 3-Sigma Z-Score and Static Threshold baselines.
+    Compares learned novelty detectors (Isolation Forest, Mahalanobis) against per-service
+    deviation rules and static thresholds. Window-level; see
+    ml/evaluation/simulator_detection_eval.py for the operational (per-scan) evaluation.
     """
     y_true_binary = (y_test > 0).astype(int)
 
@@ -64,36 +66,35 @@ def benchmark_anomaly_detection(X_train, y_train, X_val, y_val, X_test, y_test, 
         y_pred_static.append(1 if is_alert else 0)
     y_pred_static = np.array(y_pred_static)
 
-    # 2. Baseline: 3-Sigma Z-Score Statistical Anomaly Detector
-    # Feature index 12 is 'latency_baseline_zscore'
+    # 2. Baseline: per-service deviation rules on the service-relative features
+    #    (indices follow ml.features.extractor.FEATURE_NAMES v2).
     y_pred_zscore = []
     for vec in X_test:
-        z_score = abs(vec[12]) if len(vec) > 12 else 0.0
-        # Alert if latency z-score > 3.0 or extreme CPU/memory/connections
         is_z_anomaly = (
-            z_score > 3.0
-            or vec[0] > 90.0  # cpu
-            or vec[7] > 85.0  # db_connections
-            or vec[8] > 3000.0  # queue_depth
+            vec[6] > 1.1          # p95 more than ~3x the service's own baseline
+            or vec[0] > 90.0      # cpu
+            or vec[8] > 85.0      # db_connections
+            or vec[10] > 4.0      # queue depth ~50x the service's baseline
         )
         y_pred_zscore.append(1 if is_z_anomaly else 0)
     y_pred_zscore = np.array(y_pred_zscore)
 
-    # 3. Isolation Forest (Unsupervised)
-    detector = AnomalyDetector()
-    detector.threshold = if_threshold
-    detector.train(X_train[y_train == 0])  # Train on clean normal baseline data
-    if calibrate:
-        detector.calibrate_threshold(X_val, y_val)
-
-    y_pred_if = []
-    latencies = []
-    for vec in X_test:
-        t0 = time.perf_counter()
-        res = detector.predict_anomaly(vec)
-        latencies.append((time.perf_counter() - t0) * 1000.0)
-        y_pred_if.append(1 if res["is_anomaly"] else 0)
-    y_pred_if = np.array(y_pred_if)
+    # 3. Learned novelty detectors, fitted on healthy windows only, threshold calibrated
+    #    on validation (or fixed at ``if_threshold`` when calibrate=False).
+    learned = {}
+    for method in ("isolation_forest", "mahalanobis"):
+        detector = AnomalyDetector(method=method)
+        detector.threshold = if_threshold
+        detector.train(X_train[y_train == 0])
+        if calibrate:
+            detector.calibrate_threshold(X_val, y_val)
+        preds, latencies = [], []
+        for vec in X_test:
+            t0 = time.perf_counter()
+            res = detector.predict_anomaly(vec)
+            latencies.append((time.perf_counter() - t0) * 1000.0)
+            preds.append(1 if res["is_anomaly"] else 0)
+        learned[method] = (np.array(preds), latencies, detector.threshold)
 
     def calc_metrics(y_true, y_pred):
         cm = confusion_matrix(y_true, y_pred)
@@ -120,15 +121,18 @@ def benchmark_anomaly_detection(X_train, y_train, X_val, y_val, X_test, y_test, 
     return {
         "static_threshold": calc_metrics(y_true_binary, y_pred_static),
         "zscore_detector": calc_metrics(y_true_binary, y_pred_zscore),
-        "isolation_forest": {
-            **calc_metrics(y_true_binary, y_pred_if),
-            "threshold": if_threshold,
-            "inference_latency_ms": {
-                "mean": round(float(np.mean(latencies)), 4),
-                "p50": round(float(np.percentile(latencies, 50)), 4),
-                "p95": round(float(np.percentile(latencies, 95)), 4),
-                "p99": round(float(np.percentile(latencies, 99)), 4),
-            },
+        **{
+            method: {
+                **calc_metrics(y_true_binary, preds),
+                "threshold": th,
+                "inference_latency_ms": {
+                    "mean": round(float(np.mean(lat)), 4),
+                    "p50": round(float(np.percentile(lat, 50)), 4),
+                    "p95": round(float(np.percentile(lat, 95)), 4),
+                    "p99": round(float(np.percentile(lat, 99)), 4),
+                },
+            }
+            for method, (preds, lat, th) in learned.items()
         },
     }
 

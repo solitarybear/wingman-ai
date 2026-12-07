@@ -35,7 +35,7 @@ async def run_payment_timeout_scenario():
     await asyncio.sleep(3.0)
 
     # 3. Detect anomalies
-    print("\n[STEP 2] Running Isolation Forest anomaly detector...")
+    print("\n[STEP 2] Running telemetry anomaly detector...")
     anomalies = correlation_engine.scan_for_anomalies()
     print(f"Detected {len(anomalies)} anomalies across mesh.")
     assert len(anomalies) > 0

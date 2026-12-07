@@ -243,7 +243,7 @@ async def detect_incidents() -> Dict[str, Any]:
             {
                 "id": f"ev-{uuid.uuid4().hex[:6]}",
                 "event_type": "ALERT_TRIGGERED",
-                "description": f"Isolation Forest anomaly detected on {correlated['primary_service_id']} (score: {correlated['anomalies'][0]['anomaly_score']})",
+                "description": f"Anomaly detected on {correlated['primary_service_id']} (score: {correlated['anomalies'][0]['anomaly_score']}, {correlated['detection_source']})",
                 "created_at": correlated["detected_at"]
             },
             {

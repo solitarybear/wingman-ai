@@ -19,7 +19,7 @@
 In distributed microservice architectures, an isolated infrastructure failure (e.g. database connection starvation or downstream provider latency) quickly causes cascading 5xx errors and timeout storms across upstream dependencies. On-call engineers often spend 30–60 minutes manually stitching together disparate metrics, log traces, and runbooks to identify the primary failure point.
 
 **Wingman AI** is an autonomous production reliability platform that:
-1. **Detects Anomalies Deterministically**: Uses an unsupervised Isolation Forest and multi-class LightGBM classifier over a 16-dimensional telemetry feature vector.
+1. **Detects Anomalies Against Each Service's Own Baseline**: A novelty detector (Mahalanobis distance, fitted on healthy telemetry only) scores 16 service-relative features, and a calibrated LightGBM classifier names the fault. Held-out evaluation on the simulator: **0% false incidents on healthy scans and 100% correct root-cause service** (previously 100% and 27%), see [§4.2](#42-detection--classification-evaluation).
 2. **Autonomously Investigates Root Cause**: Executes a 16-node state-machine agent using **LangGraph** and **Google Gemini 3.5 Flash-Lite**, fetching multi-modal diagnostic evidence (metrics, logs, traces, runbooks, deployments) via the **Model Context Protocol (MCP)**.
 3. **Grounds Diagnosis in Operational Knowledge**: Hybrid retrieval (BM25 + `BAAI/bge-small-en-v1.5` dense vectors in **pgvector**, fused with Reciprocal Rank Fusion, optional cross-encoder rerank) over a 56-document knowledge base of runbooks, postmortems and error-code references. Queries are built from the incident's own logs and metrics, so retrieval gives an independent second opinion to the classifier. Evaluated on a labelled set and end-to-end, see [§4.1](#41-hybrid-rag-evaluation).
 4. **Recommends & Verifies Remediation**: Proposes targeted, whitelisted remediation actions (e.g. connection pool reset, rollback, service restart), enforces **Human-in-the-Loop approval**, and verifies closed-loop recovery against live telemetry.
@@ -53,8 +53,8 @@ flowchart TD
 
     subgraph ML["Machine Learning Pipeline"]
         FEAT["16-Dim Feature Extractor"]
-        IF["Isolation Forest (Anomaly Detection)<br/>97.56% Recall, 0% FPR"]
-        LGBM["LightGBM (Fault Classifier)<br/>1.0000 Macro-F1 (Synthetic)"]
+        IF["Novelty Detector (Mahalanobis)<br/>per-service baselines, 0% false incidents"]
+        LGBM["LightGBM (Fault Classifier)<br/>top-label calibrated confidence"]
     end
 
     subgraph Agent["Agentic Investigation Engine (LangGraph)"]
@@ -100,7 +100,7 @@ flowchart TD
 | **Frontend** | React 19, TypeScript, Vite, Tailwind CSS, Recharts, Lucide Icons |
 | **Backend API** | FastAPI, Uvicorn, Python 3.11, Pydantic v2, Starlette |
 | **Database & ORM** | PostgreSQL 16 + pgvector (HNSW, cosine), SQLAlchemy 2 (asyncpg), psycopg 3, Alembic |
-| **Machine Learning** | Scikit-learn (Isolation Forest), LightGBM, NumPy, Pandas, Joblib |
+| **Machine Learning** | scikit-learn (Ledoit-Wolf Mahalanobis novelty detection; Isolation Forest kept as a baseline; isotonic calibration), LightGBM, NumPy, Pandas, Joblib |
 | **AI & Agent Workflow** | LangGraph, Google GenAI SDK (`gemini-3.5-flash-lite`), MCP Server |
 | **Retrieval (RAG)** | `rank_bm25`, Hugging Face `BAAI/bge-small-en-v1.5` + `ms-marco-MiniLM-L-6-v2` cross-encoder, run as ONNX via fastembed / onnxruntime (no PyTorch), Reciprocal Rank Fusion |
 | **Container & CI** | Docker Compose v2, Nginx 1.31 Alpine, GitHub Actions CI |
@@ -113,8 +113,9 @@ All metrics below represent **empirically measured values** captured during stan
 
 | Pillar | Measured Metric | Baseline | Optimized | Verification Summary |
 | :--- | :--- | :---: | :---: | :--- |
-| **ML Anomaly Detection** | **Recall** on held-out test split | 90.89% | **97.56%** | **+6.67% improvement** via 16-feature calibration |
-| **ML Anomaly Detection** | **False Positive Rate** | 0.00% | **0.00%** | Zero false alarms on normal baseline split |
+| **Incident Detection** | **Healthy scans raising a false incident** (simulator, held-out seeds) | 100% | **0%** | Per-service baselines + Mahalanobis detector, see [§4.2](#42-detection--classification-evaluation) |
+| **Incident Detection** | **Root-cause service correct** | 27.1% | **100%** | Dependency-DAG root selection (was set-order dependent) |
+| **Incident Diagnosis** | **Final category after investigation** (classifier + retrieval) | — | **100%** | 140 held-out fault trials; 100% also at fault intensity 0.1–0.3 |
 | **ML Inference Latency** | **p50 Latency** per feature vector | 3.06 ms | **3.07 ms** | Real-time scoring suitable for 5s telemetry windows |
 | **AI Investigation** | **Root-Cause Accuracy** | 83.33% | **83.33%** | Evaluated across 30 repeated fault trials |
 | **AI Evidence Grounding** | **Evidence Items Gathered** | 0.0 | **5.0 items** | Metrics, logs, traces, topology, runbooks |
@@ -152,6 +153,33 @@ CI re-runs the labelled evaluation on every push and fails if MRR or Recall@3 dr
 
 ```bash
 PYTHONPATH=. python -m benchmarks.benchmark_retrieval --trials 10 --seed-offset 10000 --ablations
+```
+
+### 4.2 Detection & classification evaluation
+
+The original anomaly numbers (97.6% recall, 0% FPR) were measured on the same
+hand-written synthetic distribution the models were trained on. Scored on the
+simulator's own telemetry, the way the backend runs, every healthy scan opened a false
+incident. Full analysis: [`docs/DETECTION_EVALUATION.md`](docs/DETECTION_EVALUATION.md).
+
+| Held-out seeds (70 healthy + 140 fault trials) | Before | After |
+| :--- | ---: | ---: |
+| Healthy trials raising a false incident | 100% | **0%** |
+| Fault trials with false alarms on other services | 98.6% | **0%** |
+| Root-cause service correct (default / other target) | 27.1% / 28.6% | **100% / 100%** |
+| Incident fully correct, service + category | 15.7% / 21.4% | 81.4% / 87.1% |
+| Agent's final diagnosis (classifier + retrieval) | — | **100% / 100%** |
+
+What changed: training data generated by the simulator's own metric function;
+service-relative features against learned per-service baselines; a Mahalanobis
+detector instead of Isolation Forest (which cannot isolate out-of-range values when
+trained on healthy data only: 8% recall); top-label calibrated classifier confidence;
+deterministic root-service selection; and the agent hands faults that are identical in
+metrics (downstream outage vs bad deploy, calibrated confidence ~0.5) to log-based
+retrieval.
+
+```bash
+PYTHONPATH=. python -m ml.evaluation.simulator_detection_eval --trials 10 --seed-offset 20000 --with-agent
 ```
 
 ---
@@ -199,7 +227,7 @@ PYTHONPATH=. python -m benchmarks.benchmark_retrieval --trials 10 --seed-offset 
    cd ..
    ```
 
-6. **Run Automated Test Suite (52 Tests; the pgvector test runs when `PGVECTOR_TEST_DSN` is set)**:
+6. **Run Automated Test Suite (71 Tests; the pgvector test runs when `PGVECTOR_TEST_DSN` is set)**:
    ```bash
    DATABASE_URL="sqlite+aiosqlite:///./test_isolated.db" PYTHONPATH=. pytest tests/ backend/tests/ ml/tests/ agent/tests/
    rm -f test_isolated.db
@@ -279,6 +307,7 @@ For detailed security guidelines, see [`docs/SECURITY.md`](docs/SECURITY.md).
 
 - **In-Process Telemetry Simulator**: Current microservice topology is generated by an in-process discrete-event simulator rather than a live multi-node Kubernetes cluster.
 - **Deterministic Service Topology**: Currently models 6 core microservices; enterprise scaling to 100+ services will require dynamic topology discovery via eBPF or service mesh APIs (Istio / Linkerd).
+- **Detection realism**: simulator telemetry has bounded noise and fault signatures that are deterministic given intensity, so detection is easy once per-service baselines are right. Real telemetry needs seasonality-aware baselines; a fault's deploy history is not yet a feature because the deployment tool returns placeholder data.
 - **Retrieval evaluation scale**: the corpus and the labelled set were written for this project (by the same author, labels fixed before any run). 64 queries is enough to rank retrievers end-to-end but not to separate them on the labelled set alone; real postmortems and on-call queries would make the evaluation stronger.
 - **Public LLM API Quotas**: Google Gemini Free Tier limits requests to 15 RPM. Production enterprise deployments should use Vertex AI or dedicated LLM endpoints with auto-scaling quotas.
 

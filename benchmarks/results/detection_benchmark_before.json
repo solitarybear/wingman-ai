@@ -1,0 +1,272 @@
+{
+  "healthy": {
+    "trials": 70,
+    "false_alarm_trial_rate": 1.0,
+    "false_incident_rate": 1.0,
+    "service_false_positive_rate": {
+      "api-gateway": 0.9429,
+      "user-service": 0.7,
+      "product-service": 0.3286,
+      "checkout-service": 0.1286,
+      "payment-service": 0.9429,
+      "order-service": 0.9429
+    }
+  },
+  "fault_default_target": {
+    "trials": 70,
+    "detection_rate": 1.0,
+    "trials_with_collateral_fp": 0.9857,
+    "mean_collateral_fp_services": 3.229,
+    "primary_service_accuracy": 0.2714,
+    "category_accuracy": 0.6857,
+    "incident_fully_correct": 0.1571,
+    "classifier_trusted_rate": 0.8286,
+    "accuracy_when_trusted": 0.7759,
+    "accuracy_when_not_trusted": 0.25,
+    "agent_category_accuracy": null,
+    "by_fault": {
+      "db_pool_exhaustion": {
+        "detection": 1.0,
+        "category": 1.0,
+        "mean_confidence": 0.865,
+        "agent_category": null,
+        "primary": 0.1,
+        "labels": {
+          "DB_POOL_EXHAUSTION": 10
+        }
+      },
+      "cpu_saturation": {
+        "detection": 1.0,
+        "category": 1.0,
+        "mean_confidence": 0.999,
+        "agent_category": null,
+        "primary": 0.2,
+        "labels": {
+          "CPU_SATURATION": 10
+        }
+      },
+      "memory_pressure": {
+        "detection": 1.0,
+        "category": 1.0,
+        "mean_confidence": 1.0,
+        "agent_category": null,
+        "primary": 0.0,
+        "labels": {
+          "MEMORY_PRESSURE": 10
+        }
+      },
+      "downstream_latency": {
+        "detection": 1.0,
+        "category": 0.0,
+        "mean_confidence": 0.77,
+        "agent_category": null,
+        "primary": 0.4,
+        "labels": {
+          "NORMAL": 10
+        }
+      },
+      "downstream_failure": {
+        "detection": 1.0,
+        "category": 0.0,
+        "mean_confidence": 0.393,
+        "agent_category": null,
+        "primary": 0.2,
+        "labels": {
+          "DEPLOYMENT_REGRESSION": 10
+        }
+      },
+      "queue_backlog": {
+        "detection": 1.0,
+        "category": 1.0,
+        "mean_confidence": 1.0,
+        "agent_category": null,
+        "primary": 0.0,
+        "labels": {
+          "QUEUE_BACKLOG": 10
+        }
+      },
+      "bad_deployment": {
+        "detection": 1.0,
+        "category": 0.8,
+        "mean_confidence": 0.989,
+        "agent_category": null,
+        "primary": 1.0,
+        "labels": {
+          "DEPLOYMENT_REGRESSION": 8,
+          "NORMAL": 2
+        }
+      }
+    },
+    "confusion": [
+      {
+        "truth": "CPU_SATURATION",
+        "predicted": "CPU_SATURATION",
+        "n": 10
+      },
+      {
+        "truth": "DB_POOL_EXHAUSTION",
+        "predicted": "DB_POOL_EXHAUSTION",
+        "n": 10
+      },
+      {
+        "truth": "DEPLOYMENT_REGRESSION",
+        "predicted": "DEPLOYMENT_REGRESSION",
+        "n": 8
+      },
+      {
+        "truth": "DEPLOYMENT_REGRESSION",
+        "predicted": "NORMAL",
+        "n": 2
+      },
+      {
+        "truth": "DOWNSTREAM_API_FAILURE",
+        "predicted": "DEPLOYMENT_REGRESSION",
+        "n": 10
+      },
+      {
+        "truth": "DOWNSTREAM_API_FAILURE",
+        "predicted": "NORMAL",
+        "n": 10
+      },
+      {
+        "truth": "MEMORY_PRESSURE",
+        "predicted": "MEMORY_PRESSURE",
+        "n": 10
+      },
+      {
+        "truth": "QUEUE_BACKLOG",
+        "predicted": "QUEUE_BACKLOG",
+        "n": 10
+      }
+    ]
+  },
+  "fault_other_target": {
+    "trials": 70,
+    "detection_rate": 1.0,
+    "trials_with_collateral_fp": 1.0,
+    "mean_collateral_fp_services": 3.229,
+    "primary_service_accuracy": 0.2857,
+    "category_accuracy": 0.6714,
+    "incident_fully_correct": 0.2143,
+    "classifier_trusted_rate": 0.7714,
+    "accuracy_when_trusted": 0.7778,
+    "accuracy_when_not_trusted": 0.3125,
+    "agent_category_accuracy": null,
+    "by_fault": {
+      "db_pool_exhaustion": {
+        "detection": 1.0,
+        "category": 1.0,
+        "mean_confidence": 0.952,
+        "agent_category": null,
+        "primary": 0.5,
+        "labels": {
+          "DB_POOL_EXHAUSTION": 10
+        }
+      },
+      "cpu_saturation": {
+        "detection": 1.0,
+        "category": 1.0,
+        "mean_confidence": 0.999,
+        "agent_category": null,
+        "primary": 0.0,
+        "labels": {
+          "CPU_SATURATION": 10
+        }
+      },
+      "memory_pressure": {
+        "detection": 1.0,
+        "category": 1.0,
+        "mean_confidence": 0.999,
+        "agent_category": null,
+        "primary": 0.2,
+        "labels": {
+          "MEMORY_PRESSURE": 10
+        }
+      },
+      "downstream_latency": {
+        "detection": 1.0,
+        "category": 0.0,
+        "mean_confidence": 0.604,
+        "agent_category": null,
+        "primary": 0.1,
+        "labels": {
+          "NORMAL": 10
+        }
+      },
+      "downstream_failure": {
+        "detection": 1.0,
+        "category": 0.0,
+        "mean_confidence": 0.668,
+        "agent_category": null,
+        "primary": 0.4,
+        "labels": {
+          "DEPLOYMENT_REGRESSION": 9,
+          "NORMAL": 1
+        }
+      },
+      "queue_backlog": {
+        "detection": 1.0,
+        "category": 1.0,
+        "mean_confidence": 1.0,
+        "agent_category": null,
+        "primary": 0.5,
+        "labels": {
+          "QUEUE_BACKLOG": 10
+        }
+      },
+      "bad_deployment": {
+        "detection": 1.0,
+        "category": 0.7,
+        "mean_confidence": 0.675,
+        "agent_category": null,
+        "primary": 0.3,
+        "labels": {
+          "NORMAL": 3,
+          "DEPLOYMENT_REGRESSION": 7
+        }
+      }
+    },
+    "confusion": [
+      {
+        "truth": "CPU_SATURATION",
+        "predicted": "CPU_SATURATION",
+        "n": 10
+      },
+      {
+        "truth": "DB_POOL_EXHAUSTION",
+        "predicted": "DB_POOL_EXHAUSTION",
+        "n": 10
+      },
+      {
+        "truth": "DEPLOYMENT_REGRESSION",
+        "predicted": "DEPLOYMENT_REGRESSION",
+        "n": 7
+      },
+      {
+        "truth": "DEPLOYMENT_REGRESSION",
+        "predicted": "NORMAL",
+        "n": 3
+      },
+      {
+        "truth": "DOWNSTREAM_API_FAILURE",
+        "predicted": "DEPLOYMENT_REGRESSION",
+        "n": 9
+      },
+      {
+        "truth": "DOWNSTREAM_API_FAILURE",
+        "predicted": "NORMAL",
+        "n": 11
+      },
+      {
+        "truth": "MEMORY_PRESSURE",
+        "predicted": "MEMORY_PRESSURE",
+        "n": 10
+      },
+      {
+        "truth": "QUEUE_BACKLOG",
+        "predicted": "QUEUE_BACKLOG",
+        "n": 10
+      }
+    ]
+  }
+}

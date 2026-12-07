@@ -122,11 +122,26 @@ class ServiceMesh:
         "user_auth": ("api-gateway", "user-service"),
     }
 
+    # Error-type faults are written by the request flow of the service they were
+    # designed for (e.g. pool exhaustion by order-service's DB call). Injected on any
+    # other service, the metrics degraded but nothing was logged, which no real
+    # failure does; those combinations now log through the side channel instead.
+    _NATIVE_ERROR_FAULT_SERVICE = {
+        "db_pool_exhaustion": "order-service",
+        "memory_pressure": "product-service",
+        "downstream_failure": "payment-service",
+        "bad_deployment": "user-service",
+    }
+
     def _emit_side_logs(self, req_type: str, trace_id: str):
         touched = self._REQUEST_SERVICES.get(req_type, ())
         for fault in fault_engine.get_active_faults():
-            if fault.fault_type not in self._LATENCY_ONLY_FAULTS or fault.target_service_id not in touched:
+            if fault.target_service_id not in touched:
                 continue
+            latency_only = fault.fault_type in self._LATENCY_ONLY_FAULTS
+            off_native = self._NATIVE_ERROR_FAULT_SERVICE.get(fault.fault_type, fault.target_service_id) != fault.target_service_id
+            if not (latency_only or off_native):
+                continue  # logged by the service's own request flow
             if random.random() < 0.6 * fault.intensity:
                 level, err_type, msg = sample_fault_log(fault.fault_type)
                 self._record_log(fault.target_service_id, level, msg, trace_id, err_type)
@@ -424,65 +439,74 @@ class ServiceMesh:
         now_epoch = time.time()
         iso_time = datetime.now(timezone.utc).isoformat()
 
-        for service_id, baseline in self.SERVICE_BASELINES.items():
+        for service_id in self.SERVICE_BASELINES:
             active_fault = fault_engine.get_fault_for_service(service_id)
+            point = self.compute_metric_point(service_id, active_fault, self._target_rps, now_epoch, iso_time)
+            telemetry_buffer.record_metric(point)
 
-            cpu = baseline["cpu"] + random.uniform(-2.0, 2.0)
-            mem = baseline["memory"] + random.uniform(-1.0, 1.0)
-            req_rate = self._target_rps * random.uniform(0.9, 1.1)
-            err_rate = random.uniform(0.001, 0.005)
-            p50 = baseline["latency_p50"] + random.uniform(-2.0, 2.0)
-            p95 = baseline["latency_p95"] + random.uniform(-3.0, 3.0)
-            p99 = baseline["latency_p99"] + random.uniform(-5.0, 5.0)
-            db_conn = baseline["db_conn"] + random.uniform(-2.0, 2.0)
-            queue = baseline["queue"] + random.uniform(-1.0, 1.0)
-            timeout_rate = 0.0
+    @classmethod
+    def compute_metric_point(cls, service_id: str, active_fault, target_rps: float, now_epoch: float, iso_time: str) -> ServiceMetricPoint:
+        """One 5-second metric window for one service (pure apart from the global RNG).
 
-            if active_fault:
-                intensity = active_fault.intensity
-                if active_fault.fault_type == "db_pool_exhaustion":
-                    db_conn = 98.0 + random.uniform(0.0, 2.0)
-                    err_rate = 0.65 * intensity
-                    p95 = 2800.0 * intensity
-                    p99 = 3500.0 * intensity
-                    timeout_rate = 0.45 * intensity
-                elif active_fault.fault_type == "cpu_saturation":
-                    cpu = 95.0 + random.uniform(0.0, 4.5)
-                    p95 = 1400.0 * intensity
-                    p99 = 2200.0 * intensity
-                elif active_fault.fault_type == "memory_pressure":
-                    mem = 94.0 + random.uniform(0.0, 5.0)
-                    p95 = 1100.0 * intensity
-                    err_rate = 0.25 * intensity
-                elif active_fault.fault_type == "downstream_latency":
-                    p50 = 1800.0 * intensity
-                    p95 = 3800.0 * intensity
-                    p99 = 4500.0 * intensity
-                    timeout_rate = 0.35 * intensity
-                elif active_fault.fault_type == "downstream_failure":
-                    err_rate = 0.85 * intensity
-                elif active_fault.fault_type == "queue_backlog":
-                    queue = 12500.0 * intensity
-                    p95 = 950.0 * intensity
-                elif active_fault.fault_type == "bad_deployment":
-                    err_rate = 0.90 * intensity
+        Shared by the live collector and by ML training-data generation, so the models
+        are trained on exactly the telemetry they will score.
+        """
+        baseline = cls.SERVICE_BASELINES[service_id]
+        cpu = baseline["cpu"] + random.uniform(-2.0, 2.0)
+        mem = baseline["memory"] + random.uniform(-1.0, 1.0)
+        req_rate = target_rps * random.uniform(0.9, 1.1)
+        err_rate = random.uniform(0.001, 0.005)
+        p50 = baseline["latency_p50"] + random.uniform(-2.0, 2.0)
+        p95 = baseline["latency_p95"] + random.uniform(-3.0, 3.0)
+        p99 = baseline["latency_p99"] + random.uniform(-5.0, 5.0)
+        db_conn = baseline["db_conn"] + random.uniform(-2.0, 2.0)
+        queue = baseline["queue"] + random.uniform(-1.0, 1.0)
+        timeout_rate = 0.0
 
-            metric_point = ServiceMetricPoint(
-                timestamp=iso_time,
-                epoch=now_epoch,
-                service_id=service_id,
-                cpu_utilization=round(max(1.0, min(100.0, cpu)), 2),
-                memory_utilization=round(max(1.0, min(100.0, mem)), 2),
-                request_rate=round(req_rate, 2),
-                error_rate=round(max(0.0, min(1.0, err_rate)), 4),
-                latency_p50=round(max(1.0, p50), 2),
-                latency_p95=round(max(2.0, p95), 2),
-                latency_p99=round(max(5.0, p99), 2),
-                db_connections=round(max(0.0, min(100.0, db_conn)), 2),
-                queue_depth=round(max(0.0, queue), 2),
-                timeout_rate=round(max(0.0, min(1.0, timeout_rate)), 4),
-            )
-            telemetry_buffer.record_metric(metric_point)
+        if active_fault:
+            intensity = active_fault.intensity
+            if active_fault.fault_type == "db_pool_exhaustion":
+                db_conn = 98.0 + random.uniform(0.0, 2.0)
+                err_rate = 0.65 * intensity
+                p95 = 2800.0 * intensity
+                p99 = 3500.0 * intensity
+                timeout_rate = 0.45 * intensity
+            elif active_fault.fault_type == "cpu_saturation":
+                cpu = 95.0 + random.uniform(0.0, 4.5)
+                p95 = 1400.0 * intensity
+                p99 = 2200.0 * intensity
+            elif active_fault.fault_type == "memory_pressure":
+                mem = 94.0 + random.uniform(0.0, 5.0)
+                p95 = 1100.0 * intensity
+                err_rate = 0.25 * intensity
+            elif active_fault.fault_type == "downstream_latency":
+                p50 = 1800.0 * intensity
+                p95 = 3800.0 * intensity
+                p99 = 4500.0 * intensity
+                timeout_rate = 0.35 * intensity
+            elif active_fault.fault_type == "downstream_failure":
+                err_rate = 0.85 * intensity
+            elif active_fault.fault_type == "queue_backlog":
+                queue = 12500.0 * intensity
+                p95 = 950.0 * intensity
+            elif active_fault.fault_type == "bad_deployment":
+                err_rate = 0.90 * intensity
+
+        return ServiceMetricPoint(
+            timestamp=iso_time,
+            epoch=now_epoch,
+            service_id=service_id,
+            cpu_utilization=round(max(1.0, min(100.0, cpu)), 2),
+            memory_utilization=round(max(1.0, min(100.0, mem)), 2),
+            request_rate=round(req_rate, 2),
+            error_rate=round(max(0.0, min(1.0, err_rate)), 4),
+            latency_p50=round(max(1.0, p50), 2),
+            latency_p95=round(max(2.0, p95), 2),
+            latency_p99=round(max(5.0, p99), 2),
+            db_connections=round(max(0.0, min(100.0, db_conn)), 2),
+            queue_depth=round(max(0.0, queue), 2),
+            timeout_rate=round(max(0.0, min(1.0, timeout_rate)), 4),
+        )
 
     async def _metric_collector_loop(self):
         while self._running:

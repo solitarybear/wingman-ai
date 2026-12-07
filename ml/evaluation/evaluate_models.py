@@ -21,7 +21,7 @@ def evaluate_models():
 
     if os.path.exists(anomaly_path):
         anomaly_model = AnomalyDetector(anomaly_path)
-        print(f"[EVAL] Loaded Isolation Forest from {anomaly_path}")
+        print(f"[EVAL] Loaded anomaly detector ({anomaly_model.method}) from {anomaly_path}")
     else:
         print("[EVAL] Artifact not found, running inline train...")
         from ml.training.train_anomaly import train_anomaly_model
@@ -57,7 +57,7 @@ def evaluate_models():
         y_pred_threshold.append(1 if is_alert else 0)
     y_pred_threshold = np.array(y_pred_threshold)
 
-    # 2. Isolation Forest Unsupervised Anomaly Detector
+    # 2. Learned anomaly detector (key kept as "isolation_forest" for API compatibility)
     y_pred_if = []
     if_scores = []
     for vec in X_test:
@@ -92,7 +92,7 @@ def evaluate_models():
     p_if = precision_score(y_true_binary, y_pred_if, zero_division=0)
     r_if = recall_score(y_true_binary, y_pred_if, zero_division=0)
     f1_if = f1_score(y_true_binary, y_pred_if, zero_division=0)
-    print(f"{'Isolation Forest (Ours)':<30} | {p_if:<10.4f} | {r_if:<10.4f} | {f1_if:<10.4f}")
+    print(f"{'Learned detector (' + anomaly_model.method + ')':<30} | {p_if:<10.4f} | {r_if:<10.4f} | {f1_if:<10.4f}")
 
     # Compute multi-class classification metrics
     print("\n" + "-" * 70)

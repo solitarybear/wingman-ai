@@ -81,12 +81,14 @@ export const ModelIntelligencePage: React.FC = () => {
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-            {/* Model 1: Isolation Forest */}
+            {/* Model 1: anomaly detector (API key: isolation_forest) */}
             <div className="space-y-3">
               <div className="flex items-center justify-between">
                 <div>
-                  <h3 className="text-xs font-semibold text-text-primary">1. Isolation Forest (Unsupervised)</h3>
-                  <span className="text-[10px] font-mono text-text-muted">Target: Fleet-wide Anomaly Detection</span>
+                  <h3 className="text-xs font-semibold text-text-primary">
+                    1. Anomaly Detector ({iso?.method === 'isolation_forest' ? 'Isolation Forest' : 'Mahalanobis'}, unsupervised)
+                  </h3>
+                  <span className="text-[10px] font-mono text-text-muted">Target: per-service deviation from learned healthy baseline</span>
                 </div>
                 <span className="text-[10px] font-mono px-2 py-0.5 rounded-sm text-status-sage bg-status-sage/10 border border-status-sage/20 uppercase">
                   Version {iso?.version || 'v1.0.0'}
@@ -117,15 +119,15 @@ export const ModelIntelligencePage: React.FC = () => {
               <div className="text-[11px] font-mono space-y-1 text-text-muted pt-1">
                 <div className="flex justify-between">
                   <span>Score Threshold:</span>
-                  <span className="text-text-primary">0.5200 (Normalized [0, 1])</span>
+                  <span className="text-text-primary">{(iso?.calibrated_threshold ?? 0).toFixed(4)} (calibrated, window FPR &le; 0.05%)</span>
                 </div>
                 <div className="flex justify-between">
-                  <span>Contamination:</span>
-                  <span className="text-text-primary">0.0300 (FPR &lt; 3%)</span>
+                  <span>Trained On:</span>
+                  <span className="text-text-primary">Healthy simulator telemetry only</span>
                 </div>
                 <div className="flex justify-between">
                   <span>Feature Dimensions:</span>
-                  <span className="text-text-primary">13-dim Standardized</span>
+                  <span className="text-text-primary">{iso?.features_count ?? 16}-dim, service-relative</span>
                 </div>
               </div>
             </div>

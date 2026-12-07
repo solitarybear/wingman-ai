@@ -49,7 +49,7 @@ async def lifespan(app: FastAPI):
 
     if os.path.exists(anomaly_path):
         anomaly_detector.load(anomaly_path)
-        logger.info(f"Loaded Isolation Forest model (v{anomaly_detector.version}, threshold={anomaly_detector.threshold})")
+        logger.info(f"Loaded anomaly detector ({anomaly_detector.method}, v{anomaly_detector.version}, threshold={anomaly_detector.threshold})")
 
     if os.path.exists(classifier_path):
         incident_classifier.load(classifier_path)

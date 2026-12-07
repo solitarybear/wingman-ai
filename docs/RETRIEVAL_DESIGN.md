@@ -53,8 +53,9 @@ evidence query, retrieves the top 5 chunks, and records the retrieval vote.
 * Without Gemini, the deterministic path cites the matching chunk and uses retrieval to
   pick latency-vs-outage wording, which the classifier cannot tell apart (it has one
   `DOWNSTREAM_API_FAILURE` class).
-* If the classifier is below 0.6 confidence or says `UNKNOWN`, the retrieval vote decides
-  the category; if both disagree, the retrieval reading is kept as hypothesis #2.
+* If the classifier's calibrated confidence is below 0.85 or it says `UNKNOWN`, the retrieval vote decides
+  the category (threshold chosen on dev seeds, see [`DETECTION_EVALUATION.md`](DETECTION_EVALUATION.md));
+  if both disagree, the retrieval reading is kept as hypothesis #2.
 
 ## 4. Evaluation method
 

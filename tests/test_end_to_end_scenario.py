@@ -40,8 +40,8 @@ async def run_end_to_end_scenario():
     # Wait for telemetry to register fault degradation
     await asyncio.sleep(3.0)
 
-    # 3. Anomaly Scan (Isolation Forest)
-    print("\n[STEP 3] Running telemetry anomaly scan via Isolation Forest...")
+    # 3. Anomaly Scan (learned detector)
+    print("\n[STEP 3] Running telemetry anomaly scan (service-relative detector)...")
     anomalies = correlation_engine.scan_for_anomalies()
     assert len(anomalies) > 0, "Expected at least one anomaly signal to be detected"
     print(f"[STEP 3 OK] Detected {len(anomalies)} anomalous services. Anomaly score: {anomalies[0]['anomaly_score']:.4f}")

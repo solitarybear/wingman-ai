@@ -227,7 +227,7 @@ async def get_system_diagnostics() -> Dict[str, Any]:
                 {
                     "name": "ML Inference Engine",
                     "status": "HEALTHY" if ml_ready else "DEGRADED",
-                    "details": "Isolation Forest + LightGBM 7-Class Classifier loaded",
+                    "details": "Anomaly detector + LightGBM 7-class classifier loaded",
                 },
                 {
                     "name": "Service Mesh Telemetry Loop",

@@ -14,12 +14,16 @@ async def get_models_overview() -> Dict[str, Any]:
     return {
         "status": "success",
         "data": {
+            # Key kept as "isolation_forest" for API compatibility; the default method is now
+            # Mahalanobis distance (see ml/anomaly_detection/isolation_forest.py).
             "isolation_forest": {
-                "name": "Isolation Forest Anomaly Detector",
-                "type": "Unsupervised Ensembling",
+                "name": "Telemetry Anomaly Detector",
+                "type": "Novelty detection on healthy telemetry"
+                + (" (Mahalanobis, Ledoit-Wolf covariance)" if anomaly_detector.method == "mahalanobis" else " (Isolation Forest)"),
+                "method": anomaly_detector.method,
+                "feature_set": anomaly_detector.feature_set,
                 "version": anomaly_detector.version,
                 "status": "LOADED" if anomaly_detector.model is not None else "READY",
-                "contamination": 0.03,
                 "calibrated_threshold": anomaly_detector.threshold,
                 "features_count": len(anomaly_detector.feature_names),
                 "features": anomaly_detector.feature_names,
@@ -77,7 +81,7 @@ async def trigger_training() -> Dict[str, Any]:
 
     return {
         "status": "success",
-        "message": "Retrained Isolation Forest and LightGBM models successfully",
+        "message": "Retrained anomaly detector and LightGBM classifier on simulator telemetry",
         "data": {
             "anomaly_version": anomaly_model.version,
             "classifier_version": classifier_model.version,

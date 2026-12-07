@@ -26,7 +26,36 @@ FAULT_TO_CATEGORY = {
     "queue_backlog": "QUEUE_BACKLOG",
     "bad_deployment": "DEPLOYMENT_REGRESSION",
 }
-CLASSIFIER_TRUST_THRESHOLD = 0.6
+# The classifier's confidence is top-label calibrated on held-out runs, so this reads
+# "trust it when it is right >= 85% of the time". Below that the retrieval vote over
+# log + metric evidence is the more reliable source (dev-seed sweep: any value in
+# 0.80-0.95 was best; see docs/DETECTION_EVALUATION.md).
+CLASSIFIER_TRUST_THRESHOLD = 0.85
+
+
+def resolve_category(state) -> Dict[str, Any]:
+    """Combine the ML classifier with the retrieval vote into one fault category.
+
+    The classifier decides when it is confident (>= CLASSIFIER_TRUST_THRESHOLD and not
+    UNKNOWN/NORMAL). Otherwise the retrieval vote over log/metric evidence decides; this
+    is what resolves faults that are indistinguishable from metrics alone (a downstream
+    outage and a bad deploy both look like "errors up, latency normal").
+    """
+    diag = (state.retrieval or {}).get("diagnosis") or {}
+    rag_fault = diag.get("fault_type")
+    rag_category = FAULT_TO_CATEGORY.get(rag_fault or "")
+    category = state.predicted_category
+    trusted = category not in ("UNKNOWN", "NORMAL") and state.ml_confidence >= CLASSIFIER_TRUST_THRESHOLD
+    agreement = (rag_category == category) if (rag_category and trusted) else None
+    if trusted:
+        source = "classifier and knowledge retrieval agree" if agreement else (
+            "classifier; knowledge retrieval suggests an alternative" if agreement is False else "classifier")
+    elif rag_category:
+        category, source = rag_category, "knowledge retrieval (classifier below confidence threshold)"
+    else:
+        source = "classifier (low confidence, no retrieval signal)"
+    return {"category": category, "source": source, "trusted": trusted, "agreement": agreement,
+            "rag_fault": rag_fault, "rag_category": rag_category, "diag": diag}
 RETRIEVAL_TOP_K = 5
 
 
@@ -285,16 +314,11 @@ FORMAT YOUR JSON RESPONSE EXACTLY AS:
     if not hypotheses:
         primary = state.primary_service_id
         ev_ids = state.evidence_ids[:2]
-        diag = state.retrieval.get("diagnosis", {}) if state.retrieval else {}
-        rag_fault = diag.get("fault_type")
-        rag_category = FAULT_TO_CATEGORY.get(rag_fault or "")
-        category = state.predicted_category
-        classifier_trusted = category not in ("UNKNOWN", "NORMAL") and state.ml_confidence >= CLASSIFIER_TRUST_THRESHOLD
-        # Agreement is only meaningful when the classifier made a trusted call of its own.
-        agreement = (rag_category == category) if (rag_category and classifier_trusted) else None
-        if not classifier_trusted and rag_category:
-            logger.info(f"Classifier not trusted ({category}, {state.ml_confidence}); using retrieval diagnosis {rag_fault}")
-            category = rag_category
+        resolved = resolve_category(state)
+        diag, rag_fault = resolved["diag"], resolved["rag_fault"]
+        category, classifier_trusted, agreement = resolved["category"], resolved["trusted"], resolved["agreement"]
+        if not classifier_trusted and resolved["rag_category"]:
+            logger.info(f"Classifier not trusted ({state.predicted_category}, {state.ml_confidence}); using retrieval diagnosis {rag_fault}")
 
         if category == "DB_POOL_EXHAUSTION":
             root_cause = f"PostgreSQL database connection pool exhaustion on {primary}"
@@ -326,7 +350,7 @@ FORMAT YOUR JSON RESPONSE EXACTLY AS:
             remediation = f"Drain or shed the backlog and scale consumers for {primary}; throttle producers if depth keeps rising."
         else:
             root_cause = f"Telemetry anomaly detected on {primary}"
-            explanation = f"Isolation Forest identified significant deviation from service baseline."
+            explanation = "The anomaly detector found a significant deviation from this service's learned baseline."
             remediation = f"Restart {primary} and verify telemetry recovery."
 
         top_hit = state.retrieved_runbooks[0] if state.retrieved_runbooks else None
@@ -369,15 +393,7 @@ FORMAT YOUR JSON RESPONSE EXACTLY AS:
                     recommended_remediation="Follow the cited runbook's diagnosis steps before acting.",
                 )
             )
-        if agreement:
-            source = "classifier and knowledge retrieval agree"
-        elif agreement is False and classifier_trusted:
-            source = "classifier; knowledge retrieval suggests an alternative"
-        elif not classifier_trusted and rag_category:
-            source = "knowledge retrieval (classifier below confidence threshold)"
-        else:
-            source = "classifier"
-        summary = f"Automated root-cause analysis identified {category} on {primary} ({source})."
+        summary = f"Automated root-cause analysis identified {category} on {primary} ({resolved['source']})."
 
     return {
         "hypotheses": hypotheses,
@@ -420,10 +436,8 @@ def node_hypothesis_ranking(state: InvestigationStateDict) -> Dict[str, Any]:
 def node_remediation_recommendation(state: InvestigationStateDict) -> Dict[str, Any]:
     """Node 13: Remediation Recommendation — Synthesizes safe remediation proposal."""
     top_hyp = state.hypotheses[0] if state.hypotheses else None
-    category = state.predicted_category
-    rag_category = FAULT_TO_CATEGORY.get((state.retrieval.get("diagnosis") or {}).get("fault_type") or "")
-    if (category in ("UNKNOWN", "NORMAL") or state.ml_confidence < CLASSIFIER_TRUST_THRESHOLD) and rag_category:
-        category = rag_category
+    resolved = resolve_category(state)
+    category = resolved["category"]
     # Action per category, consistent with the knowledge-base runbooks (RB-DB-001,
     # RB-DEPLOY-001, RB-API-001 / RB-PAY-002, RB-QUEUE-001, RB-CPU-001 / RB-MEM-001).
     action_type = {
@@ -444,6 +458,8 @@ def node_remediation_recommendation(state: InvestigationStateDict) -> Dict[str, 
     }
     return {
         "remediation_proposal": proposal,
+        "diagnosed_category": category,
+        "diagnosis_source": resolved["source"],
         "current_node": "REMEDIATION_RECOMMENDATION",
     }
 

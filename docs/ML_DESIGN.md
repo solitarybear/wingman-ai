@@ -13,46 +13,55 @@ Telemetry Window (15s - 60s)
 
 ---
 
-## 1. Feature Engineering Specification
+## 1. Feature Engineering Specification (v2, service-relative)
 
-For each service $s$ at sliding window $t$ (e.g., 30-second window, sampled every 5 seconds), the pipeline generates a standardized feature vector:
+> Revised after the operational evaluation in [`DETECTION_EVALUATION.md`](DETECTION_EVALUATION.md):
+> the v1 raw features compared every service with one fleet-wide "normal" and made
+> healthy services look anomalous.
 
-| Feature Name | Metric Definition | Mathematical / Statistical Transform |
-|--------------|-------------------|---------------------------------------|
-| `cpu_utilization` | CPU percentage (0–100%) | Instantaneous mean over window |
-| `memory_utilization` | Memory percentage (0–100%) | Instantaneous mean over window |
-| `request_rate` | Requests per second (RPS) | Window mean |
-| `error_rate` | Ratio of 5xx errors to total requests | $N_{5xx} / (N_{total} + \epsilon)$ |
-| `latency_p50` | Median response time (ms) | 50th percentile of response durations |
-| `latency_p95` | 95th percentile response time (ms) | 95th percentile |
-| `latency_p99` | 99th percentile response time (ms) | 99th percentile |
-| `db_connection_utilization` | Active DB connections / Pool size | Ratio [0.0, 1.0] |
-| `timeout_rate` | Client/gateway timeout occurrences | $N_{timeouts} / (N_{total} + \epsilon)$ |
-| `queue_depth` | Message / task backlog count | Instantaneous gauge mean |
-| `cpu_rolling_mean_ratio` | Ratio of current CPU to 10-window rolling mean | $x_{cpu} / (\mu_{cpu, 10} + \epsilon)$ |
-| `error_rate_delta` | First-order rate of change in error rate | $(err_t - err_{t-1}) / \Delta t$ |
-| `latency_baseline_zscore` | Normalized deviation from 24h service baseline | $(p95_t - \mu_{baseline}) / (\sigma_{baseline} + \epsilon)$ |
+For each service window (sampled every 5 s), `ml/features/extractor.py` builds 16
+features relative to that service's **learned healthy baseline** (per-service medians,
+`ml/artifacts/service_baselines.json`). History is the windows *before* the scored one,
+identically at training and serving time. Request rate is deliberately excluded: traffic
+level is set by the operator and is not a fault signal.
+
+| Feature | Definition |
+|---------|-----------|
+| `cpu_utilization`, `memory_utilization`, `db_connections` | Absolute %, because saturation is absolute |
+| `cpu_delta_vs_baseline`, `memory_delta_vs_baseline`, `db_connections_delta_vs_baseline` | value − service baseline |
+| `error_rate`, `timeout_rate` | Fractions (healthy ≈ 0) |
+| `latency_p50/p95/p99_log_ratio` | $\log((x+1)/(b+1))$ against the service baseline $b$ |
+| `queue_depth_log_ratio` | same, for queue depth |
+| `latency_dispersion_ratio` | p95 / p50 (CPU contention widens it, slow dependencies shift p50) |
+| `error_rate_delta` | error rate − previous window |
+| `latency_p95_onset_log_ratio` | p95 against the mean of the previous 5 windows |
+| `saturation_max` | max(cpu, memory, db) / 100 |
+
+**Training data** comes from `ServiceMesh.compute_metric_point`, the same function the
+live collector runs, with faults injected on randomly chosen services.
 
 ---
 
-## 2. Model 1: Unsupervised Anomaly Detection (Isolation Forest)
-- **Algorithm**: `sklearn.ensemble.IsolationForest`
-- **Training Set**: Telemetry vectors collected during normal traffic conditions (free of fault injection).
-- **Hyperparameters**:
-  - `n_estimators`: 150
-  - `max_samples`: "auto"
-  - `contamination`: 0.03 (calibrated to restrict false alert rate to < 1 per 24 hours under normal variance)
-  - `random_state`: 42
-- **Scoring**:
-  Raw anomaly score $s \in [-1, 1]$. We normalize this to a strictly defined Anomaly Index $\in [0, 1]$ where higher means more anomalous:
-  $$\text{Anomaly Score} = \frac{1 - \text{decision\_function}(X)}{2}$$
-  A sample is flagged as anomalous when the Anomaly Score exceeds the tuned threshold $\theta_{anomaly} \approx 0.65$.
-- **Explainability**: Features with highest deviation from the normal training distribution are extracted as `abnormal_features`.
+## 2. Model 1: Unsupervised Anomaly Detection (Mahalanobis; Isolation Forest baseline)
+- **Algorithm**: Mahalanobis distance under a Ledoit-Wolf shrunk covariance of standardised
+  healthy feature vectors (`method="mahalanobis"`, default). `IsolationForest` remains
+  available as `method="isolation_forest"`.
+- **Why not Isolation Forest**: trained on healthy data only, a value far outside the
+  training range is routed with the most extreme healthy point and never isolated; it
+  reached 8% recall at a usable threshold on simulator telemetry vs 100% for Mahalanobis.
+- **Training set**: healthy windows only. Features that never move while healthy get a
+  minimum scale (1e-3) so a first timeout still registers.
+- **Scoring**: $d$ = Mahalanobis distance; anomaly score $= d / (d + d_{ref})$ with $d_{ref}$
+  the 99.9th percentile of healthy training distances (score 0.5 there).
+- **Threshold**: chosen on a separate validation draw for the highest recall at a
+  per-window FPR ≤ 0.05% (the backend scores ~72 windows a minute); currently 0.735.
+- **Explainability**: the three most deviating features are reported as the raw metric
+  an operator recognises (`latency_p95 = 3420`), not the internal log-ratio.
 
 ---
 
 ## 3. Model 2: Supervised Fault Classification (LightGBM)
-- **Algorithm**: `lightgbm.LGBMClassifier`
+- **Algorithm**: `lightgbm.LGBMClassifier` (class-balanced) with **top-label isotonic calibration** fitted on held-out runs (60/20/20 split by run). For windows the detector flagged, `NORMAL` is excluded and probabilities renormalised; the calibrated confidence is what the agent compares with its 0.85 trust threshold.
 - **Classes**:
   0. `NORMAL`
   1. `DB_POOL_EXHAUSTION`

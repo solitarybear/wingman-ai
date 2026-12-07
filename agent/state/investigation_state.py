@@ -66,6 +66,9 @@ class InvestigationStateDict(BaseModel):
     # Hybrid RAG: evidence-derived query, retrieval mode actually used, and the
     # retrieval-grounded fault vote (independent of the ML classifier).
     retrieval: Dict[str, Any] = {}
+    # Final fault category after combining the classifier with the retrieval vote.
+    diagnosed_category: Optional[str] = None
+    diagnosis_source: Optional[str] = None
     evidence_ids: List[str] = []
     prefetched_diagnostics: Optional[Dict[str, Any]] = None
 

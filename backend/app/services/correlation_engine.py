@@ -38,26 +38,42 @@ class IncidentCorrelationEngine:
     and constructs evidence-grounded incident candidates.
     """
 
-    def __init__(self, correlation_window_seconds: int = 180):
+    def __init__(self, correlation_window_seconds: int = 180, detector=None, classifier=None):
         self.correlation_window = correlation_window_seconds
         self._active_incident_cache: Dict[str, Dict[str, Any]] = {}
+        # Injectable for offline evaluation; default to the process-wide loaded models.
+        self.detector = detector or anomaly_detector
+        self.classifier = classifier or incident_classifier
+
+    def _service_vector(self, service_id: str, metric_pt: Optional[Dict[str, Any]] = None):
+        # History = the windows *before* the scored one, as in training; including the
+        # current point made error_rate_delta always 0 at serving time.
+        points = telemetry_buffer.get_service_metrics(service_id, limit=11)
+        if metric_pt is None:
+            metric_pt = points[-1] if points else {}
+        history = points[:-1] if points and points[-1].get("epoch") == metric_pt.get("epoch") else points[-10:]
+        return metric_pt, feature_extractor.extract_vector(metric_pt, history)
+
+    def classify_service(self, service_id: str) -> Dict[str, Any]:
+        _, vector = self._service_vector(service_id)
+        return self.classifier.predict(vector, exclude_normal=True)
 
     def scan_for_anomalies(self) -> List[Dict[str, Any]]:
         """
-        Scans all monitored services for telemetry anomalies using Isolation Forest.
+        Scans all monitored services for telemetry anomalies with the learned detector
+        (each service scored against its own healthy baseline).
         Returns a list of detected anomalous service signals with abnormal features.
         """
         detected_anomalies = []
         latest_metrics = telemetry_buffer.get_all_latest_metrics()
 
         for service_id, metric_pt in latest_metrics.items():
-            history = telemetry_buffer.get_service_metrics(service_id, limit=10)
-            vector = feature_extractor.extract_vector(metric_pt, history)
+            _, vector = self._service_vector(service_id, metric_pt)
 
-            res = anomaly_detector.predict_anomaly(vector)
+            res = self.detector.predict_anomaly(vector, raw_point=metric_pt)
             if res["is_anomaly"]:
-                # Run supervised classifier to predict category
-                class_res = incident_classifier.predict(vector)
+                # Which fault does this anomaly look like? (never NORMAL: the detector already fired)
+                class_res = self.classifier.predict(vector, exclude_normal=True)
 
                 detected_anomalies.append({
                     "service_id": service_id,
@@ -88,18 +104,19 @@ class IncidentCorrelationEngine:
 
         all_affected_services = list({a["service_id"] for a in anomalies})
 
-        # Dependency graph traversal to find the root service
-        # A service S is more fundamental (root) if other affected services depend on it
-        primary_service = earliest["service_id"]
-
-        # If multiple services anomalous, check who is deepest in the dependency DAG
-        for candidate in all_affected_services:
-            # Does any other affected service depend on candidate?
-            dependents = self._get_transitive_dependents(candidate)
-            other_affected = set(all_affected_services) - {candidate}
-            if dependents.intersection(other_affected):
-                primary_service = candidate
-                break
+        # Root-cause service = an affected service none of whose (transitive) dependencies
+        # is also affected, i.e. the deepest anomalous node in the dependency DAG. Ties
+        # (independent anomalies) go to the most anomalous one, then the earliest.
+        affected = set(all_affected_services)
+        roots = [
+            s for s in all_affected_services
+            if not any(s in self._get_transitive_dependents(other) for other in affected - {s})
+        ]
+        by_service = {a["service_id"]: a for a in anomalies}
+        primary_service = max(
+            roots or all_affected_services,
+            key=lambda s: (by_service[s]["anomaly_score"], -by_service[s]["epoch"], s),
+        )
 
         # Compute propagation path
         propagation_path = self._build_propagation_path(primary_service, all_affected_services)
@@ -116,7 +133,7 @@ class IncidentCorrelationEngine:
             "primary_service_id": primary_service,
             "affected_service_ids": all_affected_services,
             "propagation_path": propagation_path,
-            "detection_source": "ISOLATION_FOREST + LIGHTGBM",
+            "detection_source": f"{getattr(self.detector, 'method', 'anomaly').upper()} + LIGHTGBM",
             "detected_at": datetime.now(timezone.utc).isoformat(),
             "predicted_category": primary_anomaly["predicted_class"],
             "ml_confidence": primary_anomaly["confidence"],
