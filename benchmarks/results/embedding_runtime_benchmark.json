@@ -79,6 +79,6 @@
     "fastembed": 0.9,
     "tokenizers": 11.1
   },
-  "python": "/tmp/claude-1000/s/750074826387/scratchpad/torchenv/bin/python",
+  "python": "separate venv with requirements-bench.txt (PyTorch CPU)",
   "generated_at": "2026-12-07 16:43 UTC"
 }

@@ -62,3 +62,8 @@ coverage.xml
 .vscode/
 *.swp
 *.swo
+
+# Local tooling / logs (never commit)
+*.log
+.claude/settings.local.json
+mlflow.db

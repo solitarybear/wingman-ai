@@ -212,7 +212,8 @@ def main(argv=None) -> Dict[str, Any]:
         "model": MODEL,
         "runs": runs,
         "installed_package_mib": sizes,
-        "python": args.python,
+        # Interpreter identity only: a full path would leak the local machine layout.
+        "python": "current interpreter" if args.python == sys.executable else os.path.basename(os.path.dirname(os.path.dirname(args.python))) or "custom",
         "generated_at": time.strftime("%Y-%m-%d %H:%M UTC", time.gmtime()),
     }
     if not args.no_write:
