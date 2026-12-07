@@ -9,6 +9,7 @@
 [![React 19](https://img.shields.io/badge/React-19.0-blue.svg)](https://react.dev/)
 [![LangGraph](https://img.shields.io/badge/LangGraph-16--Node%20Workflow-orange.svg)](https://langchain-ai.github.io/langgraph/)
 [![Gemini](https://img.shields.io/badge/Gemini-3.5%20Flash--Lite-blueviolet.svg)](https://ai.google.dev/)
+[![Hybrid RAG](https://img.shields.io/badge/RAG-BM25%20%2B%20bge%20%2B%20pgvector%20%2B%20RRF-teal.svg)](docs/RETRIEVAL_DESIGN.md)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
 ---
@@ -20,12 +21,13 @@ In distributed microservice architectures, an isolated infrastructure failure (e
 **Wingman AI** is an autonomous production reliability platform that:
 1. **Detects Anomalies Deterministically**: Uses an unsupervised Isolation Forest and multi-class LightGBM classifier over a 16-dimensional telemetry feature vector.
 2. **Autonomously Investigates Root Cause**: Executes a 16-node state-machine agent using **LangGraph** and **Google Gemini 3.5 Flash-Lite**, fetching multi-modal diagnostic evidence (metrics, logs, traces, runbooks, deployments) via the **Model Context Protocol (MCP)**.
-3. **Recommends & Verifies Remediation**: Proposes targeted, whitelisted remediation actions (e.g. connection pool reset, rollback, service restart), enforces **Human-in-the-Loop approval**, and verifies closed-loop recovery against live telemetry.
+3. **Grounds Diagnosis in Operational Knowledge**: Hybrid retrieval (BM25 + `BAAI/bge-small-en-v1.5` dense vectors in **pgvector**, fused with Reciprocal Rank Fusion, optional cross-encoder rerank) over a 56-document knowledge base of runbooks, postmortems and error-code references. Queries are built from the incident's own logs and metrics, so retrieval gives an independent second opinion to the classifier. Evaluated on a labelled set and end-to-end, see [§4.1](#41-hybrid-rag-evaluation).
+4. **Recommends & Verifies Remediation**: Proposes targeted, whitelisted remediation actions (e.g. connection pool reset, rollback, service restart), enforces **Human-in-the-Loop approval**, and verifies closed-loop recovery against live telemetry.
 
 > [!NOTE]
 > **Simulation Architecture Notice**: The 6 monitored microservices (`api-gateway`, `user-service`, `product-service`, `checkout-service`, `payment-service`, `order-service`) operate through an in-process discrete-event microservice simulator (`simulator/services/mesh.py`). The simulator models realistic inter-service HTTP dependency graphs, database connection pools, queue backlogs, memory pressure, and CPU saturation. This enables reproducible fault injection, benchmarking, and closed-loop recovery verification in testing environments without requiring a multi-node Kubernetes cluster.
 >
-> In contrast, the application stack itself runs **3 independently containerized production services** via Docker Compose: `wingman-postgres` (PostgreSQL 16), `wingman-backend` (FastAPI + LangGraph + Uvicorn), and `wingman-frontend` (React 19 + Nginx reverse proxy).
+> In contrast, the application stack itself runs **3 independently containerized production services** via Docker Compose: `wingman-postgres` (PostgreSQL 16 + pgvector), `wingman-backend` (FastAPI + LangGraph + Uvicorn), and `wingman-frontend` (React 19 + Nginx reverse proxy).
 
 ---
 
@@ -59,12 +61,14 @@ flowchart TD
         LG16["16-Node State Machine Agent"]
         MCP["Model Context Protocol (MCP) Server<br/>(8 Diagnostic Tools)"]
         GEMINI["Google Gemini 3.5 Flash-Lite<br/>(Structured Pydantic Validation)"]
+        RAG["Hybrid RAG<br/>BM25 + bge-small (ONNX) → RRF k=60<br/>→ optional cross-encoder"]
         GATE{"Human-in-the-Loop<br/>Approval Gate"}
         EXEC["Remediation & Recovery Verification"]
     end
 
     subgraph Storage["Persistence Layer"]
-        PG[("PostgreSQL 16 Alpine<br/>(15 Migration Tables)")]
+        PG[("PostgreSQL 16 + pgvector<br/>(incidents + kb_chunks HNSW)")]
+        KB[/"Knowledge Base<br/>56 docs → 244 chunks"/]
     end
 
     UI -->|REST / SSE| NGX
@@ -78,7 +82,10 @@ flowchart TD
     REPO --> PG
     ROUTERS -->|Trigger Investigation| LG16
     LG16 -->|Parallel Prefetch| MCP
-    LG16 -->|Reasoning Prompt| GEMINI
+    LG16 -->|Evidence query from logs + metrics| RAG
+    KB --> RAG
+    RAG -->|Vector search| PG
+    LG16 -->|Reasoning Prompt + cited passages| GEMINI
     LG16 --> GATE
     GATE -->|Authorized Operator| EXEC
     EXEC -->|Verify Health| SIM
@@ -92,9 +99,10 @@ flowchart TD
 | :--- | :--- |
 | **Frontend** | React 19, TypeScript, Vite, Tailwind CSS, Recharts, Lucide Icons |
 | **Backend API** | FastAPI, Uvicorn, Python 3.11, Pydantic v2, Starlette |
-| **Database & ORM** | PostgreSQL 16 Alpine, SQLAlchemy 2 (asyncpg), Alembic (15 migration tables) |
+| **Database & ORM** | PostgreSQL 16 + pgvector (HNSW, cosine), SQLAlchemy 2 (asyncpg), psycopg 3, Alembic |
 | **Machine Learning** | Scikit-learn (Isolation Forest), LightGBM, NumPy, Pandas, Joblib |
 | **AI & Agent Workflow** | LangGraph, Google GenAI SDK (`gemini-3.5-flash-lite`), MCP Server |
+| **Retrieval (RAG)** | `rank_bm25`, Hugging Face `BAAI/bge-small-en-v1.5` + `ms-marco-MiniLM-L-6-v2` cross-encoder, run as ONNX via fastembed / onnxruntime (no PyTorch), Reciprocal Rank Fusion |
 | **Container & CI** | Docker Compose v2, Nginx 1.31 Alpine, GitHub Actions CI |
 
 ---
@@ -114,7 +122,37 @@ All metrics below represent **empirically measured values** captured during stan
 | **Remediation Safety** | **Verified Recovery Rate** | 100.0% | **100.0%** | Zero false recoveries across 30 live fault injections |
 | **Backend Throughput** | **Peak Throughput (5 clients)** | 1,059 RPS | **1,677 RPS** | **+58.4% improvement** via in-memory micro-caching |
 | **Backend Latency** | **p50 Latency (5 clients)** | 2.68 ms | **2.50 ms** | Sustained sub-3ms latency across 15,000 requests |
-| **Resource Efficiency** | **Full Docker Stack RAM** | — | **290.6 MiB** | Backend (237M), Frontend (9M), Postgres (44M) |
+| **Resource Efficiency** | **Full Docker Stack RAM** | — | **290.6 MiB** | Backend (237M), Frontend (9M), Postgres (44M); measured before the RAG upgrade; with the ONNX embedder and reranker loaded, a local (non-Docker) backend measured 745 MiB RSS |
+
+### 4.1 Hybrid RAG evaluation
+
+The agent's knowledge retrieval was rebuilt and measured rather than assumed. Full method and
+findings: [`docs/RETRIEVAL_DESIGN.md`](docs/RETRIEVAL_DESIGN.md); generated tables:
+[`docs/RETRIEVAL_EVALUATION.md`](docs/RETRIEVAL_EVALUATION.md).
+
+* **Corpus:** 56 documents → 244 chunks (18 runbooks, 20 postmortems, 18 error-code references), 17 fault families including 10 hard negatives the simulator never produces. Literal error strings live mainly in error-code docs and prose in runbooks, so vocabulary mismatch is built in.
+* **Labelled set:** 64 queries → 146 relevant chunk ids, written from log lines, paraphrased logs, metric descriptions and on-call symptoms, before any retriever was run.
+* **End-to-end:** seeded simulator incidents → agent evidence → evidence query (never the classifier label) → retrieval → fault vote. Choices were made on dev seeds; the table reports 70 held-out incidents per condition.
+
+| Retriever | Recall@3 | MRR@10 | Hit@3 | nDCG@10 | Root cause, full evidence | Root cause, 1 log line | Root cause, metrics only |
+| :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| BM25 | 0.505 | **0.842** | 0.906 | 0.663 | 100% | 94.3% | 82.9% |
+| Dense (bge-small, pgvector) | 0.456 | 0.764 | 0.875 | 0.611 | 100% | 88.6% | 82.9% |
+| **Hybrid (RRF, agent default)** | 0.500 | 0.804 | **0.922** | 0.665 | **100%** | **97.1%** | **95.7%** |
+| Hybrid + cross-encoder rerank | **0.549** | 0.828 | **0.922** | **0.707** | 90.0% | **97.1%** | 75.7% |
+
+**What the numbers say**
+
+* Hybrid is the most robust choice: best or tied-best in every end-to-end condition, and +12.8 points over BM25 when only metrics are available (9 wins, 0 losses; exact McNemar p = 0.004).
+* Dense retrieval did *not* beat BM25 on vocabulary mismatch for this model: log lines are full of identifiers that a CamelCase-aware BM25 tokenizer matches well. On the labelled set the bootstrap CIs overlap, so the retrievers cannot be separated there.
+* The ms-marco cross-encoder improves Recall@3 and nDCG but hurts root-cause accuracy on telemetry-style queries (90.0% full evidence, p = 0.016 vs hybrid; 75.7% metrics-only). The agent therefore uses `hybrid`; reranking stays available for human-typed queries.
+* ONNX instead of PyTorch, same model: **2.1× less RAM** (267 vs 573 MiB after load), **~4× faster** single-query embedding (10 vs 39 ms p50), **8× faster** model load, ~11× smaller install, identical retrieval (MRR 0.764, top-10 overlap 100%).
+
+CI re-runs the labelled evaluation on every push and fails if MRR or Recall@3 drops by more than 0.02.
+
+```bash
+PYTHONPATH=. python -m benchmarks.benchmark_retrieval --trials 10 --seed-offset 10000 --ablations
+```
 
 ---
 
@@ -161,7 +199,7 @@ All metrics below represent **empirically measured values** captured during stan
    cd ..
    ```
 
-6. **Run Automated Test Suite (31 Tests)**:
+6. **Run Automated Test Suite (52 Tests; the pgvector test runs when `PGVECTOR_TEST_DSN` is set)**:
    ```bash
    DATABASE_URL="sqlite+aiosqlite:///./test_isolated.db" PYTHONPATH=. pytest tests/ backend/tests/ ml/tests/ agent/tests/
    rm -f test_isolated.db
@@ -216,11 +254,12 @@ docker compose -f docker-compose.prod.yml up -d --build
 5. In **Incidents** (`/incidents`), click **"Scan Anomaly Pipeline"** (or wait for the 5-second autonomous scan).
 6. Click into the newly generated incident (`/incidents/inc-...`).
 7. Click **"Run Investigation Workflow"**:
-   - Watch the 16-node LangGraph agent prefetch metrics, search error logs, trace distributed spans, and retrieve runbook `[RB-DB-001]`.
+   - Watch the 16-node LangGraph agent prefetch metrics, search error logs, trace distributed spans, and run hybrid retrieval with a query built from those logs and metrics (see the **Knowledge RAG** tab for the query, the retrieved chunks and the retrieval vote).
    - Review Gemini's structured hypothesis: *"PostgreSQL connection pool exhaustion on order-service (Confidence: 96%)"*.
 8. Inspect the proposed remediation: `RESET_CONNECTION_POOL` on `order-service`.
 9. Enter operator notes and click **"Approve & Execute Remediation"**.
 10. The simulator resets the pool. The closed-loop verification node monitors recovery telemetry, confirms healthy operation, and marks the incident **RESOLVED**.
+11. Open **Knowledge Retrieval** (`/knowledge`) to paste any log line or metric description, compare BM25 / dense / hybrid / rerank side by side, and view the evaluation tables.
 
 ---
 
@@ -240,6 +279,7 @@ For detailed security guidelines, see [`docs/SECURITY.md`](docs/SECURITY.md).
 
 - **In-Process Telemetry Simulator**: Current microservice topology is generated by an in-process discrete-event simulator rather than a live multi-node Kubernetes cluster.
 - **Deterministic Service Topology**: Currently models 6 core microservices; enterprise scaling to 100+ services will require dynamic topology discovery via eBPF or service mesh APIs (Istio / Linkerd).
+- **Retrieval evaluation scale**: the corpus and the labelled set were written for this project (by the same author, labels fixed before any run). 64 queries is enough to rank retrievers end-to-end but not to separate them on the labelled set alone; real postmortems and on-call queries would make the evaluation stronger.
 - **Public LLM API Quotas**: Google Gemini Free Tier limits requests to 15 RPM. Production enterprise deployments should use Vertex AI or dedicated LLM endpoints with auto-scaling quotas.
 
 ---

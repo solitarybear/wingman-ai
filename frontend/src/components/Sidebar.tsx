@@ -8,6 +8,7 @@ import {
   CheckCircle2,
   FlaskConical,
   Sliders,
+  BookOpenText,
   LucideIcon,
 } from 'lucide-react';
 
@@ -37,6 +38,7 @@ export const Sidebar: React.FC = () => {
       items: [
         { label: 'Model Intelligence', to: '/models', icon: Binary },
         { label: 'AI Evaluation', to: '/evaluations', icon: CheckCircle2 },
+        { label: 'Knowledge Retrieval', to: '/knowledge', icon: BookOpenText },
       ],
     },
     {

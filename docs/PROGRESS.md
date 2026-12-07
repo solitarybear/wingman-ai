@@ -20,10 +20,13 @@
 | **Phase 6** | Evaluation Subsystem | 🟢 Completed | Multi-tier benchmark suite, 24 automated cases, regression reports |
 | **Phase 7** | Enterprise Frontend (React + Tailwind) | 🟢 Completed | 8 complete pages, Linear/Datadog dark aesthetic, Recharts, React Flow |
 | **Phase 8** | Integration & Final Verification | 🟢 Completed | 12/12 Pytest passed, E2E acceptance scenario passed 100% |
+| **Phase 9** | Hybrid RAG with Evaluation | 🟢 Completed | 56-doc knowledge base, 64-query labelled set, BM25 + bge-small (ONNX) + pgvector, RRF, cross-encoder rerank, end-to-end root-cause evaluation, `/knowledge` page |
 
 ---
 
 ## Verification Summary
+- **Full suite (after Phase 9)**: 51 passed + 1 pgvector integration test (runs in CI against `pgvector/pgvector:pg16`)
+- **Retrieval regression gate**: labelled-set MRR / Recall@3 checked in CI (`retrieval-eval` job)
 - **Backend Tests**: 5/5 PASSED (`backend/tests/test_api.py`)
 - **ML Tests**: 4/4 PASSED (`ml/tests/test_ml.py`)
 - **Agent & MCP Tests**: 3/3 PASSED (`agent/tests/test_agent.py`)

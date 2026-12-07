@@ -71,6 +71,14 @@ class TelemetryBuffer:
         self._traces: Dict[str, List[SpanRecord]] = {}
         self._trace_order: deque = deque(maxlen=max_traces)
 
+    def clear(self):
+        """Drop all buffered telemetry (used by evaluation harnesses between trials)."""
+        for dq in self._metrics.values():
+            dq.clear()
+        self._logs.clear()
+        self._traces.clear()
+        self._trace_order.clear()
+
     def record_metric(self, point: ServiceMetricPoint):
         if point.service_id in self._metrics:
             self._metrics[point.service_id].append(point)

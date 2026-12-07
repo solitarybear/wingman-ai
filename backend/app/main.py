@@ -16,6 +16,8 @@ from backend.app.api.faults import router as faults_router
 from backend.app.api.models import router as models_router
 from backend.app.api.evaluations import router as evaluations_router
 from backend.app.api.settings import router as settings_router
+from backend.app.api.retrieval import router as retrieval_router
+from agent.retrieval.service import warm_up_in_background
 
 from simulator.services.mesh import service_mesh
 from ml.anomaly_detection.isolation_forest import anomaly_detector
@@ -52,6 +54,11 @@ async def lifespan(app: FastAPI):
     if os.path.exists(classifier_path):
         incident_classifier.load(classifier_path)
         logger.info(f"Loaded LightGBM incident classifier (v{incident_classifier.version})")
+
+    # Build the hybrid retrieval index (ONNX models + pgvector sync) off the request path.
+    if settings.RETRIEVAL_WARMUP_ON_STARTUP and settings.ENVIRONMENT != "test":
+        warm_up_in_background()
+        logger.info("Knowledge retriever warm-up started in background")
 
     # Start Distributed Microservice Simulator & Telemetry Pipeline
     logger.info("Starting distributed microservice simulator mesh & background traffic generator...")
@@ -91,6 +98,7 @@ app.include_router(faults_router, prefix="/api")
 app.include_router(models_router, prefix="/api")
 app.include_router(evaluations_router, prefix="/api")
 app.include_router(settings_router, prefix="/api")
+app.include_router(retrieval_router, prefix="/api")
 
 
 @app.get("/")

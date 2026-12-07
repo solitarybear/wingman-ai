@@ -1,0 +1,4924 @@
+{
+  "retrieval": {
+    "bm25": {
+      "overall": {
+        "recall@3": 0.5052,
+        "recall@5": 0.599,
+        "hit@3": 0.9062,
+        "mrr@10": 0.8418,
+        "ndcg@10": 0.6626,
+        "doc_hit@3": 0.9219
+      },
+      "by_query_type": {
+        "log_exact": {
+          "n": 23,
+          "recall@3": 0.4928,
+          "hit@3": 1.0,
+          "mrr@10": 0.9275
+        },
+        "log_paraphrase": {
+          "n": 19,
+          "recall@3": 0.4298,
+          "hit@3": 0.8421,
+          "mrr@10": 0.7561
+        },
+        "metric": {
+          "n": 10,
+          "recall@3": 0.5167,
+          "hit@3": 0.8,
+          "mrr@10": 0.7033
+        },
+        "symptom": {
+          "n": 12,
+          "recall@3": 0.6389,
+          "hit@3": 0.9167,
+          "mrr@10": 0.9286
+        }
+      },
+      "latency_ms": {
+        "p50": 0.5,
+        "p95": 0.76,
+        "mean": 0.52
+      },
+      "per_query": [
+        {
+          "qid": "q001",
+          "type": "log_exact",
+          "top3": [
+            "EC-PG-53300#what-it-means",
+            "PM-2024-003#summary",
+            "RB-TLS-001#verification"
+          ],
+          "recall@3": 0.6666666666666666,
+          "recall@5": 0.6666666666666666,
+          "hit@3": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 0.7653606369886217,
+          "doc_hit@3": 1.0
+        },
+        {
+          "qid": "q002",
+          "type": "log_exact",
+          "top3": [
+            "EC-PG-53300#what-it-means",
+            "PM-2025-002#root-cause",
+            "RB-DISK-001#remediation"
+          ],
+          "recall@3": 0.5,
+          "recall@5": 0.5,
+          "hit@3": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 0.6131471927654584,
+          "doc_hit@3": 1.0
+        },
+        {
+          "qid": "q003",
+          "type": "log_exact",
+          "top3": [
+            "EC-HIKARI-001#what-it-means",
+            "EC-HIKARI-001#common-causes",
+            "EC-HIKARI-001#how-to-fix"
+          ],
+          "recall@3": 0.5,
+          "recall@5": 0.5,
+          "hit@3": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 0.6131471927654584,
+          "doc_hit@3": 1.0
+        },
+        {
+          "qid": "q004",
+          "type": "log_exact",
+          "top3": [
+            "EC-SQLA-QUEUEPOOL#what-it-means",
+            "EC-SQLA-QUEUEPOOL#how-to-fix",
+            "EC-SQLA-QUEUEPOOL#common-causes"
+          ],
+          "recall@3": 0.5,
+          "recall@5": 0.5,
+          "hit@3": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 0.6131471927654584,
+          "doc_hit@3": 1.0
+        },
+        {
+          "qid": "q005",
+          "type": "log_paraphrase",
+          "top3": [
+            "PM-2024-003#summary",
+            "PM-2025-002#timeline",
+            "PM-2024-011#root-cause"
+          ],
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "hit@3": 0.0,
+          "mrr@10": 0.0,
+          "ndcg@10": 0.0,
+          "doc_hit@3": 0.0
+        },
+        {
+          "qid": "q006",
+          "type": "metric",
+          "top3": [
+            "RB-DB-001#symptoms",
+            "RB-DB-001#verification",
+            "PM-2024-003#timeline"
+          ],
+          "recall@3": 0.5,
+          "recall@5": 0.5,
+          "hit@3": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 0.6131471927654584,
+          "doc_hit@3": 1.0
+        },
+        {
+          "qid": "q007",
+          "type": "symptom",
+          "top3": [
+            "PM-2024-011#timeline",
+            "EC-PG-53300#how-to-fix",
+            "RB-DB-001#remediation"
+          ],
+          "recall@3": 0.3333333333333333,
+          "recall@5": 0.3333333333333333,
+          "hit@3": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 0.46927872602275644,
+          "doc_hit@3": 1.0
+        },
+        {
+          "qid": "q008",
+          "type": "symptom",
+          "top3": [
+            "PM-2024-003#root-cause",
+            "PM-2024-003#summary",
+            "PM-2024-003#timeline"
+          ],
+          "recall@3": 0.6666666666666666,
+          "recall@5": 1.0,
+          "hit@3": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 0.9469024295259745,
+          "doc_hit@3": 1.0
+        },
+        {
+          "qid": "q009",
+          "type": "log_paraphrase",
+          "top3": [
+            "PM-2025-002#timeline",
+            "PM-2024-003#resolution-and-follow-ups",
+            "PM-2025-002#summary"
+          ],
+          "recall@3": 0.5,
+          "recall@5": 0.5,
+          "hit@3": 1.0,
+          "mrr@10": 0.3333333333333333,
+          "ndcg@10": 0.3065735963827292,
+          "doc_hit@3": 1.0
+        },
+        {
+          "qid": "q010",
+          "type": "log_paraphrase",
+          "top3": [
+            "EC-PG-53300#what-it-means",
+            "EC-PG-53300#common-causes",
+            "EC-PG-53300#how-to-fix"
+          ],
+          "recall@3": 0.5,
+          "recall@5": 0.5,
+          "hit@3": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 0.6131471927654584,
+          "doc_hit@3": 1.0
+        },
+        {
+          "qid": "q011",
+          "type": "metric",
+          "top3": [
+            "EC-CGROUP-THROTTLE#what-it-means",
+            "RB-CPU-001#verification",
+            "EC-CGROUP-THROTTLE#how-to-fix"
+          ],
+          "recall@3": 0.5,
+          "recall@5": 0.5,
+          "hit@3": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 0.7903864795495061,
+          "doc_hit@3": 1.0
+        },
+        {
+          "qid": "q012",
+          "type": "log_paraphrase",
+          "top3": [
+            "RB-CPU-001#likely-causes",
+            "PM-2024-007#resolution-and-follow-ups",
+            "RB-CPU-001#verification"
+          ],
+          "recall@3": 0.3333333333333333,
+          "recall@5": 0.3333333333333333,
+          "hit@3": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 0.6257049680303419,
+          "doc_hit@3": 1.0
+        },
+        {
+          "qid": "q013",
+          "type": "log_paraphrase",
+          "top3": [
+            "EC-AMQP-MAXLEN#what-it-means",
+            "EC-AMQP-MAXLEN#how-to-fix",
+            "RB-QUEUE-001#likely-causes"
+          ],
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "hit@3": 0.0,
+          "mrr@10": 0.0,
+          "ndcg@10": 0.0,
+          "doc_hit@3": 0.0
+        },
+        {
+          "qid": "q014",
+          "type": "symptom",
+          "top3": [
+            "PM-2025-006#timeline",
+            "RB-CPU-001#diagnosis",
+            "RB-CFG-001#verification"
+          ],
+          "recall@3": 0.5,
+          "recall@5": 0.5,
+          "hit@3": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 0.6131471927654584,
+          "doc_hit@3": 1.0
+        },
+        {
+          "qid": "q015",
+          "type": "metric",
+          "top3": [
+            "RB-THREAD-001#diagnosis",
+            "PM-2024-007#timeline",
+            "RB-CPU-001#diagnosis"
+          ],
+          "recall@3": 0.5,
+          "recall@5": 0.5,
+          "hit@3": 1.0,
+          "mrr@10": 0.3333333333333333,
+          "ndcg@10": 0.4911492931622974,
+          "doc_hit@3": 1.0
+        },
+        {
+          "qid": "q016",
+          "type": "log_exact",
+          "top3": [
+            "EC-CGROUP-THROTTLE#what-it-means",
+            "EC-CGROUP-THROTTLE#common-causes",
+            "EC-CGROUP-THROTTLE#how-to-fix"
+          ],
+          "recall@3": 0.5,
+          "recall@5": 1.0,
+          "hit@3": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 0.8772153153380493,
+          "doc_hit@3": 1.0
+        },
+        {
+          "qid": "q017",
+          "type": "log_exact",
+          "top3": [
+            "EC-JVM-OOM#what-it-means",
+            "EC-JVM-OOM#how-to-fix",
+            "EC-JVM-OOM#common-causes"
+          ],
+          "recall@3": 0.5,
+          "recall@5": 1.0,
+          "hit@3": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 0.8503449055347546,
+          "doc_hit@3": 1.0
+        },
+        {
+          "qid": "q018",
+          "type": "log_exact",
+          "top3": [
+            "EC-JVM-OOM#what-it-means",
+            "EC-JVM-OOM#common-causes",
+            "EC-JVM-OOM#how-to-fix"
+          ],
+          "recall@3": 0.3333333333333333,
+          "recall@5": 0.6666666666666666,
+          "hit@3": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 0.6713860725233041,
+          "doc_hit@3": 1.0
+        },
+        {
+          "qid": "q019",
+          "type": "log_exact",
+          "top3": [
+            "EC-K8S-137#what-it-means",
+            "EC-K8S-137#how-to-fix",
+            "EC-K8S-137#common-causes"
+          ],
+          "recall@3": 0.5,
+          "recall@5": 1.0,
+          "hit@3": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 0.8772153153380493,
+          "doc_hit@3": 1.0
+        },
+        {
+          "qid": "q020",
+          "type": "log_paraphrase",
+          "top3": [
+            "EC-JVM-OOM#what-it-means",
+            "PM-2024-007#impact",
+            "PM-2024-009#timeline"
+          ],
+          "recall@3": 0.3333333333333333,
+          "recall@5": 0.6666666666666666,
+          "hit@3": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 0.6713860725233041,
+          "doc_hit@3": 1.0
+        },
+        {
+          "qid": "q021",
+          "type": "log_paraphrase",
+          "top3": [
+            "RB-CFG-001#diagnosis",
+            "EC-JVM-OOM#how-to-fix",
+            "EC-JVM-OOM#common-causes"
+          ],
+          "recall@3": 0.0,
+          "recall@5": 0.5,
+          "hit@3": 0.0,
+          "mrr@10": 0.2,
+          "ndcg@10": 0.42177340954886444,
+          "doc_hit@3": 1.0
+        },
+        {
+          "qid": "q022",
+          "type": "metric",
+          "top3": [
+            "RB-MEM-001#symptoms",
+            "PM-2024-009#summary",
+            "RB-MEM-001#diagnosis"
+          ],
+          "recall@3": 0.6666666666666666,
+          "recall@5": 0.6666666666666666,
+          "hit@3": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 0.8710785440003369,
+          "doc_hit@3": 1.0
+        },
+        {
+          "qid": "q023",
+          "type": "symptom",
+          "top3": [
+            "PM-2025-004#summary",
+            "PM-2025-004#timeline",
+            "EC-K8S-137#what-it-means"
+          ],
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "hit@3": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0,
+          "doc_hit@3": 1.0
+        },
+        {
+          "qid": "q024",
+          "type": "symptom",
+          "top3": [
+            "PM-2024-009#root-cause",
+            "PM-2024-009#summary",
+            "PM-2024-009#resolution-and-follow-ups"
+          ],
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "hit@3": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0,
+          "doc_hit@3": 1.0
+        },
+        {
+          "qid": "q025",
+          "type": "log_exact",
+          "top3": [
+            "EC-NET-ETIMEDOUT#what-it-means",
+            "EC-SQLA-QUEUEPOOL#what-it-means",
+            "EC-NET-ETIMEDOUT#common-causes"
+          ],
+          "recall@3": 0.5,
+          "recall@5": 0.5,
+          "hit@3": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 0.6131471927654584,
+          "doc_hit@3": 1.0
+        },
+        {
+          "qid": "q026",
+          "type": "log_exact",
+          "top3": [
+            "EC-HTTP-504#what-it-means",
+            "EC-HTTP-504#common-causes",
+            "EC-HTTP-503#what-it-means"
+          ],
+          "recall@3": 0.5,
+          "recall@5": 0.5,
+          "hit@3": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 0.6131471927654584,
+          "doc_hit@3": 1.0
+        },
+        {
+          "qid": "q027",
+          "type": "log_paraphrase",
+          "top3": [
+            "PM-2024-014#resolution-and-follow-ups",
+            "RB-API-001#symptoms",
+            "PM-2024-012#resolution-and-follow-ups"
+          ],
+          "recall@3": 0.5,
+          "recall@5": 0.5,
+          "hit@3": 1.0,
+          "mrr@10": 0.5,
+          "ndcg@10": 0.5912352048230277,
+          "doc_hit@3": 1.0
+        },
+        {
+          "qid": "q028",
+          "type": "log_paraphrase",
+          "top3": [
+            "RB-API-001#diagnosis",
+            "PM-2024-012#impact",
+            "PM-2024-012#root-cause"
+          ],
+          "recall@3": 0.5,
+          "recall@5": 0.5,
+          "hit@3": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 0.6131471927654584,
+          "doc_hit@3": 1.0
+        },
+        {
+          "qid": "q029",
+          "type": "metric",
+          "top3": [
+            "PM-2025-008#timeline",
+            "PM-2024-007#timeline",
+            "PM-2024-018#timeline"
+          ],
+          "recall@3": 0.0,
+          "recall@5": 0.5,
+          "hit@3": 0.0,
+          "mrr@10": 0.2,
+          "ndcg@10": 0.23719771276929622,
+          "doc_hit@3": 0.0
+        },
+        {
+          "qid": "q030",
+          "type": "symptom",
+          "top3": [
+            "PM-2025-008#timeline",
+            "PM-2025-008#summary",
+            "PM-2025-008#impact"
+          ],
+          "recall@3": 0.6666666666666666,
+          "recall@5": 1.0,
+          "hit@3": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 0.9674679834891693,
+          "doc_hit@3": 1.0
+        },
+        {
+          "qid": "q031",
+          "type": "log_exact",
+          "top3": [
+            "EC-NET-ETIMEDOUT#what-it-means",
+            "EC-NET-ETIMEDOUT#how-to-fix",
+            "PM-2024-012#resolution-and-follow-ups"
+          ],
+          "recall@3": 0.5,
+          "recall@5": 0.5,
+          "hit@3": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 0.6131471927654584,
+          "doc_hit@3": 1.0
+        },
+        {
+          "qid": "q032",
+          "type": "log_exact",
+          "top3": [
+            "EC-HTTP-503#common-causes",
+            "EC-HTTP-503#how-to-fix",
+            "EC-HTTP-503#what-it-means"
+          ],
+          "recall@3": 0.5,
+          "recall@5": 0.5,
+          "hit@3": 1.0,
+          "mrr@10": 0.3333333333333333,
+          "ndcg@10": 0.5249810332008933,
+          "doc_hit@3": 1.0
+        },
+        {
+          "qid": "q033",
+          "type": "log_exact",
+          "top3": [
+            "EC-NET-ECONNREFUSED#what-it-means",
+            "EC-PG-53300#what-it-means",
+            "PM-2024-003#resolution-and-follow-ups"
+          ],
+          "recall@3": 0.5,
+          "recall@5": 0.5,
+          "hit@3": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 0.6131471927654584,
+          "doc_hit@3": 1.0
+        },
+        {
+          "qid": "q034",
+          "type": "log_exact",
+          "top3": [
+            "EC-HTTP-503#what-it-means",
+            "EC-NET-ECONNREFUSED#what-it-means",
+            "RB-DB-001#remediation"
+          ],
+          "recall@3": 0.5,
+          "recall@5": 0.5,
+          "hit@3": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 0.6131471927654584,
+          "doc_hit@3": 1.0
+        },
+        {
+          "qid": "q035",
+          "type": "log_paraphrase",
+          "top3": [
+            "RB-PAY-002#symptoms",
+            "PM-2024-012#root-cause",
+            "RB-API-001#symptoms"
+          ],
+          "recall@3": 0.3333333333333333,
+          "recall@5": 0.6666666666666666,
+          "hit@3": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 0.8278123145308894,
+          "doc_hit@3": 1.0
+        },
+        {
+          "qid": "q036",
+          "type": "log_paraphrase",
+          "top3": [
+            "RB-PAY-002#remediation",
+            "RB-PAY-002#verification",
+            "RB-API-001#verification"
+          ],
+          "recall@3": 0.5,
+          "recall@5": 1.0,
+          "hit@3": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 0.8772153153380493,
+          "doc_hit@3": 1.0
+        },
+        {
+          "qid": "q037",
+          "type": "metric",
+          "top3": [
+            "PM-2024-005#timeline",
+            "RB-NET-001#verification",
+            "RB-API-001#verification"
+          ],
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "hit@3": 0.0,
+          "mrr@10": 0.0,
+          "ndcg@10": 0.0,
+          "doc_hit@3": 0.0
+        },
+        {
+          "qid": "q038",
+          "type": "symptom",
+          "top3": [
+            "PM-2025-010#summary",
+            "PM-2025-010#timeline",
+            "EC-HTTP-503#what-it-means"
+          ],
+          "recall@3": 0.6666666666666666,
+          "recall@5": 0.6666666666666666,
+          "hit@3": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 0.9217868789962071,
+          "doc_hit@3": 1.0
+        },
+        {
+          "qid": "q039",
+          "type": "log_paraphrase",
+          "top3": [
+            "EC-AMQP-MAXLEN#what-it-means",
+            "PM-2025-012#summary",
+            "EC-AMQP-MAXLEN#how-to-fix"
+          ],
+          "recall@3": 0.6666666666666666,
+          "recall@5": 0.6666666666666666,
+          "hit@3": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 0.7653606369886217,
+          "doc_hit@3": 1.0
+        },
+        {
+          "qid": "q040",
+          "type": "log_exact",
+          "top3": [
+            "EC-AMQP-MAXLEN#what-it-means",
+            "EC-AMQP-MAXLEN#common-causes",
+            "EC-AMQP-MAXLEN#how-to-fix"
+          ],
+          "recall@3": 0.5,
+          "recall@5": 0.5,
+          "hit@3": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 0.8175295903539445,
+          "doc_hit@3": 1.0
+        },
+        {
+          "qid": "q041",
+          "type": "log_paraphrase",
+          "top3": [
+            "RB-QUEUE-001#likely-causes",
+            "PM-2025-008#summary",
+            "PM-2024-003#root-cause"
+          ],
+          "recall@3": 0.3333333333333333,
+          "recall@5": 0.3333333333333333,
+          "hit@3": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 0.46927872602275644,
+          "doc_hit@3": 1.0
+        },
+        {
+          "qid": "q042",
+          "type": "metric",
+          "top3": [
+            "RB-QUEUE-001#symptoms",
+            "RB-API-001#verification",
+            "RB-QUEUE-001#verification"
+          ],
+          "recall@3": 0.5,
+          "recall@5": 0.5,
+          "hit@3": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 0.7903864795495061,
+          "doc_hit@3": 1.0
+        },
+        {
+          "qid": "q043",
+          "type": "symptom",
+          "top3": [
+            "PM-2024-014#impact",
+            "PM-2025-012#impact",
+            "RB-QUEUE-001#symptoms"
+          ],
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "hit@3": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 0.9197207891481876,
+          "doc_hit@3": 1.0
+        },
+        {
+          "qid": "q044",
+          "type": "symptom",
+          "top3": [
+            "PM-2025-012#timeline",
+            "PM-2025-012#root-cause",
+            "PM-2025-012#summary"
+          ],
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "hit@3": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0,
+          "doc_hit@3": 1.0
+        },
+        {
+          "qid": "q045",
+          "type": "log_exact",
+          "top3": [
+            "EC-CONFIG-MISSING#common-causes",
+            "EC-CONFIG-MISSING#what-it-means",
+            "EC-CONFIG-MISSING#how-to-fix"
+          ],
+          "recall@3": 0.3333333333333333,
+          "recall@5": 0.3333333333333333,
+          "hit@3": 1.0,
+          "mrr@10": 0.5,
+          "ndcg@10": 0.4441228664487979,
+          "doc_hit@3": 1.0
+        },
+        {
+          "qid": "q046",
+          "type": "log_paraphrase",
+          "top3": [
+            "EC-CONFIG-MISSING#what-it-means",
+            "EC-CONFIG-MISSING#common-causes",
+            "RB-DEPLOY-001#likely-causes"
+          ],
+          "recall@3": 0.3333333333333333,
+          "recall@5": 0.3333333333333333,
+          "hit@3": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 0.46927872602275644,
+          "doc_hit@3": 1.0
+        },
+        {
+          "qid": "q047",
+          "type": "log_exact",
+          "top3": [
+            "EC-CONFIG-MISSING#what-it-means",
+            "PM-2025-006#root-cause",
+            "EC-CONFIG-MISSING#how-to-fix"
+          ],
+          "recall@3": 0.5,
+          "recall@5": 0.5,
+          "hit@3": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 0.7903864795495061,
+          "doc_hit@3": 1.0
+        },
+        {
+          "qid": "q048",
+          "type": "log_paraphrase",
+          "top3": [
+            "EC-DNS-EAI_AGAIN#what-it-means",
+            "PM-2025-003#timeline",
+            "PM-2025-003#summary"
+          ],
+          "recall@3": 0.3333333333333333,
+          "recall@5": 0.3333333333333333,
+          "hit@3": 1.0,
+          "mrr@10": 0.3333333333333333,
+          "ndcg@10": 0.23463936301137822,
+          "doc_hit@3": 1.0
+        },
+        {
+          "qid": "q049",
+          "type": "metric",
+          "top3": [
+            "PM-2024-001#timeline",
+            "RB-DEPLOY-001#symptoms",
+            "PM-2024-001#impact"
+          ],
+          "recall@3": 0.5,
+          "recall@5": 0.5,
+          "hit@3": 1.0,
+          "mrr@10": 0.5,
+          "ndcg@10": 0.5714285040141098,
+          "doc_hit@3": 1.0
+        },
+        {
+          "qid": "q050",
+          "type": "log_paraphrase",
+          "top3": [
+            "EC-CONFIG-MISSING#what-it-means",
+            "PM-2024-001#summary",
+            "RB-DEPLOY-001#verification"
+          ],
+          "recall@3": 0.5,
+          "recall@5": 0.5,
+          "hit@3": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 0.6131471927654584,
+          "doc_hit@3": 1.0
+        },
+        {
+          "qid": "q051",
+          "type": "log_exact",
+          "top3": [
+            "EC-PG-40P01#what-it-means",
+            "RB-DB-002#likely-causes",
+            "EC-PG-40P01#common-causes"
+          ],
+          "recall@3": 0.5,
+          "recall@5": 0.5,
+          "hit@3": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 0.8065735963827293,
+          "doc_hit@3": 1.0
+        },
+        {
+          "qid": "q052",
+          "type": "log_exact",
+          "top3": [
+            "EC-PG-57014#what-it-means",
+            "EC-PG-57014#common-causes",
+            "EC-PG-57014#how-to-fix"
+          ],
+          "recall@3": 0.5,
+          "recall@5": 0.5,
+          "hit@3": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 0.8315546295836225,
+          "doc_hit@3": 1.0
+        },
+        {
+          "qid": "q053",
+          "type": "log_exact",
+          "top3": [
+            "EC-DNS-EAI_AGAIN#what-it-means",
+            "EC-DNS-EAI_AGAIN#common-causes",
+            "EC-DNS-EAI_AGAIN#how-to-fix"
+          ],
+          "recall@3": 0.5,
+          "recall@5": 0.5,
+          "hit@3": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 0.6131471927654584,
+          "doc_hit@3": 1.0
+        },
+        {
+          "qid": "q054",
+          "type": "symptom",
+          "top3": [
+            "RB-NET-001#symptoms",
+            "PM-2025-007#summary",
+            "PM-2025-007#impact"
+          ],
+          "recall@3": 0.3333333333333333,
+          "recall@5": 0.6666666666666666,
+          "hit@3": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 0.8385465274895063,
+          "doc_hit@3": 1.0
+        },
+        {
+          "qid": "q055",
+          "type": "log_exact",
+          "top3": [
+            "EC-TLS-X509#what-it-means",
+            "EC-TLS-X509#common-causes",
+            "EC-TLS-X509#how-to-fix"
+          ],
+          "recall@3": 0.5,
+          "recall@5": 0.5,
+          "hit@3": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 0.6131471927654584,
+          "doc_hit@3": 1.0
+        },
+        {
+          "qid": "q056",
+          "type": "log_paraphrase",
+          "top3": [
+            "PM-2024-016#summary",
+            "PM-2024-016#timeline",
+            "RB-PAY-002#symptoms"
+          ],
+          "recall@3": 0.5,
+          "recall@5": 1.0,
+          "hit@3": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 0.8772153153380493,
+          "doc_hit@3": 1.0
+        },
+        {
+          "qid": "q057",
+          "type": "log_exact",
+          "top3": [
+            "EC-LINUX-ENOSPC#what-it-means",
+            "EC-LINUX-ENOSPC#how-to-fix",
+            "EC-LINUX-ENOSPC#common-causes"
+          ],
+          "recall@3": 0.5,
+          "recall@5": 0.5,
+          "hit@3": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 0.6131471927654584,
+          "doc_hit@3": 1.0
+        },
+        {
+          "qid": "q058",
+          "type": "log_paraphrase",
+          "top3": [
+            "PM-2025-009#summary",
+            "RB-DISK-001#symptoms",
+            "PM-2025-009#timeline"
+          ],
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "hit@3": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0,
+          "doc_hit@3": 1.0
+        },
+        {
+          "qid": "q059",
+          "type": "metric",
+          "top3": [
+            "RB-CACHE-001#symptoms",
+            "RB-CACHE-001#verification",
+            "PM-2024-018#summary"
+          ],
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "hit@3": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 0.9197207891481876,
+          "doc_hit@3": 1.0
+        },
+        {
+          "qid": "q060",
+          "type": "log_exact",
+          "top3": [
+            "EC-HTTP-429#how-to-fix",
+            "EC-HTTP-429#what-it-means",
+            "EC-HTTP-429#common-causes"
+          ],
+          "recall@3": 0.5,
+          "recall@5": 1.0,
+          "hit@3": 1.0,
+          "mrr@10": 0.5,
+          "ndcg@10": 0.6509209298071326,
+          "doc_hit@3": 1.0
+        },
+        {
+          "qid": "q061",
+          "type": "metric",
+          "top3": [
+            "RB-RETRY-001#symptoms",
+            "PM-2025-011#summary",
+            "RB-API-001#remediation"
+          ],
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "hit@3": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0,
+          "doc_hit@3": 1.0
+        },
+        {
+          "qid": "q062",
+          "type": "log_paraphrase",
+          "top3": [
+            "RB-THREAD-001#diagnosis",
+            "RB-THREAD-001#symptoms",
+            "PM-2025-010#impact"
+          ],
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "hit@3": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0,
+          "doc_hit@3": 1.0
+        },
+        {
+          "qid": "q063",
+          "type": "symptom",
+          "top3": [
+            "PM-2025-010#timeline",
+            "EC-NET-ECONNREFUSED#what-it-means",
+            "RB-DEPLOY-001#symptoms"
+          ],
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "hit@3": 0.0,
+          "mrr@10": 0.14285714285714285,
+          "ndcg@10": 0.20438239758848611,
+          "doc_hit@3": 0.0
+        },
+        {
+          "qid": "q064",
+          "type": "symptom",
+          "top3": [
+            "RB-DB-002#likely-causes",
+            "EC-PG-57014#how-to-fix",
+            "RB-DB-002#verification"
+          ],
+          "recall@3": 0.5,
+          "recall@5": 0.5,
+          "hit@3": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 0.6131471927654584,
+          "doc_hit@3": 1.0
+        }
+      ],
+      "ci95": {
+        "recall@3": [
+          0.4426,
+          0.5652
+        ],
+        "mrr@10": [
+          0.7585,
+          0.9099
+        ],
+        "hit@3": [
+          0.8281,
+          0.9688
+        ]
+      }
+    },
+    "dense": {
+      "overall": {
+        "recall@3": 0.4557,
+        "recall@5": 0.5911,
+        "hit@3": 0.875,
+        "mrr@10": 0.7638,
+        "ndcg@10": 0.6108,
+        "doc_hit@3": 0.9219
+      },
+      "by_query_type": {
+        "log_exact": {
+          "n": 23,
+          "recall@3": 0.4783,
+          "hit@3": 1.0,
+          "mrr@10": 0.8478
+        },
+        "log_paraphrase": {
+          "n": 19,
+          "recall@3": 0.3596,
+          "hit@3": 0.6316,
+          "mrr@10": 0.5712
+        },
+        "metric": {
+          "n": 10,
+          "recall@3": 0.4333,
+          "hit@3": 0.9,
+          "mrr@10": 0.7033
+        },
+        "symptom": {
+          "n": 12,
+          "recall@3": 0.5833,
+          "hit@3": 1.0,
+          "mrr@10": 0.9583
+        }
+      },
+      "latency_ms": {
+        "p50": 11.86,
+        "p95": 16.6,
+        "mean": 12.3
+      },
+      "per_query": [
+        {
+          "qid": "q001",
+          "type": "log_exact",
+          "top3": [
+            "EC-PG-53300#what-it-means",
+            "EC-PG-53300#how-to-fix",
+            "EC-PG-53300#common-causes"
+          ],
+          "recall@3": 0.3333333333333333,
+          "recall@5": 0.3333333333333333,
+          "hit@3": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 0.46927872602275644,
+          "doc_hit@3": 1.0
+        },
+        {
+          "qid": "q002",
+          "type": "log_exact",
+          "top3": [
+            "EC-PG-53300#what-it-means",
+            "PM-2024-003#root-cause",
+            "RB-NET-001#verification"
+          ],
+          "recall@3": 0.5,
+          "recall@5": 0.5,
+          "hit@3": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 0.6131471927654584,
+          "doc_hit@3": 1.0
+        },
+        {
+          "qid": "q003",
+          "type": "log_exact",
+          "top3": [
+            "EC-HIKARI-001#what-it-means",
+            "EC-HIKARI-001#common-causes",
+            "EC-HIKARI-001#how-to-fix"
+          ],
+          "recall@3": 0.5,
+          "recall@5": 0.5,
+          "hit@3": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 0.8175295903539445,
+          "doc_hit@3": 1.0
+        },
+        {
+          "qid": "q004",
+          "type": "log_exact",
+          "top3": [
+            "EC-SQLA-QUEUEPOOL#what-it-means",
+            "EC-SQLA-QUEUEPOOL#how-to-fix",
+            "EC-SQLA-QUEUEPOOL#common-causes"
+          ],
+          "recall@3": 0.5,
+          "recall@5": 0.5,
+          "hit@3": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 0.6131471927654584,
+          "doc_hit@3": 1.0
+        },
+        {
+          "qid": "q005",
+          "type": "log_paraphrase",
+          "top3": [
+            "EC-PG-40P01#how-to-fix",
+            "EC-PG-40P01#common-causes",
+            "EC-PG-53300#what-it-means"
+          ],
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "hit@3": 0.0,
+          "mrr@10": 0.0,
+          "ndcg@10": 0.0,
+          "doc_hit@3": 0.0
+        },
+        {
+          "qid": "q006",
+          "type": "metric",
+          "top3": [
+            "RB-DB-001#symptoms",
+            "PM-2024-011#summary",
+            "RB-DB-001#verification"
+          ],
+          "recall@3": 0.5,
+          "recall@5": 0.5,
+          "hit@3": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 0.8175295903539445,
+          "doc_hit@3": 1.0
+        },
+        {
+          "qid": "q007",
+          "type": "symptom",
+          "top3": [
+            "PM-2024-011#timeline",
+            "RB-DB-001#remediation",
+            "RB-DB-001#likely-causes"
+          ],
+          "recall@3": 0.6666666666666666,
+          "recall@5": 0.6666666666666666,
+          "hit@3": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 0.7039180890341347,
+          "doc_hit@3": 1.0
+        },
+        {
+          "qid": "q008",
+          "type": "symptom",
+          "top3": [
+            "PM-2024-003#timeline",
+            "PM-2024-003#root-cause",
+            "PM-2024-003#resolution-and-follow-ups"
+          ],
+          "recall@3": 0.3333333333333333,
+          "recall@5": 0.6666666666666666,
+          "hit@3": 1.0,
+          "mrr@10": 0.5,
+          "ndcg@10": 0.49818925746641285,
+          "doc_hit@3": 1.0
+        },
+        {
+          "qid": "q009",
+          "type": "log_paraphrase",
+          "top3": [
+            "PM-2024-003#resolution-and-follow-ups",
+            "EC-PG-53300#what-it-means",
+            "RB-DB-002#verification"
+          ],
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "hit@3": 0.0,
+          "mrr@10": 0.0,
+          "ndcg@10": 0.0,
+          "doc_hit@3": 0.0
+        },
+        {
+          "qid": "q010",
+          "type": "log_paraphrase",
+          "top3": [
+            "EC-PG-53300#what-it-means",
+            "EC-PG-53300#common-causes",
+            "PM-2024-003#root-cause"
+          ],
+          "recall@3": 0.5,
+          "recall@5": 0.5,
+          "hit@3": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 0.6131471927654584,
+          "doc_hit@3": 1.0
+        },
+        {
+          "qid": "q011",
+          "type": "metric",
+          "top3": [
+            "RB-CPU-001#symptoms",
+            "RB-CPU-001#verification",
+            "PM-2024-007#impact"
+          ],
+          "recall@3": 0.5,
+          "recall@5": 0.5,
+          "hit@3": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 0.7977228895450266,
+          "doc_hit@3": 1.0
+        },
+        {
+          "qid": "q012",
+          "type": "log_paraphrase",
+          "top3": [
+            "PM-2025-008#timeline",
+            "EC-HTTP-429#how-to-fix",
+            "PM-2025-006#impact"
+          ],
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "hit@3": 0.0,
+          "mrr@10": 0.14285714285714285,
+          "ndcg@10": 0.29769321486741446,
+          "doc_hit@3": 0.0
+        },
+        {
+          "qid": "q013",
+          "type": "log_paraphrase",
+          "top3": [
+            "RB-QUEUE-001#remediation",
+            "EC-PG-40P01#what-it-means",
+            "RB-QUEUE-001#symptoms"
+          ],
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "hit@3": 0.0,
+          "mrr@10": 0.14285714285714285,
+          "ndcg@10": 0.20438239758848611,
+          "doc_hit@3": 0.0
+        },
+        {
+          "qid": "q014",
+          "type": "symptom",
+          "top3": [
+            "PM-2025-006#timeline",
+            "PM-2025-006#root-cause",
+            "PM-2025-006#summary"
+          ],
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "hit@3": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0,
+          "doc_hit@3": 1.0
+        },
+        {
+          "qid": "q015",
+          "type": "metric",
+          "top3": [
+            "PM-2024-007#impact",
+            "RB-CPU-001#verification",
+            "PM-2024-007#timeline"
+          ],
+          "recall@3": 0.0,
+          "recall@5": 0.5,
+          "hit@3": 0.0,
+          "mrr@10": 0.2,
+          "ndcg@10": 0.23719771276929622,
+          "doc_hit@3": 1.0
+        },
+        {
+          "qid": "q016",
+          "type": "log_exact",
+          "top3": [
+            "EC-CGROUP-THROTTLE#what-it-means",
+            "EC-CGROUP-THROTTLE#how-to-fix",
+            "EC-CGROUP-THROTTLE#common-causes"
+          ],
+          "recall@3": 0.5,
+          "recall@5": 0.5,
+          "hit@3": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 0.7903864795495061,
+          "doc_hit@3": 1.0
+        },
+        {
+          "qid": "q017",
+          "type": "log_exact",
+          "top3": [
+            "EC-JVM-OOM#what-it-means",
+            "EC-JVM-OOM#common-causes",
+            "EC-JVM-OOM#how-to-fix"
+          ],
+          "recall@3": 0.5,
+          "recall@5": 0.5,
+          "hit@3": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 0.6131471927654584,
+          "doc_hit@3": 1.0
+        },
+        {
+          "qid": "q018",
+          "type": "log_exact",
+          "top3": [
+            "EC-JVM-OOM#what-it-means",
+            "EC-JVM-OOM#how-to-fix",
+            "EC-JVM-OOM#common-causes"
+          ],
+          "recall@3": 0.3333333333333333,
+          "recall@5": 0.6666666666666666,
+          "hit@3": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 0.6508205185601091,
+          "doc_hit@3": 1.0
+        },
+        {
+          "qid": "q019",
+          "type": "log_exact",
+          "top3": [
+            "EC-K8S-137#how-to-fix",
+            "EC-K8S-137#what-it-means",
+            "EC-K8S-137#common-causes"
+          ],
+          "recall@3": 0.5,
+          "recall@5": 1.0,
+          "hit@3": 1.0,
+          "mrr@10": 0.5,
+          "ndcg@10": 0.6509209298071326,
+          "doc_hit@3": 1.0
+        },
+        {
+          "qid": "q020",
+          "type": "log_paraphrase",
+          "top3": [
+            "EC-JVM-OOM#what-it-means",
+            "RB-MEM-001#symptoms",
+            "RB-MEM-001#likely-causes"
+          ],
+          "recall@3": 0.6666666666666666,
+          "recall@5": 0.6666666666666666,
+          "hit@3": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 0.7653606369886217,
+          "doc_hit@3": 1.0
+        },
+        {
+          "qid": "q021",
+          "type": "log_paraphrase",
+          "top3": [
+            "EC-JVM-OOM#how-to-fix",
+            "EC-JVM-OOM#what-it-means",
+            "EC-LINUX-ENOSPC#what-it-means"
+          ],
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "hit@3": 0.0,
+          "mrr@10": 0.0,
+          "ndcg@10": 0.0,
+          "doc_hit@3": 0.0
+        },
+        {
+          "qid": "q022",
+          "type": "metric",
+          "top3": [
+            "PM-2024-009#summary",
+            "RB-MEM-001#symptoms",
+            "RB-MEM-001#remediation"
+          ],
+          "recall@3": 0.3333333333333333,
+          "recall@5": 0.3333333333333333,
+          "hit@3": 1.0,
+          "mrr@10": 0.5,
+          "ndcg@10": 0.2960819109658652,
+          "doc_hit@3": 1.0
+        },
+        {
+          "qid": "q023",
+          "type": "symptom",
+          "top3": [
+            "PM-2025-004#summary",
+            "PM-2025-004#timeline",
+            "RB-QUEUE-001#remediation"
+          ],
+          "recall@3": 0.6666666666666666,
+          "recall@5": 0.6666666666666666,
+          "hit@3": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 0.7653606369886217,
+          "doc_hit@3": 1.0
+        },
+        {
+          "qid": "q024",
+          "type": "symptom",
+          "top3": [
+            "PM-2024-009#root-cause",
+            "PM-2024-009#timeline",
+            "PM-2024-009#summary"
+          ],
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "hit@3": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 0.9197207891481876,
+          "doc_hit@3": 1.0
+        },
+        {
+          "qid": "q025",
+          "type": "log_exact",
+          "top3": [
+            "EC-NET-ETIMEDOUT#what-it-means",
+            "EC-HIKARI-001#what-it-means",
+            "EC-HTTP-504#what-it-means"
+          ],
+          "recall@3": 0.5,
+          "recall@5": 0.5,
+          "hit@3": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 0.7903864795495061,
+          "doc_hit@3": 1.0
+        },
+        {
+          "qid": "q026",
+          "type": "log_exact",
+          "top3": [
+            "EC-HTTP-504#what-it-means",
+            "EC-HTTP-503#what-it-means",
+            "EC-HTTP-504#common-causes"
+          ],
+          "recall@3": 0.5,
+          "recall@5": 0.5,
+          "hit@3": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 0.8065735963827293,
+          "doc_hit@3": 1.0
+        },
+        {
+          "qid": "q027",
+          "type": "log_paraphrase",
+          "top3": [
+            "PM-2024-012#resolution-and-follow-ups",
+            "PM-2024-012#root-cause",
+            "PM-2025-008#resolution-and-follow-ups"
+          ],
+          "recall@3": 0.0,
+          "recall@5": 0.5,
+          "hit@3": 0.0,
+          "mrr@10": 0.2,
+          "ndcg@10": 0.23719771276929622,
+          "doc_hit@3": 1.0
+        },
+        {
+          "qid": "q028",
+          "type": "log_paraphrase",
+          "top3": [
+            "EC-HTTP-429#common-causes",
+            "RB-API-001#diagnosis",
+            "EC-HTTP-429#how-to-fix"
+          ],
+          "recall@3": 0.5,
+          "recall@5": 0.5,
+          "hit@3": 1.0,
+          "mrr@10": 0.5,
+          "ndcg@10": 0.38685280723454163,
+          "doc_hit@3": 1.0
+        },
+        {
+          "qid": "q029",
+          "type": "metric",
+          "top3": [
+            "PM-2025-008#timeline",
+            "RB-CPU-001#verification",
+            "RB-API-001#symptoms"
+          ],
+          "recall@3": 0.5,
+          "recall@5": 0.5,
+          "hit@3": 1.0,
+          "mrr@10": 0.3333333333333333,
+          "ndcg@10": 0.3065735963827292,
+          "doc_hit@3": 1.0
+        },
+        {
+          "qid": "q030",
+          "type": "symptom",
+          "top3": [
+            "PM-2025-008#timeline",
+            "PM-2025-008#summary",
+            "PM-2025-008#root-cause"
+          ],
+          "recall@3": 0.6666666666666666,
+          "recall@5": 0.6666666666666666,
+          "hit@3": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 0.7653606369886217,
+          "doc_hit@3": 1.0
+        },
+        {
+          "qid": "q031",
+          "type": "log_exact",
+          "top3": [
+            "EC-NET-ETIMEDOUT#what-it-means",
+            "EC-NET-ETIMEDOUT#how-to-fix",
+            "PM-2024-012#root-cause"
+          ],
+          "recall@3": 0.5,
+          "recall@5": 0.5,
+          "hit@3": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 0.6131471927654584,
+          "doc_hit@3": 1.0
+        },
+        {
+          "qid": "q032",
+          "type": "log_exact",
+          "top3": [
+            "EC-HTTP-503#how-to-fix",
+            "EC-HTTP-503#common-causes",
+            "EC-HTTP-503#what-it-means"
+          ],
+          "recall@3": 0.5,
+          "recall@5": 1.0,
+          "hit@3": 1.0,
+          "mrr@10": 0.3333333333333333,
+          "ndcg@10": 0.5706417189553201,
+          "doc_hit@3": 1.0
+        },
+        {
+          "qid": "q033",
+          "type": "log_exact",
+          "top3": [
+            "EC-NET-ECONNREFUSED#what-it-means",
+            "EC-NET-ECONNREFUSED#common-causes",
+            "EC-DNS-EAI_AGAIN#what-it-means"
+          ],
+          "recall@3": 0.5,
+          "recall@5": 0.5,
+          "hit@3": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 0.6131471927654584,
+          "doc_hit@3": 1.0
+        },
+        {
+          "qid": "q034",
+          "type": "log_exact",
+          "top3": [
+            "EC-NET-ECONNREFUSED#common-causes",
+            "EC-HTTP-503#what-it-means",
+            "EC-HTTP-504#common-causes"
+          ],
+          "recall@3": 0.5,
+          "recall@5": 0.5,
+          "hit@3": 1.0,
+          "mrr@10": 0.5,
+          "ndcg@10": 0.38685280723454163,
+          "doc_hit@3": 1.0
+        },
+        {
+          "qid": "q035",
+          "type": "log_paraphrase",
+          "top3": [
+            "RB-PAY-002#symptoms",
+            "PM-2024-012#root-cause",
+            "PM-2024-005#summary"
+          ],
+          "recall@3": 0.6666666666666666,
+          "recall@5": 1.0,
+          "hit@3": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 0.9060254355346823,
+          "doc_hit@3": 1.0
+        },
+        {
+          "qid": "q036",
+          "type": "log_paraphrase",
+          "top3": [
+            "RB-PAY-002#remediation",
+            "RB-PAY-002#verification",
+            "PM-2024-005#resolution-and-follow-ups"
+          ],
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "hit@3": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 0.9197207891481876,
+          "doc_hit@3": 1.0
+        },
+        {
+          "qid": "q037",
+          "type": "metric",
+          "top3": [
+            "PM-2024-005#timeline",
+            "RB-PAY-002#symptoms",
+            "PM-2025-008#timeline"
+          ],
+          "recall@3": 0.5,
+          "recall@5": 1.0,
+          "hit@3": 1.0,
+          "mrr@10": 0.5,
+          "ndcg@10": 0.6240505200038379,
+          "doc_hit@3": 1.0
+        },
+        {
+          "qid": "q038",
+          "type": "symptom",
+          "top3": [
+            "PM-2025-010#summary",
+            "PM-2025-010#impact",
+            "RB-PAY-002#symptoms"
+          ],
+          "recall@3": 0.3333333333333333,
+          "recall@5": 0.3333333333333333,
+          "hit@3": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 0.6049306994552042,
+          "doc_hit@3": 1.0
+        },
+        {
+          "qid": "q039",
+          "type": "log_paraphrase",
+          "top3": [
+            "PM-2025-012#timeline",
+            "EC-AMQP-MAXLEN#common-causes",
+            "PM-2025-012#resolution-and-follow-ups"
+          ],
+          "recall@3": 0.0,
+          "recall@5": 0.3333333333333333,
+          "hit@3": 0.0,
+          "mrr@10": 0.2,
+          "ndcg@10": 0.3379680345449381,
+          "doc_hit@3": 1.0
+        },
+        {
+          "qid": "q040",
+          "type": "log_exact",
+          "top3": [
+            "EC-AMQP-MAXLEN#what-it-means",
+            "EC-AMQP-MAXLEN#how-to-fix",
+            "EC-AMQP-MAXLEN#common-causes"
+          ],
+          "recall@3": 0.5,
+          "recall@5": 0.5,
+          "hit@3": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 0.6131471927654584,
+          "doc_hit@3": 1.0
+        },
+        {
+          "qid": "q041",
+          "type": "log_paraphrase",
+          "top3": [
+            "RB-THREAD-001#verification",
+            "EC-PG-40P01#what-it-means",
+            "PM-2024-014#summary"
+          ],
+          "recall@3": 0.3333333333333333,
+          "recall@5": 1.0,
+          "hit@3": 1.0,
+          "mrr@10": 0.3333333333333333,
+          "ndcg@10": 0.6182885020492784,
+          "doc_hit@3": 1.0
+        },
+        {
+          "qid": "q042",
+          "type": "metric",
+          "top3": [
+            "RB-QUEUE-001#symptoms",
+            "RB-QUEUE-001#verification",
+            "EC-AMQP-MAXLEN#how-to-fix"
+          ],
+          "recall@3": 0.5,
+          "recall@5": 1.0,
+          "hit@3": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 0.8503449055347546,
+          "doc_hit@3": 1.0
+        },
+        {
+          "qid": "q043",
+          "type": "symptom",
+          "top3": [
+            "PM-2024-014#impact",
+            "PM-2025-012#impact",
+            "PM-2025-012#timeline"
+          ],
+          "recall@3": 0.5,
+          "recall@5": 0.5,
+          "hit@3": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 0.8065735963827293,
+          "doc_hit@3": 1.0
+        },
+        {
+          "qid": "q044",
+          "type": "symptom",
+          "top3": [
+            "PM-2025-012#timeline",
+            "RB-QUEUE-001#likely-causes",
+            "PM-2025-012#summary"
+          ],
+          "recall@3": 0.5,
+          "recall@5": 1.0,
+          "hit@3": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 0.8772153153380493,
+          "doc_hit@3": 1.0
+        },
+        {
+          "qid": "q045",
+          "type": "log_exact",
+          "top3": [
+            "EC-CONFIG-MISSING#common-causes",
+            "EC-CONFIG-MISSING#how-to-fix",
+            "EC-CONFIG-MISSING#what-it-means"
+          ],
+          "recall@3": 0.3333333333333333,
+          "recall@5": 0.6666666666666666,
+          "hit@3": 1.0,
+          "mrr@10": 0.3333333333333333,
+          "ndcg@10": 0.4367467095119258,
+          "doc_hit@3": 1.0
+        },
+        {
+          "qid": "q046",
+          "type": "log_paraphrase",
+          "top3": [
+            "EC-CONFIG-MISSING#what-it-means",
+            "EC-CONFIG-MISSING#common-causes",
+            "RB-TLS-001#verification"
+          ],
+          "recall@3": 0.3333333333333333,
+          "recall@5": 0.3333333333333333,
+          "hit@3": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 0.617319681505689,
+          "doc_hit@3": 1.0
+        },
+        {
+          "qid": "q047",
+          "type": "log_exact",
+          "top3": [
+            "EC-CONFIG-MISSING#what-it-means",
+            "PM-2025-010#root-cause",
+            "EC-TLS-X509#what-it-means"
+          ],
+          "recall@3": 0.5,
+          "recall@5": 0.5,
+          "hit@3": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 0.6131471927654584,
+          "doc_hit@3": 1.0
+        },
+        {
+          "qid": "q048",
+          "type": "log_paraphrase",
+          "top3": [
+            "PM-2025-003#summary",
+            "EC-LINUX-ENOSPC#what-it-means",
+            "PM-2025-003#timeline"
+          ],
+          "recall@3": 0.3333333333333333,
+          "recall@5": 0.3333333333333333,
+          "hit@3": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 0.46927872602275644,
+          "doc_hit@3": 1.0
+        },
+        {
+          "qid": "q049",
+          "type": "metric",
+          "top3": [
+            "PM-2024-001#timeline",
+            "RB-DEPLOY-001#symptoms",
+            "RB-DEPLOY-001#verification"
+          ],
+          "recall@3": 0.5,
+          "recall@5": 1.0,
+          "hit@3": 1.0,
+          "mrr@10": 0.5,
+          "ndcg@10": 0.6240505200038379,
+          "doc_hit@3": 1.0
+        },
+        {
+          "qid": "q050",
+          "type": "log_paraphrase",
+          "top3": [
+            "EC-CONFIG-MISSING#what-it-means",
+            "PM-2024-001#summary",
+            "RB-TLS-001#verification"
+          ],
+          "recall@3": 0.5,
+          "recall@5": 0.5,
+          "hit@3": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 0.6131471927654584,
+          "doc_hit@3": 1.0
+        },
+        {
+          "qid": "q051",
+          "type": "log_exact",
+          "top3": [
+            "EC-PG-40P01#what-it-means",
+            "EC-PG-40P01#common-causes",
+            "EC-PG-40P01#how-to-fix"
+          ],
+          "recall@3": 0.5,
+          "recall@5": 1.0,
+          "hit@3": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 0.8772153153380493,
+          "doc_hit@3": 1.0
+        },
+        {
+          "qid": "q052",
+          "type": "log_exact",
+          "top3": [
+            "EC-PG-57014#what-it-means",
+            "EC-PG-57014#common-causes",
+            "EC-PG-57014#how-to-fix"
+          ],
+          "recall@3": 0.5,
+          "recall@5": 1.0,
+          "hit@3": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 0.8772153153380493,
+          "doc_hit@3": 1.0
+        },
+        {
+          "qid": "q053",
+          "type": "log_exact",
+          "top3": [
+            "EC-DNS-EAI_AGAIN#what-it-means",
+            "EC-DNS-EAI_AGAIN#how-to-fix",
+            "EC-DNS-EAI_AGAIN#common-causes"
+          ],
+          "recall@3": 0.5,
+          "recall@5": 0.5,
+          "hit@3": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 0.6131471927654584,
+          "doc_hit@3": 1.0
+        },
+        {
+          "qid": "q054",
+          "type": "symptom",
+          "top3": [
+            "PM-2025-007#timeline",
+            "PM-2025-007#resolution-and-follow-ups",
+            "PM-2025-007#root-cause"
+          ],
+          "recall@3": 0.3333333333333333,
+          "recall@5": 0.6666666666666666,
+          "hit@3": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 0.8385465274895063,
+          "doc_hit@3": 1.0
+        },
+        {
+          "qid": "q055",
+          "type": "log_exact",
+          "top3": [
+            "EC-TLS-X509#common-causes",
+            "EC-TLS-X509#what-it-means",
+            "EC-TLS-X509#how-to-fix"
+          ],
+          "recall@3": 0.5,
+          "recall@5": 0.5,
+          "hit@3": 1.0,
+          "mrr@10": 0.5,
+          "ndcg@10": 0.38685280723454163,
+          "doc_hit@3": 1.0
+        },
+        {
+          "qid": "q056",
+          "type": "log_paraphrase",
+          "top3": [
+            "PM-2024-016#summary",
+            "PM-2024-016#impact",
+            "EC-TLS-X509#common-causes"
+          ],
+          "recall@3": 0.5,
+          "recall@5": 0.5,
+          "hit@3": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 0.8175295903539445,
+          "doc_hit@3": 1.0
+        },
+        {
+          "qid": "q057",
+          "type": "log_exact",
+          "top3": [
+            "EC-LINUX-ENOSPC#what-it-means",
+            "EC-LINUX-ENOSPC#how-to-fix",
+            "EC-LINUX-ENOSPC#common-causes"
+          ],
+          "recall@3": 0.5,
+          "recall@5": 0.5,
+          "hit@3": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 0.7903864795495061,
+          "doc_hit@3": 1.0
+        },
+        {
+          "qid": "q058",
+          "type": "log_paraphrase",
+          "top3": [
+            "PM-2025-009#impact",
+            "EC-K8S-137#common-causes",
+            "RB-DISK-001#symptoms"
+          ],
+          "recall@3": 0.5,
+          "recall@5": 1.0,
+          "hit@3": 1.0,
+          "mrr@10": 0.3333333333333333,
+          "ndcg@10": 0.5706417189553201,
+          "doc_hit@3": 1.0
+        },
+        {
+          "qid": "q059",
+          "type": "metric",
+          "top3": [
+            "RB-CACHE-001#symptoms",
+            "RB-CACHE-001#verification",
+            "PM-2024-018#resolution-and-follow-ups"
+          ],
+          "recall@3": 0.5,
+          "recall@5": 1.0,
+          "hit@3": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 0.8503449055347546,
+          "doc_hit@3": 1.0
+        },
+        {
+          "qid": "q060",
+          "type": "log_exact",
+          "top3": [
+            "EC-HTTP-429#how-to-fix",
+            "EC-HTTP-429#common-causes",
+            "EC-HTTP-429#what-it-means"
+          ],
+          "recall@3": 0.5,
+          "recall@5": 0.5,
+          "hit@3": 1.0,
+          "mrr@10": 0.3333333333333333,
+          "ndcg@10": 0.48381288316677695,
+          "doc_hit@3": 1.0
+        },
+        {
+          "qid": "q061",
+          "type": "metric",
+          "top3": [
+            "PM-2025-011#summary",
+            "RB-API-001#remediation",
+            "PM-2025-008#timeline"
+          ],
+          "recall@3": 0.5,
+          "recall@5": 0.5,
+          "hit@3": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 0.6131471927654584,
+          "doc_hit@3": 1.0
+        },
+        {
+          "qid": "q062",
+          "type": "log_paraphrase",
+          "top3": [
+            "RB-THREAD-001#symptoms",
+            "RB-THREAD-001#diagnosis",
+            "RB-THREAD-001#verification"
+          ],
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "hit@3": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0,
+          "doc_hit@3": 1.0
+        },
+        {
+          "qid": "q063",
+          "type": "symptom",
+          "top3": [
+            "RB-CFG-001#symptoms",
+            "RB-DEPLOY-001#likely-causes",
+            "RB-DEPLOY-001#symptoms"
+          ],
+          "recall@3": 0.5,
+          "recall@5": 0.5,
+          "hit@3": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 0.6131471927654584,
+          "doc_hit@3": 1.0
+        },
+        {
+          "qid": "q064",
+          "type": "symptom",
+          "top3": [
+            "RB-DB-002#likely-causes",
+            "RB-DB-002#symptoms",
+            "EC-PG-40P01#common-causes"
+          ],
+          "recall@3": 0.5,
+          "recall@5": 0.5,
+          "hit@3": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 0.6131471927654584,
+          "doc_hit@3": 1.0
+        }
+      ],
+      "ci95": {
+        "recall@3": [
+          0.401,
+          0.5104
+        ],
+        "mrr@10": [
+          0.6798,
+          0.8422
+        ],
+        "hit@3": [
+          0.7812,
+          0.9531
+        ]
+      }
+    },
+    "hybrid": {
+      "overall": {
+        "recall@3": 0.5,
+        "recall@5": 0.625,
+        "hit@3": 0.9219,
+        "mrr@10": 0.8037,
+        "ndcg@10": 0.6648,
+        "doc_hit@3": 0.9531
+      },
+      "by_query_type": {
+        "log_exact": {
+          "n": 23,
+          "recall@3": 0.4783,
+          "hit@3": 1.0,
+          "mrr@10": 0.8696
+        },
+        "log_paraphrase": {
+          "n": 19,
+          "recall@3": 0.4649,
+          "hit@3": 0.7895,
+          "mrr@10": 0.7072
+        },
+        "metric": {
+          "n": 10,
+          "recall@3": 0.4833,
+          "hit@3": 0.9,
+          "mrr@10": 0.65
+        },
+        "symptom": {
+          "n": 12,
+          "recall@3": 0.6111,
+          "hit@3": 1.0,
+          "mrr@10": 0.9583
+        }
+      },
+      "latency_ms": {
+        "p50": 12.94,
+        "p95": 17.93,
+        "mean": 13.39
+      },
+      "per_query": [
+        {
+          "qid": "q001",
+          "type": "log_exact",
+          "top3": [
+            "EC-PG-53300#what-it-means",
+            "EC-PG-53300#common-causes",
+            "EC-PG-53300#how-to-fix"
+          ],
+          "recall@3": 0.3333333333333333,
+          "recall@5": 0.3333333333333333,
+          "hit@3": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 0.46927872602275644,
+          "doc_hit@3": 1.0
+        },
+        {
+          "qid": "q002",
+          "type": "log_exact",
+          "top3": [
+            "EC-PG-53300#what-it-means",
+            "EC-PG-53300#common-causes",
+            "PM-2024-003#root-cause"
+          ],
+          "recall@3": 0.5,
+          "recall@5": 0.5,
+          "hit@3": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 0.6131471927654584,
+          "doc_hit@3": 1.0
+        },
+        {
+          "qid": "q003",
+          "type": "log_exact",
+          "top3": [
+            "EC-HIKARI-001#what-it-means",
+            "EC-HIKARI-001#common-causes",
+            "EC-HIKARI-001#how-to-fix"
+          ],
+          "recall@3": 0.5,
+          "recall@5": 0.5,
+          "hit@3": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 0.8175295903539445,
+          "doc_hit@3": 1.0
+        },
+        {
+          "qid": "q004",
+          "type": "log_exact",
+          "top3": [
+            "EC-SQLA-QUEUEPOOL#what-it-means",
+            "EC-SQLA-QUEUEPOOL#how-to-fix",
+            "EC-SQLA-QUEUEPOOL#common-causes"
+          ],
+          "recall@3": 0.5,
+          "recall@5": 0.5,
+          "hit@3": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 0.6131471927654584,
+          "doc_hit@3": 1.0
+        },
+        {
+          "qid": "q005",
+          "type": "log_paraphrase",
+          "top3": [
+            "PM-2024-003#summary",
+            "PM-2024-003#root-cause",
+            "PM-2024-011#summary"
+          ],
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "hit@3": 0.0,
+          "mrr@10": 0.125,
+          "ndcg@10": 0.1480409554829326,
+          "doc_hit@3": 0.0
+        },
+        {
+          "qid": "q006",
+          "type": "metric",
+          "top3": [
+            "RB-DB-001#symptoms",
+            "RB-DB-001#verification",
+            "RB-CPU-001#verification"
+          ],
+          "recall@3": 0.5,
+          "recall@5": 0.5,
+          "hit@3": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 0.7903864795495061,
+          "doc_hit@3": 1.0
+        },
+        {
+          "qid": "q007",
+          "type": "symptom",
+          "top3": [
+            "PM-2024-011#timeline",
+            "RB-DB-001#remediation",
+            "PM-2024-011#resolution-and-follow-ups"
+          ],
+          "recall@3": 0.3333333333333333,
+          "recall@5": 0.3333333333333333,
+          "hit@3": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 0.46927872602275644,
+          "doc_hit@3": 1.0
+        },
+        {
+          "qid": "q008",
+          "type": "symptom",
+          "top3": [
+            "PM-2024-003#root-cause",
+            "PM-2024-003#timeline",
+            "PM-2024-003#resolution-and-follow-ups"
+          ],
+          "recall@3": 0.3333333333333333,
+          "recall@5": 0.6666666666666666,
+          "hit@3": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 0.6713860725233041,
+          "doc_hit@3": 1.0
+        },
+        {
+          "qid": "q009",
+          "type": "log_paraphrase",
+          "top3": [
+            "PM-2024-003#resolution-and-follow-ups",
+            "PM-2025-002#timeline",
+            "PM-2025-002#summary"
+          ],
+          "recall@3": 0.5,
+          "recall@5": 0.5,
+          "hit@3": 1.0,
+          "mrr@10": 0.3333333333333333,
+          "ndcg@10": 0.3065735963827292,
+          "doc_hit@3": 1.0
+        },
+        {
+          "qid": "q010",
+          "type": "log_paraphrase",
+          "top3": [
+            "EC-PG-53300#what-it-means",
+            "EC-PG-53300#common-causes",
+            "EC-HTTP-429#common-causes"
+          ],
+          "recall@3": 0.5,
+          "recall@5": 0.5,
+          "hit@3": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 0.6131471927654584,
+          "doc_hit@3": 1.0
+        },
+        {
+          "qid": "q011",
+          "type": "metric",
+          "top3": [
+            "RB-CPU-001#verification",
+            "EC-CGROUP-THROTTLE#what-it-means",
+            "EC-CGROUP-THROTTLE#how-to-fix"
+          ],
+          "recall@3": 0.5,
+          "recall@5": 0.5,
+          "hit@3": 1.0,
+          "mrr@10": 0.5,
+          "ndcg@10": 0.6052602440527057,
+          "doc_hit@3": 1.0
+        },
+        {
+          "qid": "q012",
+          "type": "log_paraphrase",
+          "top3": [
+            "RB-CPU-001#verification",
+            "RB-CPU-001#likely-causes",
+            "RB-NET-001#verification"
+          ],
+          "recall@3": 0.3333333333333333,
+          "recall@5": 0.6666666666666666,
+          "hit@3": 1.0,
+          "mrr@10": 0.5,
+          "ndcg@10": 0.49818925746641285,
+          "doc_hit@3": 1.0
+        },
+        {
+          "qid": "q013",
+          "type": "log_paraphrase",
+          "top3": [
+            "RB-QUEUE-001#remediation",
+            "EC-AMQP-MAXLEN#how-to-fix",
+            "EC-PG-40P01#what-it-means"
+          ],
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "hit@3": 0.0,
+          "mrr@10": 0.1111111111111111,
+          "ndcg@10": 0.18457569677956817,
+          "doc_hit@3": 0.0
+        },
+        {
+          "qid": "q014",
+          "type": "symptom",
+          "top3": [
+            "PM-2025-006#timeline",
+            "RB-CPU-001#diagnosis",
+            "RB-K8S-001#diagnosis"
+          ],
+          "recall@3": 0.5,
+          "recall@5": 0.5,
+          "hit@3": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 0.8065735963827293,
+          "doc_hit@3": 1.0
+        },
+        {
+          "qid": "q015",
+          "type": "metric",
+          "top3": [
+            "PM-2024-007#timeline",
+            "RB-CPU-001#verification",
+            "RB-CPU-001#symptoms"
+          ],
+          "recall@3": 0.5,
+          "recall@5": 1.0,
+          "hit@3": 1.0,
+          "mrr@10": 0.3333333333333333,
+          "ndcg@10": 0.5437713091520254,
+          "doc_hit@3": 1.0
+        },
+        {
+          "qid": "q016",
+          "type": "log_exact",
+          "top3": [
+            "EC-CGROUP-THROTTLE#what-it-means",
+            "EC-CGROUP-THROTTLE#common-causes",
+            "EC-CGROUP-THROTTLE#how-to-fix"
+          ],
+          "recall@3": 0.5,
+          "recall@5": 1.0,
+          "hit@3": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 0.8772153153380493,
+          "doc_hit@3": 1.0
+        },
+        {
+          "qid": "q017",
+          "type": "log_exact",
+          "top3": [
+            "EC-JVM-OOM#what-it-means",
+            "EC-JVM-OOM#common-causes",
+            "EC-JVM-OOM#how-to-fix"
+          ],
+          "recall@3": 0.5,
+          "recall@5": 0.5,
+          "hit@3": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 0.8175295903539445,
+          "doc_hit@3": 1.0
+        },
+        {
+          "qid": "q018",
+          "type": "log_exact",
+          "top3": [
+            "EC-JVM-OOM#what-it-means",
+            "EC-JVM-OOM#common-causes",
+            "EC-JVM-OOM#how-to-fix"
+          ],
+          "recall@3": 0.3333333333333333,
+          "recall@5": 0.6666666666666666,
+          "hit@3": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 0.6713860725233041,
+          "doc_hit@3": 1.0
+        },
+        {
+          "qid": "q019",
+          "type": "log_exact",
+          "top3": [
+            "EC-K8S-137#how-to-fix",
+            "EC-K8S-137#what-it-means",
+            "EC-K8S-137#common-causes"
+          ],
+          "recall@3": 0.5,
+          "recall@5": 1.0,
+          "hit@3": 1.0,
+          "mrr@10": 0.5,
+          "ndcg@10": 0.6509209298071326,
+          "doc_hit@3": 1.0
+        },
+        {
+          "qid": "q020",
+          "type": "log_paraphrase",
+          "top3": [
+            "EC-JVM-OOM#what-it-means",
+            "RB-MEM-001#verification",
+            "RB-MEM-001#diagnosis"
+          ],
+          "recall@3": 0.6666666666666666,
+          "recall@5": 0.6666666666666666,
+          "hit@3": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 0.86034433104172,
+          "doc_hit@3": 1.0
+        },
+        {
+          "qid": "q021",
+          "type": "log_paraphrase",
+          "top3": [
+            "EC-JVM-OOM#how-to-fix",
+            "EC-JVM-OOM#what-it-means",
+            "EC-JVM-OOM#common-causes"
+          ],
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "hit@3": 0.0,
+          "mrr@10": 0.16666666666666666,
+          "ndcg@10": 0.4227898344066503,
+          "doc_hit@3": 1.0
+        },
+        {
+          "qid": "q022",
+          "type": "metric",
+          "top3": [
+            "PM-2024-009#summary",
+            "RB-MEM-001#symptoms",
+            "RB-K8S-001#remediation"
+          ],
+          "recall@3": 0.3333333333333333,
+          "recall@5": 0.3333333333333333,
+          "hit@3": 1.0,
+          "mrr@10": 0.5,
+          "ndcg@10": 0.4632423659320675,
+          "doc_hit@3": 1.0
+        },
+        {
+          "qid": "q023",
+          "type": "symptom",
+          "top3": [
+            "PM-2025-004#summary",
+            "PM-2025-004#timeline",
+            "EC-K8S-137#how-to-fix"
+          ],
+          "recall@3": 0.6666666666666666,
+          "recall@5": 0.6666666666666666,
+          "hit@3": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 0.9134015924715543,
+          "doc_hit@3": 1.0
+        },
+        {
+          "qid": "q024",
+          "type": "symptom",
+          "top3": [
+            "PM-2024-009#root-cause",
+            "PM-2024-009#summary",
+            "PM-2024-009#timeline"
+          ],
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "hit@3": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0,
+          "doc_hit@3": 1.0
+        },
+        {
+          "qid": "q025",
+          "type": "log_exact",
+          "top3": [
+            "EC-NET-ETIMEDOUT#what-it-means",
+            "EC-HTTP-504#what-it-means",
+            "EC-HIKARI-001#what-it-means"
+          ],
+          "recall@3": 0.5,
+          "recall@5": 0.5,
+          "hit@3": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 0.6131471927654584,
+          "doc_hit@3": 1.0
+        },
+        {
+          "qid": "q026",
+          "type": "log_exact",
+          "top3": [
+            "EC-HTTP-504#what-it-means",
+            "EC-HTTP-503#what-it-means",
+            "EC-HTTP-504#common-causes"
+          ],
+          "recall@3": 0.5,
+          "recall@5": 0.5,
+          "hit@3": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 0.6131471927654584,
+          "doc_hit@3": 1.0
+        },
+        {
+          "qid": "q027",
+          "type": "log_paraphrase",
+          "top3": [
+            "PM-2024-012#resolution-and-follow-ups",
+            "PM-2024-014#resolution-and-follow-ups",
+            "PM-2024-012#root-cause"
+          ],
+          "recall@3": 0.0,
+          "recall@5": 0.5,
+          "hit@3": 0.0,
+          "mrr@10": 0.2,
+          "ndcg@10": 0.23719771276929622,
+          "doc_hit@3": 1.0
+        },
+        {
+          "qid": "q028",
+          "type": "log_paraphrase",
+          "top3": [
+            "RB-API-001#diagnosis",
+            "EC-HTTP-429#common-causes",
+            "EC-HTTP-429#how-to-fix"
+          ],
+          "recall@3": 0.5,
+          "recall@5": 0.5,
+          "hit@3": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 0.6131471927654584,
+          "doc_hit@3": 1.0
+        },
+        {
+          "qid": "q029",
+          "type": "metric",
+          "top3": [
+            "PM-2025-008#timeline",
+            "RB-API-001#symptoms",
+            "RB-CPU-001#verification"
+          ],
+          "recall@3": 0.5,
+          "recall@5": 0.5,
+          "hit@3": 1.0,
+          "mrr@10": 0.5,
+          "ndcg@10": 0.38685280723454163,
+          "doc_hit@3": 1.0
+        },
+        {
+          "qid": "q030",
+          "type": "symptom",
+          "top3": [
+            "PM-2025-008#timeline",
+            "PM-2025-008#summary",
+            "PM-2025-008#impact"
+          ],
+          "recall@3": 0.6666666666666666,
+          "recall@5": 0.6666666666666666,
+          "hit@3": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 0.9217868789962071,
+          "doc_hit@3": 1.0
+        },
+        {
+          "qid": "q031",
+          "type": "log_exact",
+          "top3": [
+            "EC-NET-ETIMEDOUT#what-it-means",
+            "EC-NET-ETIMEDOUT#how-to-fix",
+            "PM-2024-012#root-cause"
+          ],
+          "recall@3": 0.5,
+          "recall@5": 0.5,
+          "hit@3": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 0.6131471927654584,
+          "doc_hit@3": 1.0
+        },
+        {
+          "qid": "q032",
+          "type": "log_exact",
+          "top3": [
+            "EC-HTTP-503#common-causes",
+            "EC-HTTP-503#how-to-fix",
+            "EC-HTTP-503#what-it-means"
+          ],
+          "recall@3": 0.5,
+          "recall@5": 1.0,
+          "hit@3": 1.0,
+          "mrr@10": 0.3333333333333333,
+          "ndcg@10": 0.5437713091520254,
+          "doc_hit@3": 1.0
+        },
+        {
+          "qid": "q033",
+          "type": "log_exact",
+          "top3": [
+            "EC-NET-ECONNREFUSED#what-it-means",
+            "RB-NET-001#verification",
+            "EC-PG-53300#what-it-means"
+          ],
+          "recall@3": 0.5,
+          "recall@5": 0.5,
+          "hit@3": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 0.6131471927654584,
+          "doc_hit@3": 1.0
+        },
+        {
+          "qid": "q034",
+          "type": "log_exact",
+          "top3": [
+            "EC-HTTP-503#what-it-means",
+            "EC-NET-ECONNREFUSED#what-it-means",
+            "RB-DB-001#remediation"
+          ],
+          "recall@3": 0.5,
+          "recall@5": 0.5,
+          "hit@3": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 0.6131471927654584,
+          "doc_hit@3": 1.0
+        },
+        {
+          "qid": "q035",
+          "type": "log_paraphrase",
+          "top3": [
+            "RB-PAY-002#symptoms",
+            "PM-2024-012#root-cause",
+            "PM-2024-005#summary"
+          ],
+          "recall@3": 0.6666666666666666,
+          "recall@5": 1.0,
+          "hit@3": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 0.9060254355346823,
+          "doc_hit@3": 1.0
+        },
+        {
+          "qid": "q036",
+          "type": "log_paraphrase",
+          "top3": [
+            "RB-PAY-002#remediation",
+            "RB-PAY-002#verification",
+            "PM-2024-005#resolution-and-follow-ups"
+          ],
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "hit@3": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 0.9197207891481876,
+          "doc_hit@3": 1.0
+        },
+        {
+          "qid": "q037",
+          "type": "metric",
+          "top3": [
+            "PM-2024-005#timeline",
+            "RB-NET-001#verification",
+            "PM-2025-011#summary"
+          ],
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "hit@3": 0.0,
+          "mrr@10": 0.16666666666666666,
+          "ndcg@10": 0.40298313359773236,
+          "doc_hit@3": 0.0
+        },
+        {
+          "qid": "q038",
+          "type": "symptom",
+          "top3": [
+            "PM-2025-010#summary",
+            "PM-2025-010#impact",
+            "PM-2025-010#timeline"
+          ],
+          "recall@3": 0.6666666666666666,
+          "recall@5": 0.6666666666666666,
+          "hit@3": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 0.8519590445170673,
+          "doc_hit@3": 1.0
+        },
+        {
+          "qid": "q039",
+          "type": "log_paraphrase",
+          "top3": [
+            "EC-AMQP-MAXLEN#common-causes",
+            "PM-2025-012#summary",
+            "EC-AMQP-MAXLEN#what-it-means"
+          ],
+          "recall@3": 0.6666666666666666,
+          "recall@5": 0.6666666666666666,
+          "hit@3": 1.0,
+          "mrr@10": 0.5,
+          "ndcg@10": 0.5307212739772434,
+          "doc_hit@3": 1.0
+        },
+        {
+          "qid": "q040",
+          "type": "log_exact",
+          "top3": [
+            "EC-AMQP-MAXLEN#what-it-means",
+            "EC-AMQP-MAXLEN#common-causes",
+            "EC-AMQP-MAXLEN#how-to-fix"
+          ],
+          "recall@3": 0.5,
+          "recall@5": 0.5,
+          "hit@3": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 0.8315546295836225,
+          "doc_hit@3": 1.0
+        },
+        {
+          "qid": "q041",
+          "type": "log_paraphrase",
+          "top3": [
+            "RB-QUEUE-001#likely-causes",
+            "RB-THREAD-001#verification",
+            "EC-PG-40P01#what-it-means"
+          ],
+          "recall@3": 0.3333333333333333,
+          "recall@5": 0.3333333333333333,
+          "hit@3": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 0.7928654229965442,
+          "doc_hit@3": 1.0
+        },
+        {
+          "qid": "q042",
+          "type": "metric",
+          "top3": [
+            "RB-QUEUE-001#symptoms",
+            "RB-QUEUE-001#verification",
+            "EC-AMQP-MAXLEN#how-to-fix"
+          ],
+          "recall@3": 0.5,
+          "recall@5": 1.0,
+          "hit@3": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 0.8772153153380493,
+          "doc_hit@3": 1.0
+        },
+        {
+          "qid": "q043",
+          "type": "symptom",
+          "top3": [
+            "PM-2024-014#impact",
+            "PM-2025-012#impact",
+            "PM-2025-012#timeline"
+          ],
+          "recall@3": 0.5,
+          "recall@5": 1.0,
+          "hit@3": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 0.8503449055347546,
+          "doc_hit@3": 1.0
+        },
+        {
+          "qid": "q044",
+          "type": "symptom",
+          "top3": [
+            "PM-2025-012#timeline",
+            "PM-2025-012#root-cause",
+            "PM-2025-012#summary"
+          ],
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "hit@3": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0,
+          "doc_hit@3": 1.0
+        },
+        {
+          "qid": "q045",
+          "type": "log_exact",
+          "top3": [
+            "EC-CONFIG-MISSING#common-causes",
+            "EC-CONFIG-MISSING#how-to-fix",
+            "EC-CONFIG-MISSING#what-it-means"
+          ],
+          "recall@3": 0.3333333333333333,
+          "recall@5": 0.3333333333333333,
+          "hit@3": 1.0,
+          "mrr@10": 0.3333333333333333,
+          "ndcg@10": 0.40179981797758046,
+          "doc_hit@3": 1.0
+        },
+        {
+          "qid": "q046",
+          "type": "log_paraphrase",
+          "top3": [
+            "EC-CONFIG-MISSING#what-it-means",
+            "EC-CONFIG-MISSING#common-causes",
+            "RB-DEPLOY-001#likely-causes"
+          ],
+          "recall@3": 0.3333333333333333,
+          "recall@5": 0.6666666666666666,
+          "hit@3": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 0.7920874914199381,
+          "doc_hit@3": 1.0
+        },
+        {
+          "qid": "q047",
+          "type": "log_exact",
+          "top3": [
+            "EC-CONFIG-MISSING#what-it-means",
+            "EC-CONFIG-MISSING#how-to-fix",
+            "EC-TLS-X509#what-it-means"
+          ],
+          "recall@3": 0.5,
+          "recall@5": 0.5,
+          "hit@3": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 0.6131471927654584,
+          "doc_hit@3": 1.0
+        },
+        {
+          "qid": "q048",
+          "type": "log_paraphrase",
+          "top3": [
+            "PM-2025-003#summary",
+            "PM-2025-003#timeline",
+            "EC-PG-53300#what-it-means"
+          ],
+          "recall@3": 0.3333333333333333,
+          "recall@5": 0.3333333333333333,
+          "hit@3": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 0.6105456988825855,
+          "doc_hit@3": 1.0
+        },
+        {
+          "qid": "q049",
+          "type": "metric",
+          "top3": [
+            "PM-2024-001#timeline",
+            "RB-DEPLOY-001#symptoms",
+            "RB-DEPLOY-001#verification"
+          ],
+          "recall@3": 0.5,
+          "recall@5": 1.0,
+          "hit@3": 1.0,
+          "mrr@10": 0.5,
+          "ndcg@10": 0.6240505200038379,
+          "doc_hit@3": 1.0
+        },
+        {
+          "qid": "q050",
+          "type": "log_paraphrase",
+          "top3": [
+            "EC-CONFIG-MISSING#what-it-means",
+            "PM-2024-001#summary",
+            "EC-LINUX-ENOSPC#what-it-means"
+          ],
+          "recall@3": 0.5,
+          "recall@5": 0.5,
+          "hit@3": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 0.6131471927654584,
+          "doc_hit@3": 1.0
+        },
+        {
+          "qid": "q051",
+          "type": "log_exact",
+          "top3": [
+            "EC-PG-40P01#what-it-means",
+            "EC-PG-40P01#common-causes",
+            "EC-PG-40P01#how-to-fix"
+          ],
+          "recall@3": 0.5,
+          "recall@5": 1.0,
+          "hit@3": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 0.8503449055347546,
+          "doc_hit@3": 1.0
+        },
+        {
+          "qid": "q052",
+          "type": "log_exact",
+          "top3": [
+            "EC-PG-57014#what-it-means",
+            "EC-PG-57014#common-causes",
+            "EC-PG-57014#how-to-fix"
+          ],
+          "recall@3": 0.5,
+          "recall@5": 1.0,
+          "hit@3": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 0.8772153153380493,
+          "doc_hit@3": 1.0
+        },
+        {
+          "qid": "q053",
+          "type": "log_exact",
+          "top3": [
+            "EC-DNS-EAI_AGAIN#what-it-means",
+            "EC-DNS-EAI_AGAIN#common-causes",
+            "EC-DNS-EAI_AGAIN#how-to-fix"
+          ],
+          "recall@3": 0.5,
+          "recall@5": 0.5,
+          "hit@3": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 0.6131471927654584,
+          "doc_hit@3": 1.0
+        },
+        {
+          "qid": "q054",
+          "type": "symptom",
+          "top3": [
+            "RB-NET-001#symptoms",
+            "PM-2025-007#timeline",
+            "PM-2025-007#impact"
+          ],
+          "recall@3": 0.6666666666666666,
+          "recall@5": 1.0,
+          "hit@3": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 0.9469024295259745,
+          "doc_hit@3": 1.0
+        },
+        {
+          "qid": "q055",
+          "type": "log_exact",
+          "top3": [
+            "EC-TLS-X509#common-causes",
+            "EC-TLS-X509#what-it-means",
+            "EC-TLS-X509#how-to-fix"
+          ],
+          "recall@3": 0.5,
+          "recall@5": 0.5,
+          "hit@3": 1.0,
+          "mrr@10": 0.5,
+          "ndcg@10": 0.38685280723454163,
+          "doc_hit@3": 1.0
+        },
+        {
+          "qid": "q056",
+          "type": "log_paraphrase",
+          "top3": [
+            "PM-2024-016#summary",
+            "PM-2024-016#timeline",
+            "RB-TLS-001#verification"
+          ],
+          "recall@3": 0.5,
+          "recall@5": 1.0,
+          "hit@3": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 0.8772153153380493,
+          "doc_hit@3": 1.0
+        },
+        {
+          "qid": "q057",
+          "type": "log_exact",
+          "top3": [
+            "EC-LINUX-ENOSPC#what-it-means",
+            "EC-LINUX-ENOSPC#how-to-fix",
+            "EC-LINUX-ENOSPC#common-causes"
+          ],
+          "recall@3": 0.5,
+          "recall@5": 0.5,
+          "hit@3": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 0.8065735963827293,
+          "doc_hit@3": 1.0
+        },
+        {
+          "qid": "q058",
+          "type": "log_paraphrase",
+          "top3": [
+            "PM-2025-009#impact",
+            "PM-2025-009#summary",
+            "RB-DISK-001#symptoms"
+          ],
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "hit@3": 1.0,
+          "mrr@10": 0.5,
+          "ndcg@10": 0.6934264036172708,
+          "doc_hit@3": 1.0
+        },
+        {
+          "qid": "q059",
+          "type": "metric",
+          "top3": [
+            "RB-CACHE-001#symptoms",
+            "RB-CACHE-001#verification",
+            "PM-2024-018#summary"
+          ],
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "hit@3": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 0.9197207891481876,
+          "doc_hit@3": 1.0
+        },
+        {
+          "qid": "q060",
+          "type": "log_exact",
+          "top3": [
+            "EC-HTTP-429#how-to-fix",
+            "EC-HTTP-429#common-causes",
+            "EC-HTTP-429#what-it-means"
+          ],
+          "recall@3": 0.5,
+          "recall@5": 1.0,
+          "hit@3": 1.0,
+          "mrr@10": 0.3333333333333333,
+          "ndcg@10": 0.5437713091520254,
+          "doc_hit@3": 1.0
+        },
+        {
+          "qid": "q061",
+          "type": "metric",
+          "top3": [
+            "PM-2025-011#summary",
+            "RB-API-001#remediation",
+            "EC-HTTP-429#common-causes"
+          ],
+          "recall@3": 0.5,
+          "recall@5": 0.5,
+          "hit@3": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 0.8175295903539445,
+          "doc_hit@3": 1.0
+        },
+        {
+          "qid": "q062",
+          "type": "log_paraphrase",
+          "top3": [
+            "RB-THREAD-001#diagnosis",
+            "RB-THREAD-001#symptoms",
+            "RB-THREAD-001#verification"
+          ],
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "hit@3": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0,
+          "doc_hit@3": 1.0
+        },
+        {
+          "qid": "q063",
+          "type": "symptom",
+          "top3": [
+            "RB-DEPLOY-001#symptoms",
+            "RB-CFG-001#symptoms",
+            "RB-DEPLOY-001#verification"
+          ],
+          "recall@3": 0.5,
+          "recall@5": 0.5,
+          "hit@3": 1.0,
+          "mrr@10": 0.5,
+          "ndcg@10": 0.38685280723454163,
+          "doc_hit@3": 1.0
+        },
+        {
+          "qid": "q064",
+          "type": "symptom",
+          "top3": [
+            "RB-DB-002#likely-causes",
+            "RB-DB-002#symptoms",
+            "RB-DB-002#verification"
+          ],
+          "recall@3": 0.5,
+          "recall@5": 0.5,
+          "hit@3": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 0.6131471927654584,
+          "doc_hit@3": 1.0
+        }
+      ],
+      "ci95": {
+        "recall@3": [
+          0.4453,
+          0.5547
+        ],
+        "mrr@10": [
+          0.7242,
+          0.8724
+        ],
+        "hit@3": [
+          0.8438,
+          0.9844
+        ]
+      }
+    },
+    "hybrid_rerank": {
+      "overall": {
+        "recall@3": 0.5495,
+        "recall@5": 0.6849,
+        "hit@3": 0.9219,
+        "mrr@10": 0.8275,
+        "ndcg@10": 0.7067,
+        "doc_hit@3": 0.9688
+      },
+      "by_query_type": {
+        "log_exact": {
+          "n": 23,
+          "recall@3": 0.558,
+          "hit@3": 1.0,
+          "mrr@10": 0.9783
+        },
+        "log_paraphrase": {
+          "n": 19,
+          "recall@3": 0.5,
+          "hit@3": 0.7368,
+          "mrr@10": 0.6118
+        },
+        "metric": {
+          "n": 10,
+          "recall@3": 0.5333,
+          "hit@3": 1.0,
+          "mrr@10": 0.7333
+        },
+        "symptom": {
+          "n": 12,
+          "recall@3": 0.625,
+          "hit@3": 1.0,
+          "mrr@10": 0.9583
+        }
+      },
+      "latency_ms": {
+        "p50": 294.75,
+        "p95": 372.06,
+        "mean": 298.27
+      },
+      "per_query": [
+        {
+          "qid": "q001",
+          "type": "log_exact",
+          "top3": [
+            "EC-PG-53300#what-it-means",
+            "PM-2024-003#summary",
+            "EC-HTTP-429#what-it-means"
+          ],
+          "recall@3": 0.6666666666666666,
+          "recall@5": 0.6666666666666666,
+          "hit@3": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 0.7653606369886217,
+          "doc_hit@3": 1.0
+        },
+        {
+          "qid": "q002",
+          "type": "log_exact",
+          "top3": [
+            "EC-PG-53300#what-it-means",
+            "RB-DISK-001#remediation",
+            "PM-2024-003#root-cause"
+          ],
+          "recall@3": 0.5,
+          "recall@5": 0.5,
+          "hit@3": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 0.6131471927654584,
+          "doc_hit@3": 1.0
+        },
+        {
+          "qid": "q003",
+          "type": "log_exact",
+          "top3": [
+            "EC-HIKARI-001#what-it-means",
+            "EC-HIKARI-001#common-causes",
+            "EC-HIKARI-001#how-to-fix"
+          ],
+          "recall@3": 0.5,
+          "recall@5": 0.5,
+          "hit@3": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 0.8315546295836225,
+          "doc_hit@3": 1.0
+        },
+        {
+          "qid": "q004",
+          "type": "log_exact",
+          "top3": [
+            "EC-SQLA-QUEUEPOOL#what-it-means",
+            "EC-SQLA-QUEUEPOOL#common-causes",
+            "EC-SQLA-QUEUEPOOL#how-to-fix"
+          ],
+          "recall@3": 0.5,
+          "recall@5": 0.5,
+          "hit@3": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 0.6131471927654584,
+          "doc_hit@3": 1.0
+        },
+        {
+          "qid": "q005",
+          "type": "log_paraphrase",
+          "top3": [
+            "PM-2024-003#summary",
+            "PM-2024-011#summary",
+            "PM-2025-002#impact"
+          ],
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "hit@3": 0.0,
+          "mrr@10": 0.16666666666666666,
+          "ndcg@10": 0.16716045496620227,
+          "doc_hit@3": 0.0
+        },
+        {
+          "qid": "q006",
+          "type": "metric",
+          "top3": [
+            "RB-DB-001#symptoms",
+            "PM-2024-011#summary",
+            "RB-DB-001#verification"
+          ],
+          "recall@3": 0.5,
+          "recall@5": 1.0,
+          "hit@3": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 0.8772153153380493,
+          "doc_hit@3": 1.0
+        },
+        {
+          "qid": "q007",
+          "type": "symptom",
+          "top3": [
+            "PM-2024-011#timeline",
+            "RB-DB-001#remediation",
+            "PM-2024-011#resolution-and-follow-ups"
+          ],
+          "recall@3": 0.3333333333333333,
+          "recall@5": 0.6666666666666666,
+          "hit@3": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 0.6713860725233041,
+          "doc_hit@3": 1.0
+        },
+        {
+          "qid": "q008",
+          "type": "symptom",
+          "top3": [
+            "PM-2024-003#timeline",
+            "PM-2024-003#root-cause",
+            "PM-2024-003#resolution-and-follow-ups"
+          ],
+          "recall@3": 0.3333333333333333,
+          "recall@5": 0.6666666666666666,
+          "hit@3": 1.0,
+          "mrr@10": 0.5,
+          "ndcg@10": 0.49818925746641285,
+          "doc_hit@3": 1.0
+        },
+        {
+          "qid": "q009",
+          "type": "log_paraphrase",
+          "top3": [
+            "PM-2024-003#resolution-and-follow-ups",
+            "PM-2025-002#timeline",
+            "RB-DB-001#diagnosis"
+          ],
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "hit@3": 0.0,
+          "mrr@10": 0.16666666666666666,
+          "ndcg@10": 0.21840743681816419,
+          "doc_hit@3": 1.0
+        },
+        {
+          "qid": "q010",
+          "type": "log_paraphrase",
+          "top3": [
+            "EC-PG-53300#what-it-means",
+            "EC-PG-53300#common-causes",
+            "EC-PG-53300#how-to-fix"
+          ],
+          "recall@3": 0.5,
+          "recall@5": 0.5,
+          "hit@3": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 0.7903864795495061,
+          "doc_hit@3": 1.0
+        },
+        {
+          "qid": "q011",
+          "type": "metric",
+          "top3": [
+            "RB-CPU-001#verification",
+            "EC-CGROUP-THROTTLE#what-it-means",
+            "PM-2024-007#timeline"
+          ],
+          "recall@3": 0.5,
+          "recall@5": 1.0,
+          "hit@3": 1.0,
+          "mrr@10": 0.5,
+          "ndcg@10": 0.6509209298071326,
+          "doc_hit@3": 1.0
+        },
+        {
+          "qid": "q012",
+          "type": "log_paraphrase",
+          "top3": [
+            "RB-CPU-001#verification",
+            "PM-2024-007#resolution-and-follow-ups",
+            "PM-2024-007#root-cause"
+          ],
+          "recall@3": 0.3333333333333333,
+          "recall@5": 0.6666666666666666,
+          "hit@3": 1.0,
+          "mrr@10": 0.3333333333333333,
+          "ndcg@10": 0.4367467095119258,
+          "doc_hit@3": 1.0
+        },
+        {
+          "qid": "q013",
+          "type": "log_paraphrase",
+          "top3": [
+            "RB-QUEUE-001#symptoms",
+            "RB-QUEUE-001#verification",
+            "PM-2024-014#summary"
+          ],
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "hit@3": 0.0,
+          "mrr@10": 0.0,
+          "ndcg@10": 0.0,
+          "doc_hit@3": 0.0
+        },
+        {
+          "qid": "q014",
+          "type": "symptom",
+          "top3": [
+            "PM-2025-006#timeline",
+            "RB-CPU-001#diagnosis",
+            "PM-2025-006#resolution-and-follow-ups"
+          ],
+          "recall@3": 0.5,
+          "recall@5": 1.0,
+          "hit@3": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 0.8772153153380493,
+          "doc_hit@3": 1.0
+        },
+        {
+          "qid": "q015",
+          "type": "metric",
+          "top3": [
+            "PM-2024-007#timeline",
+            "RB-CPU-001#symptoms",
+            "RB-THREAD-001#symptoms"
+          ],
+          "recall@3": 0.5,
+          "recall@5": 1.0,
+          "hit@3": 1.0,
+          "mrr@10": 0.5,
+          "ndcg@10": 0.6509209298071326,
+          "doc_hit@3": 1.0
+        },
+        {
+          "qid": "q016",
+          "type": "log_exact",
+          "top3": [
+            "EC-CGROUP-THROTTLE#what-it-means",
+            "EC-CGROUP-THROTTLE#common-causes",
+            "EC-CGROUP-THROTTLE#how-to-fix"
+          ],
+          "recall@3": 0.5,
+          "recall@5": 1.0,
+          "hit@3": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 0.8772153153380493,
+          "doc_hit@3": 1.0
+        },
+        {
+          "qid": "q017",
+          "type": "log_exact",
+          "top3": [
+            "EC-JVM-OOM#what-it-means",
+            "EC-JVM-OOM#how-to-fix",
+            "EC-JVM-OOM#common-causes"
+          ],
+          "recall@3": 0.5,
+          "recall@5": 0.5,
+          "hit@3": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 0.8065735963827293,
+          "doc_hit@3": 1.0
+        },
+        {
+          "qid": "q018",
+          "type": "log_exact",
+          "top3": [
+            "EC-JVM-OOM#what-it-means",
+            "EC-JVM-OOM#how-to-fix",
+            "EC-JVM-OOM#common-causes"
+          ],
+          "recall@3": 0.3333333333333333,
+          "recall@5": 0.3333333333333333,
+          "hit@3": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 0.7669719408901708,
+          "doc_hit@3": 1.0
+        },
+        {
+          "qid": "q019",
+          "type": "log_exact",
+          "top3": [
+            "EC-K8S-137#what-it-means",
+            "EC-K8S-137#how-to-fix",
+            "RB-K8S-001#symptoms"
+          ],
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "hit@3": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 0.9197207891481876,
+          "doc_hit@3": 1.0
+        },
+        {
+          "qid": "q020",
+          "type": "log_paraphrase",
+          "top3": [
+            "EC-JVM-OOM#what-it-means",
+            "RB-MEM-001#symptoms",
+            "RB-MEM-001#diagnosis"
+          ],
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "hit@3": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0,
+          "doc_hit@3": 1.0
+        },
+        {
+          "qid": "q021",
+          "type": "log_paraphrase",
+          "top3": [
+            "RB-MEM-001#verification",
+            "EC-JVM-OOM#common-causes",
+            "RB-MEM-001#likely-causes"
+          ],
+          "recall@3": 0.5,
+          "recall@5": 0.5,
+          "hit@3": 1.0,
+          "mrr@10": 0.3333333333333333,
+          "ndcg@10": 0.3065735963827292,
+          "doc_hit@3": 1.0
+        },
+        {
+          "qid": "q022",
+          "type": "metric",
+          "top3": [
+            "RB-MEM-001#symptoms",
+            "RB-K8S-001#verification",
+            "RB-MEM-001#verification"
+          ],
+          "recall@3": 0.3333333333333333,
+          "recall@5": 0.6666666666666666,
+          "hit@3": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 0.7920874914199381,
+          "doc_hit@3": 1.0
+        },
+        {
+          "qid": "q023",
+          "type": "symptom",
+          "top3": [
+            "PM-2025-004#timeline",
+            "PM-2025-004#summary",
+            "RB-K8S-001#symptoms"
+          ],
+          "recall@3": 0.6666666666666666,
+          "recall@5": 1.0,
+          "hit@3": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 0.9674679834891693,
+          "doc_hit@3": 1.0
+        },
+        {
+          "qid": "q024",
+          "type": "symptom",
+          "top3": [
+            "PM-2024-009#root-cause",
+            "PM-2024-009#resolution-and-follow-ups",
+            "PM-2024-009#summary"
+          ],
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "hit@3": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 0.9197207891481876,
+          "doc_hit@3": 1.0
+        },
+        {
+          "qid": "q025",
+          "type": "log_exact",
+          "top3": [
+            "EC-NET-ETIMEDOUT#what-it-means",
+            "PM-2024-012#resolution-and-follow-ups",
+            "EC-HIKARI-001#what-it-means"
+          ],
+          "recall@3": 0.5,
+          "recall@5": 1.0,
+          "hit@3": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 0.8503449055347546,
+          "doc_hit@3": 1.0
+        },
+        {
+          "qid": "q026",
+          "type": "log_exact",
+          "top3": [
+            "EC-HTTP-504#what-it-means",
+            "EC-HTTP-504#common-causes",
+            "EC-HTTP-503#what-it-means"
+          ],
+          "recall@3": 0.5,
+          "recall@5": 0.5,
+          "hit@3": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 0.6131471927654584,
+          "doc_hit@3": 1.0
+        },
+        {
+          "qid": "q027",
+          "type": "log_paraphrase",
+          "top3": [
+            "RB-API-001#verification",
+            "PM-2024-014#resolution-and-follow-ups",
+            "PM-2024-012#root-cause"
+          ],
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "hit@3": 0.0,
+          "mrr@10": 0.16666666666666666,
+          "ndcg@10": 0.40298313359773236,
+          "doc_hit@3": 1.0
+        },
+        {
+          "qid": "q028",
+          "type": "log_paraphrase",
+          "top3": [
+            "RB-API-001#diagnosis",
+            "PM-2024-012#root-cause",
+            "EC-HIKARI-001#common-causes"
+          ],
+          "recall@3": 0.5,
+          "recall@5": 0.5,
+          "hit@3": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 0.6131471927654584,
+          "doc_hit@3": 1.0
+        },
+        {
+          "qid": "q029",
+          "type": "metric",
+          "top3": [
+            "PM-2025-008#timeline",
+            "RB-CPU-001#verification",
+            "RB-API-001#symptoms"
+          ],
+          "recall@3": 0.5,
+          "recall@5": 0.5,
+          "hit@3": 1.0,
+          "mrr@10": 0.3333333333333333,
+          "ndcg@10": 0.3065735963827292,
+          "doc_hit@3": 1.0
+        },
+        {
+          "qid": "q030",
+          "type": "symptom",
+          "top3": [
+            "PM-2025-008#timeline",
+            "PM-2025-008#impact",
+            "PM-2025-008#summary"
+          ],
+          "recall@3": 0.6666666666666666,
+          "recall@5": 0.6666666666666666,
+          "hit@3": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 0.8451850618939637,
+          "doc_hit@3": 1.0
+        },
+        {
+          "qid": "q031",
+          "type": "log_exact",
+          "top3": [
+            "EC-NET-ETIMEDOUT#what-it-means",
+            "PM-2024-012#summary",
+            "PM-2024-012#root-cause"
+          ],
+          "recall@3": 0.5,
+          "recall@5": 0.5,
+          "hit@3": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 0.6131471927654584,
+          "doc_hit@3": 1.0
+        },
+        {
+          "qid": "q032",
+          "type": "log_exact",
+          "top3": [
+            "EC-HTTP-503#what-it-means",
+            "EC-HTTP-503#common-causes",
+            "EC-HTTP-503#how-to-fix"
+          ],
+          "recall@3": 0.5,
+          "recall@5": 1.0,
+          "hit@3": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 0.8772153153380493,
+          "doc_hit@3": 1.0
+        },
+        {
+          "qid": "q033",
+          "type": "log_exact",
+          "top3": [
+            "EC-NET-ECONNREFUSED#what-it-means",
+            "PM-2024-005#summary",
+            "EC-PG-53300#what-it-means"
+          ],
+          "recall@3": 0.5,
+          "recall@5": 0.5,
+          "hit@3": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 0.6131471927654584,
+          "doc_hit@3": 1.0
+        },
+        {
+          "qid": "q034",
+          "type": "log_exact",
+          "top3": [
+            "EC-HTTP-503#what-it-means",
+            "EC-NET-ECONNREFUSED#what-it-means",
+            "RB-RATE-001#symptoms"
+          ],
+          "recall@3": 0.5,
+          "recall@5": 0.5,
+          "hit@3": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 0.6131471927654584,
+          "doc_hit@3": 1.0
+        },
+        {
+          "qid": "q035",
+          "type": "log_paraphrase",
+          "top3": [
+            "RB-PAY-002#symptoms",
+            "PM-2024-005#summary",
+            "EC-NET-ECONNREFUSED#what-it-means"
+          ],
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "hit@3": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0,
+          "doc_hit@3": 1.0
+        },
+        {
+          "qid": "q036",
+          "type": "log_paraphrase",
+          "top3": [
+            "RB-PAY-002#verification",
+            "RB-PAY-002#remediation",
+            "PM-2024-005#resolution-and-follow-ups"
+          ],
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "hit@3": 1.0,
+          "mrr@10": 0.5,
+          "ndcg@10": 0.6934264036172708,
+          "doc_hit@3": 1.0
+        },
+        {
+          "qid": "q037",
+          "type": "metric",
+          "top3": [
+            "PM-2024-005#timeline",
+            "RB-PAY-002#symptoms",
+            "PM-2025-011#summary"
+          ],
+          "recall@3": 0.5,
+          "recall@5": 0.5,
+          "hit@3": 1.0,
+          "mrr@10": 0.5,
+          "ndcg@10": 0.5912352048230277,
+          "doc_hit@3": 1.0
+        },
+        {
+          "qid": "q038",
+          "type": "symptom",
+          "top3": [
+            "PM-2025-010#summary",
+            "PM-2025-010#timeline",
+            "PM-2025-010#root-cause"
+          ],
+          "recall@3": 0.6666666666666666,
+          "recall@5": 1.0,
+          "hit@3": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 0.9469024295259745,
+          "doc_hit@3": 1.0
+        },
+        {
+          "qid": "q039",
+          "type": "log_paraphrase",
+          "top3": [
+            "EC-AMQP-MAXLEN#what-it-means",
+            "PM-2025-012#summary",
+            "EC-AMQP-MAXLEN#common-causes"
+          ],
+          "recall@3": 0.6666666666666666,
+          "recall@5": 0.6666666666666666,
+          "hit@3": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 0.7653606369886217,
+          "doc_hit@3": 1.0
+        },
+        {
+          "qid": "q040",
+          "type": "log_exact",
+          "top3": [
+            "EC-AMQP-MAXLEN#what-it-means",
+            "EC-AMQP-MAXLEN#common-causes",
+            "EC-AMQP-MAXLEN#how-to-fix"
+          ],
+          "recall@3": 0.5,
+          "recall@5": 1.0,
+          "hit@3": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 0.8503449055347546,
+          "doc_hit@3": 1.0
+        },
+        {
+          "qid": "q041",
+          "type": "log_paraphrase",
+          "top3": [
+            "RB-QUEUE-001#likely-causes",
+            "PM-2024-014#timeline",
+            "PM-2024-014#summary"
+          ],
+          "recall@3": 0.6666666666666666,
+          "recall@5": 1.0,
+          "hit@3": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 0.9060254355346823,
+          "doc_hit@3": 1.0
+        },
+        {
+          "qid": "q042",
+          "type": "metric",
+          "top3": [
+            "RB-QUEUE-001#symptoms",
+            "PM-2024-014#timeline",
+            "RB-DB-001#symptoms"
+          ],
+          "recall@3": 0.5,
+          "recall@5": 0.5,
+          "hit@3": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 0.8315546295836225,
+          "doc_hit@3": 1.0
+        },
+        {
+          "qid": "q043",
+          "type": "symptom",
+          "top3": [
+            "PM-2024-014#impact",
+            "RB-QUEUE-001#symptoms",
+            "PM-2024-014#timeline"
+          ],
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "hit@3": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0,
+          "doc_hit@3": 1.0
+        },
+        {
+          "qid": "q044",
+          "type": "symptom",
+          "top3": [
+            "PM-2025-012#timeline",
+            "PM-2025-012#root-cause",
+            "PM-2025-012#summary"
+          ],
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "hit@3": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0,
+          "doc_hit@3": 1.0
+        },
+        {
+          "qid": "q045",
+          "type": "log_exact",
+          "top3": [
+            "EC-CONFIG-MISSING#common-causes",
+            "EC-CONFIG-MISSING#what-it-means",
+            "EC-CONFIG-MISSING#how-to-fix"
+          ],
+          "recall@3": 0.3333333333333333,
+          "recall@5": 0.3333333333333333,
+          "hit@3": 1.0,
+          "mrr@10": 0.5,
+          "ndcg@10": 0.4525081529734507,
+          "doc_hit@3": 1.0
+        },
+        {
+          "qid": "q046",
+          "type": "log_paraphrase",
+          "top3": [
+            "EC-CONFIG-MISSING#common-causes",
+            "RB-DEPLOY-001#likely-causes",
+            "EC-CONFIG-MISSING#what-it-means"
+          ],
+          "recall@3": 0.3333333333333333,
+          "recall@5": 0.3333333333333333,
+          "hit@3": 1.0,
+          "mrr@10": 0.3333333333333333,
+          "ndcg@10": 0.5391065605018963,
+          "doc_hit@3": 1.0
+        },
+        {
+          "qid": "q047",
+          "type": "log_exact",
+          "top3": [
+            "EC-CONFIG-MISSING#what-it-means",
+            "PM-2025-006#resolution-and-follow-ups",
+            "PM-2025-006#root-cause"
+          ],
+          "recall@3": 0.5,
+          "recall@5": 0.5,
+          "hit@3": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 0.6131471927654584,
+          "doc_hit@3": 1.0
+        },
+        {
+          "qid": "q048",
+          "type": "log_paraphrase",
+          "top3": [
+            "RB-DEPLOY-001#symptoms",
+            "EC-PG-53300#what-it-means",
+            "EC-DNS-EAI_AGAIN#what-it-means"
+          ],
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "hit@3": 0.0,
+          "mrr@10": 0.125,
+          "ndcg@10": 0.1480409554829326,
+          "doc_hit@3": 1.0
+        },
+        {
+          "qid": "q049",
+          "type": "metric",
+          "top3": [
+            "PM-2024-001#timeline",
+            "RB-DEPLOY-001#symptoms",
+            "RB-CPU-001#symptoms"
+          ],
+          "recall@3": 0.5,
+          "recall@5": 1.0,
+          "hit@3": 1.0,
+          "mrr@10": 0.5,
+          "ndcg@10": 0.6509209298071326,
+          "doc_hit@3": 1.0
+        },
+        {
+          "qid": "q050",
+          "type": "log_paraphrase",
+          "top3": [
+            "EC-CONFIG-MISSING#what-it-means",
+            "PM-2024-001#summary",
+            "EC-LINUX-ENOSPC#what-it-means"
+          ],
+          "recall@3": 0.5,
+          "recall@5": 0.5,
+          "hit@3": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 0.6131471927654584,
+          "doc_hit@3": 1.0
+        },
+        {
+          "qid": "q051",
+          "type": "log_exact",
+          "top3": [
+            "EC-PG-40P01#what-it-means",
+            "EC-PG-40P01#how-to-fix",
+            "RB-DB-002#symptoms"
+          ],
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "hit@3": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 0.9197207891481876,
+          "doc_hit@3": 1.0
+        },
+        {
+          "qid": "q052",
+          "type": "log_exact",
+          "top3": [
+            "EC-PG-57014#what-it-means",
+            "EC-PG-57014#common-causes",
+            "RB-DB-003#symptoms"
+          ],
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "hit@3": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 0.9197207891481876,
+          "doc_hit@3": 1.0
+        },
+        {
+          "qid": "q053",
+          "type": "log_exact",
+          "top3": [
+            "EC-DNS-EAI_AGAIN#what-it-means",
+            "EC-DNS-EAI_AGAIN#common-causes",
+            "EC-DNS-EAI_AGAIN#how-to-fix"
+          ],
+          "recall@3": 0.5,
+          "recall@5": 0.5,
+          "hit@3": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 0.6131471927654584,
+          "doc_hit@3": 1.0
+        },
+        {
+          "qid": "q054",
+          "type": "symptom",
+          "top3": [
+            "PM-2025-007#timeline",
+            "PM-2025-007#summary",
+            "PM-2025-007#impact"
+          ],
+          "recall@3": 0.3333333333333333,
+          "recall@5": 0.6666666666666666,
+          "hit@3": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 0.8278123145308894,
+          "doc_hit@3": 1.0
+        },
+        {
+          "qid": "q055",
+          "type": "log_exact",
+          "top3": [
+            "EC-TLS-X509#what-it-means",
+            "EC-TLS-X509#common-causes",
+            "EC-TLS-X509#how-to-fix"
+          ],
+          "recall@3": 0.5,
+          "recall@5": 0.5,
+          "hit@3": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 0.6131471927654584,
+          "doc_hit@3": 1.0
+        },
+        {
+          "qid": "q056",
+          "type": "log_paraphrase",
+          "top3": [
+            "PM-2024-016#timeline",
+            "PM-2024-016#summary",
+            "RB-PAY-002#symptoms"
+          ],
+          "recall@3": 0.5,
+          "recall@5": 1.0,
+          "hit@3": 1.0,
+          "mrr@10": 0.5,
+          "ndcg@10": 0.6509209298071326,
+          "doc_hit@3": 1.0
+        },
+        {
+          "qid": "q057",
+          "type": "log_exact",
+          "top3": [
+            "EC-LINUX-ENOSPC#what-it-means",
+            "EC-LINUX-ENOSPC#common-causes",
+            "EC-LINUX-ENOSPC#how-to-fix"
+          ],
+          "recall@3": 0.5,
+          "recall@5": 0.5,
+          "hit@3": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 0.6131471927654584,
+          "doc_hit@3": 1.0
+        },
+        {
+          "qid": "q058",
+          "type": "log_paraphrase",
+          "top3": [
+            "PM-2025-009#summary",
+            "RB-DISK-001#symptoms",
+            "PM-2025-009#impact"
+          ],
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "hit@3": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0,
+          "doc_hit@3": 1.0
+        },
+        {
+          "qid": "q059",
+          "type": "metric",
+          "top3": [
+            "RB-CACHE-001#symptoms",
+            "PM-2024-018#timeline",
+            "RB-CACHE-001#verification"
+          ],
+          "recall@3": 0.5,
+          "recall@5": 1.0,
+          "hit@3": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 0.8503449055347546,
+          "doc_hit@3": 1.0
+        },
+        {
+          "qid": "q060",
+          "type": "log_exact",
+          "top3": [
+            "EC-HTTP-429#what-it-means",
+            "EC-HTTP-429#how-to-fix",
+            "EC-HTTP-429#common-causes"
+          ],
+          "recall@3": 0.5,
+          "recall@5": 1.0,
+          "hit@3": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 0.8503449055347546,
+          "doc_hit@3": 1.0
+        },
+        {
+          "qid": "q061",
+          "type": "metric",
+          "top3": [
+            "PM-2025-011#summary",
+            "RB-RETRY-001#symptoms",
+            "PM-2024-003#timeline"
+          ],
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "hit@3": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0,
+          "doc_hit@3": 1.0
+        },
+        {
+          "qid": "q062",
+          "type": "log_paraphrase",
+          "top3": [
+            "RB-THREAD-001#diagnosis",
+            "RB-THREAD-001#symptoms",
+            "RB-THREAD-001#likely-causes"
+          ],
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "hit@3": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0,
+          "doc_hit@3": 1.0
+        },
+        {
+          "qid": "q063",
+          "type": "symptom",
+          "top3": [
+            "RB-CFG-001#symptoms",
+            "RB-DEPLOY-001#symptoms",
+            "RB-DEPLOY-001#verification"
+          ],
+          "recall@3": 0.5,
+          "recall@5": 0.5,
+          "hit@3": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 0.6131471927654584,
+          "doc_hit@3": 1.0
+        },
+        {
+          "qid": "q064",
+          "type": "symptom",
+          "top3": [
+            "RB-DB-002#likely-causes",
+            "RB-DB-002#symptoms",
+            "PM-2024-014#summary"
+          ],
+          "recall@3": 0.5,
+          "recall@5": 0.5,
+          "hit@3": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 0.7903864795495061,
+          "doc_hit@3": 1.0
+        }
+      ],
+      "ci95": {
+        "recall@3": [
+          0.487,
+          0.6146
+        ],
+        "mrr@10": [
+          0.7513,
+          0.8958
+        ],
+        "hit@3": [
+          0.8438,
+          0.9844
+        ]
+      }
+    }
+  },
+  "paired_vs_bm25": {
+    "dense": {
+      "wins": 5,
+      "losses": 16,
+      "ties": 43
+    },
+    "hybrid": {
+      "wins": 6,
+      "losses": 11,
+      "ties": 47
+    },
+    "hybrid_rerank": {
+      "wins": 8,
+      "losses": 9,
+      "ties": 47
+    }
+  },
+  "end_to_end": {
+    "n_incidents": 70,
+    "conditions": {
+      "full": "3 dominant ERROR/WARN log lines + abnormal-metric description",
+      "single_log": "only the most frequent log line",
+      "metrics_only": "only the abnormal-metric description"
+    },
+    "strategies": {
+      "concat": "single concatenated query",
+      "multi": "per-evidence sub-queries fused with RRF"
+    },
+    "table": {
+      "full": {
+        "concat": {
+          "bm25": {
+            "root_cause_accuracy": 1.0,
+            "grounded_precision@3": 1.0,
+            "accuracy_by_fault": {
+              "db_pool_exhaustion": 1.0,
+              "cpu_saturation": 1.0,
+              "memory_pressure": 1.0,
+              "downstream_latency": 1.0,
+              "downstream_failure": 1.0,
+              "queue_backlog": 1.0,
+              "bad_deployment": 1.0
+            }
+          },
+          "dense": {
+            "root_cause_accuracy": 1.0,
+            "grounded_precision@3": 0.9238,
+            "accuracy_by_fault": {
+              "db_pool_exhaustion": 1.0,
+              "cpu_saturation": 1.0,
+              "memory_pressure": 1.0,
+              "downstream_latency": 1.0,
+              "downstream_failure": 1.0,
+              "queue_backlog": 1.0,
+              "bad_deployment": 1.0
+            }
+          },
+          "hybrid": {
+            "root_cause_accuracy": 1.0,
+            "grounded_precision@3": 1.0,
+            "accuracy_by_fault": {
+              "db_pool_exhaustion": 1.0,
+              "cpu_saturation": 1.0,
+              "memory_pressure": 1.0,
+              "downstream_latency": 1.0,
+              "downstream_failure": 1.0,
+              "queue_backlog": 1.0,
+              "bad_deployment": 1.0
+            }
+          },
+          "hybrid_rerank": {
+            "root_cause_accuracy": 0.9,
+            "grounded_precision@3": 0.7333,
+            "accuracy_by_fault": {
+              "db_pool_exhaustion": 1.0,
+              "cpu_saturation": 1.0,
+              "memory_pressure": 1.0,
+              "downstream_latency": 1.0,
+              "downstream_failure": 1.0,
+              "queue_backlog": 0.3,
+              "bad_deployment": 1.0
+            }
+          }
+        },
+        "multi": {
+          "bm25": {
+            "root_cause_accuracy": 0.8714,
+            "grounded_precision@3": 0.8619,
+            "accuracy_by_fault": {
+              "db_pool_exhaustion": 1.0,
+              "cpu_saturation": 0.8,
+              "memory_pressure": 0.9,
+              "downstream_latency": 1.0,
+              "downstream_failure": 0.4,
+              "queue_backlog": 1.0,
+              "bad_deployment": 1.0
+            }
+          },
+          "dense": {
+            "root_cause_accuracy": 0.8714,
+            "grounded_precision@3": 0.7905,
+            "accuracy_by_fault": {
+              "db_pool_exhaustion": 1.0,
+              "cpu_saturation": 0.9,
+              "memory_pressure": 0.9,
+              "downstream_latency": 1.0,
+              "downstream_failure": 1.0,
+              "queue_backlog": 1.0,
+              "bad_deployment": 0.3
+            }
+          },
+          "hybrid": {
+            "root_cause_accuracy": 0.9714,
+            "grounded_precision@3": 0.8952,
+            "accuracy_by_fault": {
+              "db_pool_exhaustion": 1.0,
+              "cpu_saturation": 1.0,
+              "memory_pressure": 0.9,
+              "downstream_latency": 1.0,
+              "downstream_failure": 0.9,
+              "queue_backlog": 1.0,
+              "bad_deployment": 1.0
+            }
+          },
+          "hybrid_rerank": {
+            "root_cause_accuracy": 0.9429,
+            "grounded_precision@3": 0.8,
+            "accuracy_by_fault": {
+              "db_pool_exhaustion": 1.0,
+              "cpu_saturation": 1.0,
+              "memory_pressure": 1.0,
+              "downstream_latency": 1.0,
+              "downstream_failure": 1.0,
+              "queue_backlog": 0.6,
+              "bad_deployment": 1.0
+            }
+          }
+        }
+      },
+      "single_log": {
+        "concat": {
+          "bm25": {
+            "root_cause_accuracy": 0.9429,
+            "grounded_precision@3": 0.8286,
+            "accuracy_by_fault": {
+              "db_pool_exhaustion": 1.0,
+              "cpu_saturation": 0.8,
+              "memory_pressure": 1.0,
+              "downstream_latency": 1.0,
+              "downstream_failure": 0.8,
+              "queue_backlog": 1.0,
+              "bad_deployment": 1.0
+            }
+          },
+          "dense": {
+            "root_cause_accuracy": 0.8857,
+            "grounded_precision@3": 0.8238,
+            "accuracy_by_fault": {
+              "db_pool_exhaustion": 0.8,
+              "cpu_saturation": 0.5,
+              "memory_pressure": 1.0,
+              "downstream_latency": 0.9,
+              "downstream_failure": 1.0,
+              "queue_backlog": 1.0,
+              "bad_deployment": 1.0
+            }
+          },
+          "hybrid": {
+            "root_cause_accuracy": 0.9714,
+            "grounded_precision@3": 0.8524,
+            "accuracy_by_fault": {
+              "db_pool_exhaustion": 1.0,
+              "cpu_saturation": 0.8,
+              "memory_pressure": 1.0,
+              "downstream_latency": 1.0,
+              "downstream_failure": 1.0,
+              "queue_backlog": 1.0,
+              "bad_deployment": 1.0
+            }
+          },
+          "hybrid_rerank": {
+            "root_cause_accuracy": 0.9714,
+            "grounded_precision@3": 0.9095,
+            "accuracy_by_fault": {
+              "db_pool_exhaustion": 1.0,
+              "cpu_saturation": 0.8,
+              "memory_pressure": 1.0,
+              "downstream_latency": 1.0,
+              "downstream_failure": 1.0,
+              "queue_backlog": 1.0,
+              "bad_deployment": 1.0
+            }
+          }
+        },
+        "multi": {
+          "bm25": {
+            "root_cause_accuracy": 0.9429,
+            "grounded_precision@3": 0.8286,
+            "accuracy_by_fault": {
+              "db_pool_exhaustion": 1.0,
+              "cpu_saturation": 0.8,
+              "memory_pressure": 1.0,
+              "downstream_latency": 1.0,
+              "downstream_failure": 0.8,
+              "queue_backlog": 1.0,
+              "bad_deployment": 1.0
+            }
+          },
+          "dense": {
+            "root_cause_accuracy": 0.8857,
+            "grounded_precision@3": 0.8238,
+            "accuracy_by_fault": {
+              "db_pool_exhaustion": 0.8,
+              "cpu_saturation": 0.5,
+              "memory_pressure": 1.0,
+              "downstream_latency": 0.9,
+              "downstream_failure": 1.0,
+              "queue_backlog": 1.0,
+              "bad_deployment": 1.0
+            }
+          },
+          "hybrid": {
+            "root_cause_accuracy": 0.9714,
+            "grounded_precision@3": 0.8524,
+            "accuracy_by_fault": {
+              "db_pool_exhaustion": 1.0,
+              "cpu_saturation": 0.8,
+              "memory_pressure": 1.0,
+              "downstream_latency": 1.0,
+              "downstream_failure": 1.0,
+              "queue_backlog": 1.0,
+              "bad_deployment": 1.0
+            }
+          },
+          "hybrid_rerank": {
+            "root_cause_accuracy": 0.9714,
+            "grounded_precision@3": 0.9095,
+            "accuracy_by_fault": {
+              "db_pool_exhaustion": 1.0,
+              "cpu_saturation": 0.8,
+              "memory_pressure": 1.0,
+              "downstream_latency": 1.0,
+              "downstream_failure": 1.0,
+              "queue_backlog": 1.0,
+              "bad_deployment": 1.0
+            }
+          }
+        }
+      },
+      "metrics_only": {
+        "concat": {
+          "bm25": {
+            "root_cause_accuracy": 0.8286,
+            "grounded_precision@3": 0.5333,
+            "accuracy_by_fault": {
+              "db_pool_exhaustion": 1.0,
+              "cpu_saturation": 1.0,
+              "memory_pressure": 0.5,
+              "downstream_latency": 0.3,
+              "downstream_failure": 1.0,
+              "queue_backlog": 1.0,
+              "bad_deployment": 1.0
+            }
+          },
+          "dense": {
+            "root_cause_accuracy": 0.8286,
+            "grounded_precision@3": 0.6762,
+            "accuracy_by_fault": {
+              "db_pool_exhaustion": 1.0,
+              "cpu_saturation": 1.0,
+              "memory_pressure": 0.0,
+              "downstream_latency": 1.0,
+              "downstream_failure": 1.0,
+              "queue_backlog": 0.9,
+              "bad_deployment": 0.9
+            }
+          },
+          "hybrid": {
+            "root_cause_accuracy": 0.9571,
+            "grounded_precision@3": 0.6238,
+            "accuracy_by_fault": {
+              "db_pool_exhaustion": 1.0,
+              "cpu_saturation": 1.0,
+              "memory_pressure": 0.7,
+              "downstream_latency": 1.0,
+              "downstream_failure": 1.0,
+              "queue_backlog": 1.0,
+              "bad_deployment": 1.0
+            }
+          },
+          "hybrid_rerank": {
+            "root_cause_accuracy": 0.7571,
+            "grounded_precision@3": 0.5571,
+            "accuracy_by_fault": {
+              "db_pool_exhaustion": 1.0,
+              "cpu_saturation": 1.0,
+              "memory_pressure": 0.0,
+              "downstream_latency": 1.0,
+              "downstream_failure": 1.0,
+              "queue_backlog": 0.3,
+              "bad_deployment": 1.0
+            }
+          }
+        },
+        "multi": {
+          "bm25": {
+            "root_cause_accuracy": 0.8286,
+            "grounded_precision@3": 0.5333,
+            "accuracy_by_fault": {
+              "db_pool_exhaustion": 1.0,
+              "cpu_saturation": 1.0,
+              "memory_pressure": 0.5,
+              "downstream_latency": 0.3,
+              "downstream_failure": 1.0,
+              "queue_backlog": 1.0,
+              "bad_deployment": 1.0
+            }
+          },
+          "dense": {
+            "root_cause_accuracy": 0.8286,
+            "grounded_precision@3": 0.6762,
+            "accuracy_by_fault": {
+              "db_pool_exhaustion": 1.0,
+              "cpu_saturation": 1.0,
+              "memory_pressure": 0.0,
+              "downstream_latency": 1.0,
+              "downstream_failure": 1.0,
+              "queue_backlog": 0.9,
+              "bad_deployment": 0.9
+            }
+          },
+          "hybrid": {
+            "root_cause_accuracy": 0.9571,
+            "grounded_precision@3": 0.6238,
+            "accuracy_by_fault": {
+              "db_pool_exhaustion": 1.0,
+              "cpu_saturation": 1.0,
+              "memory_pressure": 0.7,
+              "downstream_latency": 1.0,
+              "downstream_failure": 1.0,
+              "queue_backlog": 1.0,
+              "bad_deployment": 1.0
+            }
+          },
+          "hybrid_rerank": {
+            "root_cause_accuracy": 0.7571,
+            "grounded_precision@3": 0.5571,
+            "accuracy_by_fault": {
+              "db_pool_exhaustion": 1.0,
+              "cpu_saturation": 1.0,
+              "memory_pressure": 0.0,
+              "downstream_latency": 1.0,
+              "downstream_failure": 1.0,
+              "queue_backlog": 0.3,
+              "bad_deployment": 1.0
+            }
+          }
+        }
+      }
+    },
+    "examples": [
+      {
+        "fault": "db_pool_exhaustion",
+        "query": "order-service: db connections 99/100 in use; p95 latency 2212ms (baseline 70ms); error rate 51%; timeout rate 36% | OrderRepository.create failed: could not obtain a database session within 2.5s (waiters=42) | asyncpg.exceptions.TooManyConnectionsError: too many connections for role \"orders_app\" | ConnectionPoolTimeoutError: Timeout acquiring PostgreSQL connection after 2500ms (pool exhausted: 100/100 active)",
+        "predicted": "db_pool_exhaustion",
+        "top3": [
+          "RB-DB-001#symptoms",
+          "RB-DB-001#verification",
+          "PM-2024-003#timeline"
+        ]
+      },
+      {
+        "fault": "db_pool_exhaustion",
+        "query": "order-service: db connections 99/100 in use; p95 latency 1400ms (baseline 70ms); error rate 32%; timeout rate 22% | psycopg2.OperationalError: FATAL: sorry, too many clients already | sqlalchemy.exc.TimeoutError: QueuePool limit of size 20 overflow 10 reached, connection timed out, timeout 30.00 | FATAL: remaining connection slots are reserved for non-replication superuser connections",
+        "predicted": "db_pool_exhaustion",
+        "top3": [
+          "RB-DB-001#symptoms",
+          "PM-2024-003#timeline",
+          "EC-PG-53300#what-it-means"
+        ]
+      },
+      {
+        "fault": "db_pool_exhaustion",
+        "query": "order-service: db connections 99/100 in use; p95 latency 1680ms (baseline 70ms); error rate 39%; timeout rate 27% | ConnectionPoolTimeoutError: Timeout acquiring PostgreSQL connection after 2500ms (pool exhausted: 100/100 active) | psycopg2.OperationalError: FATAL: sorry, too many clients already | OrderRepository.create failed: could not obtain a database session within 2.5s (waiters=42)",
+        "predicted": "db_pool_exhaustion",
+        "top3": [
+          "RB-DB-001#symptoms",
+          "RB-DB-001#verification",
+          "PM-2024-003#timeline"
+        ]
+      },
+      {
+        "fault": "db_pool_exhaustion",
+        "query": "order-service: db connections 99/100 in use; p95 latency 2324ms (baseline 70ms); error rate 54%; timeout rate 37% | sqlalchemy.exc.TimeoutError: QueuePool limit of size 20 overflow 10 reached, connection timed out, timeout 30.00 | asyncpg.exceptions.TooManyConnectionsError: too many connections for role \"orders_app\" | OrderRepository.create failed: could not obtain a database session within 2.5s (waiters=42)",
+        "predicted": "db_pool_exhaustion",
+        "top3": [
+          "RB-DB-001#symptoms",
+          "PM-2024-003#timeline",
+          "RB-DB-001#remediation"
+        ]
+      },
+      {
+        "fault": "db_pool_exhaustion",
+        "query": "order-service: db connections 98/100 in use; p95 latency 1400ms (baseline 70ms); error rate 32%; timeout rate 22% | OrderRepository.create failed: could not obtain a database session within 2.5s (waiters=42) | psycopg2.OperationalError: FATAL: sorry, too many clients already | sqlalchemy.exc.TimeoutError: QueuePool limit of size 20 overflow 10 reached, connection timed out, timeout 30.00",
+        "predicted": "db_pool_exhaustion",
+        "top3": [
+          "RB-DB-001#symptoms",
+          "PM-2024-003#timeline",
+          "RB-DB-001#verification"
+        ]
+      },
+      {
+        "fault": "db_pool_exhaustion",
+        "query": "order-service: db connections 99/100 in use; p95 latency 2744ms (baseline 70ms); error rate 64%; timeout rate 44% | asyncpg.exceptions.TooManyConnectionsError: too many connections for role \"orders_app\" | FATAL: remaining connection slots are reserved for non-replication superuser connections | psycopg2.OperationalError: FATAL: sorry, too many clients already",
+        "predicted": "db_pool_exhaustion",
+        "top3": [
+          "RB-DB-001#symptoms",
+          "PM-2024-003#timeline",
+          "RB-DB-003#verification"
+        ]
+      },
+      {
+        "fault": "db_pool_exhaustion",
+        "query": "order-service: db connections 99/100 in use; p95 latency 1680ms (baseline 70ms); error rate 39%; timeout rate 27% | psycopg2.OperationalError: FATAL: sorry, too many clients already | asyncpg.exceptions.TooManyConnectionsError: too many connections for role \"orders_app\" | FATAL: remaining connection slots are reserved for non-replication superuser connections",
+        "predicted": "db_pool_exhaustion",
+        "top3": [
+          "RB-DB-001#symptoms",
+          "PM-2024-003#timeline",
+          "RB-DB-003#verification"
+        ]
+      }
+    ],
+    "significance_vs_bm25": {
+      "full": {
+        "dense": {
+          "a_only": 0,
+          "b_only": 0,
+          "p_value": 1.0
+        },
+        "hybrid": {
+          "a_only": 0,
+          "b_only": 0,
+          "p_value": 1.0
+        },
+        "hybrid_rerank": {
+          "a_only": 0,
+          "b_only": 7,
+          "p_value": 0.01562
+        }
+      },
+      "single_log": {
+        "dense": {
+          "a_only": 2,
+          "b_only": 6,
+          "p_value": 0.28906
+        },
+        "hybrid": {
+          "a_only": 2,
+          "b_only": 0,
+          "p_value": 0.5
+        },
+        "hybrid_rerank": {
+          "a_only": 2,
+          "b_only": 0,
+          "p_value": 0.5
+        }
+      },
+      "metrics_only": {
+        "dense": {
+          "a_only": 7,
+          "b_only": 7,
+          "p_value": 1.0
+        },
+        "hybrid": {
+          "a_only": 9,
+          "b_only": 0,
+          "p_value": 0.00391
+        },
+        "hybrid_rerank": {
+          "a_only": 7,
+          "b_only": 12,
+          "p_value": 0.35928
+        }
+      }
+    }
+  },
+  "meta": {
+    "generated_at": "2026-12-07 16:40 UTC",
+    "platform": "Linux x86_64, Python 3.12.3",
+    "vector_store": "memory",
+    "embedding_model": "BAAI/bge-small-en-v1.5",
+    "reranker": "Xenova/ms-marco-MiniLM-L-6-v2",
+    "corpus": {
+      "documents": 56,
+      "chunks": 244,
+      "documents_by_type": {
+        "runbook": 18,
+        "postmortem": 20,
+        "error_code": 18
+      },
+      "fault_types": [
+        "bad_deployment",
+        "cache_stampede",
+        "config_change",
+        "cpu_saturation",
+        "db_pool_exhaustion",
+        "disk_pressure",
+        "dns_resolution",
+        "downstream_failure",
+        "downstream_latency",
+        "lock_contention",
+        "memory_pressure",
+        "queue_backlog",
+        "rate_limiting",
+        "retry_storm",
+        "slow_query",
+        "thread_pool_exhaustion",
+        "tls_certificate"
+      ],
+      "fingerprint": "4824e74445112dc7"
+    },
+    "eval_queries": 64,
+    "eval_labels": 146,
+    "trials_per_fault": 10,
+    "seed_offset": 10000
+  },
+  "ablations": {
+    "embedding_models": {
+      "bge-small-en-v1.5 (+query instruction)": {
+        "dense": {
+          "recall@3": 0.4557,
+          "hit@3": 0.875,
+          "mrr@10": 0.7638,
+          "ndcg@10": 0.6108,
+          "latency_p50_ms": 11.49
+        },
+        "hybrid": {
+          "recall@3": 0.5,
+          "hit@3": 0.9219,
+          "mrr@10": 0.8037,
+          "ndcg@10": 0.6648,
+          "latency_p50_ms": 12.84
+        },
+        "dim": 384
+      },
+      "bge-small-en-v1.5 (no instruction)": {
+        "dense": {
+          "recall@3": 0.4219,
+          "hit@3": 0.8438,
+          "mrr@10": 0.7111,
+          "ndcg@10": 0.5376,
+          "latency_p50_ms": 9.44
+        },
+        "hybrid": {
+          "recall@3": 0.4661,
+          "hit@3": 0.8906,
+          "mrr@10": 0.7851,
+          "ndcg@10": 0.6433,
+          "latency_p50_ms": 10.78
+        },
+        "dim": 384
+      },
+      "all-MiniLM-L6-v2": {
+        "dense": {
+          "recall@3": 0.4792,
+          "hit@3": 0.8594,
+          "mrr@10": 0.724,
+          "ndcg@10": 0.603,
+          "latency_p50_ms": 5.29
+        },
+        "hybrid": {
+          "recall@3": 0.5078,
+          "hit@3": 0.9219,
+          "mrr@10": 0.7641,
+          "ndcg@10": 0.6716,
+          "latency_p50_ms": 6.37
+        },
+        "dim": 384
+      },
+      "snowflake-arctic-embed-s (+query instruction)": {
+        "dense": {
+          "recall@3": 0.4427,
+          "hit@3": 0.7969,
+          "mrr@10": 0.7237,
+          "ndcg@10": 0.5823,
+          "latency_p50_ms": 11.1
+        },
+        "hybrid": {
+          "recall@3": 0.4948,
+          "hit@3": 0.875,
+          "mrr@10": 0.7504,
+          "ndcg@10": 0.64,
+          "latency_p50_ms": 12.75
+        },
+        "dim": 384
+      },
+      "bge-base-en-v1.5 (+query instruction)": {
+        "dense": {
+          "recall@3": 0.4896,
+          "hit@3": 0.8438,
+          "mrr@10": 0.7729,
+          "ndcg@10": 0.628,
+          "latency_p50_ms": 27.89
+        },
+        "hybrid": {
+          "recall@3": 0.4844,
+          "hit@3": 0.9062,
+          "mrr@10": 0.8289,
+          "ndcg@10": 0.6869,
+          "latency_p50_ms": 29.76
+        },
+        "dim": 768
+      }
+    },
+    "bm25_tokenizer": {
+      "plain \\w+ (original)": {
+        "recall@3": 0.4557,
+        "hit@3": 0.8281,
+        "mrr@10": 0.802,
+        "ndcg@10": 0.6275,
+        "latency_p50_ms": 0.86
+      },
+      "CamelCase-aware + stopwords": {
+        "recall@3": 0.5052,
+        "hit@3": 0.9062,
+        "mrr@10": 0.8418,
+        "ndcg@10": 0.6626,
+        "latency_p50_ms": 0.66
+      }
+    },
+    "rrf_k": {
+      "1": {
+        "recall@3": 0.5156,
+        "hit@3": 0.9062,
+        "mrr@10": 0.8205,
+        "ndcg@10": 0.678,
+        "latency_p50_ms": 11.39
+      },
+      "10": {
+        "recall@3": 0.5156,
+        "hit@3": 0.9219,
+        "mrr@10": 0.8099,
+        "ndcg@10": 0.6803,
+        "latency_p50_ms": 10.81
+      },
+      "30": {
+        "recall@3": 0.5,
+        "hit@3": 0.9219,
+        "mrr@10": 0.8037,
+        "ndcg@10": 0.6706,
+        "latency_p50_ms": 10.56
+      },
+      "60": {
+        "recall@3": 0.5,
+        "hit@3": 0.9219,
+        "mrr@10": 0.8037,
+        "ndcg@10": 0.6648,
+        "latency_p50_ms": 10.67
+      },
+      "120": {
+        "recall@3": 0.5,
+        "hit@3": 0.9219,
+        "mrr@10": 0.8037,
+        "ndcg@10": 0.6648,
+        "latency_p50_ms": 10.67
+      },
+      "300": {
+        "recall@3": 0.5,
+        "hit@3": 0.9219,
+        "mrr@10": 0.8037,
+        "ndcg@10": 0.6648,
+        "latency_p50_ms": 11.21
+      }
+    },
+    "weighted_rrf_cv": {
+      "grid": [
+        0.0,
+        0.25,
+        0.5,
+        0.75,
+        1.0,
+        1.5
+      ],
+      "folds": [
+        {
+          "fold": 0,
+          "chosen_dense_weight": 0.0
+        },
+        {
+          "fold": 1,
+          "chosen_dense_weight": 0.5
+        }
+      ],
+      "held_out": {
+        "recall@3": 0.5286,
+        "hit@3": 0.9062,
+        "mrr@10": 0.8379,
+        "ndcg@10": 0.6759
+      },
+      "per_weight_full_set": {
+        "0.0": {
+          "recall@3": 0.5052,
+          "mrr@10": 0.8418
+        },
+        "0.25": {
+          "recall@3": 0.5078,
+          "mrr@10": 0.8408
+        },
+        "0.5": {
+          "recall@3": 0.5208,
+          "mrr@10": 0.8564
+        },
+        "0.75": {
+          "recall@3": 0.513,
+          "mrr@10": 0.8489
+        },
+        "1.0": {
+          "recall@3": 0.5,
+          "mrr@10": 0.8037
+        },
+        "1.5": {
+          "recall@3": 0.4818,
+          "mrr@10": 0.792
+        }
+      }
+    },
+    "fusion_method": {
+      "RRF (k=60)": {
+        "recall@3": 0.5,
+        "hit@3": 0.9219,
+        "mrr@10": 0.8037,
+        "ndcg@10": 0.6648,
+        "latency_p50_ms": 10.84
+      },
+      "raw score sum (BM25 + cosine)": {
+        "recall@3": 0.5104,
+        "hit@3": 0.9062,
+        "mrr@10": 0.8392,
+        "ndcg@10": 0.6646,
+        "latency_p50_ms": 10.77
+      },
+      "min-max normalised score sum": {
+        "recall@3": 0.5182,
+        "hit@3": 0.9062,
+        "mrr@10": 0.859,
+        "ndcg@10": 0.7055,
+        "latency_p50_ms": 10.8
+      }
+    },
+    "reranker_models": {
+      "Xenova/ms-marco-MiniLM-L-6-v2": {
+        "recall@3": 0.5495,
+        "hit@3": 0.9219,
+        "mrr@10": 0.8275,
+        "ndcg@10": 0.7067,
+        "latency_p50_ms": 330.03
+      },
+      "Xenova/ms-marco-MiniLM-L-12-v2": {
+        "recall@3": 0.5495,
+        "hit@3": 0.9219,
+        "mrr@10": 0.8346,
+        "ndcg@10": 0.7161,
+        "latency_p50_ms": 658.25
+      },
+      "jinaai/jina-reranker-v1-tiny-en": {
+        "recall@3": 0.5182,
+        "hit@3": 0.875,
+        "mrr@10": 0.8291,
+        "ndcg@10": 0.6872,
+        "latency_p50_ms": 255.82
+      },
+      "BAAI/bge-reranker-base": {
+        "recall@3": 0.5677,
+        "hit@3": 0.9062,
+        "mrr@10": 0.8503,
+        "ndcg@10": 0.7082,
+        "latency_p50_ms": 2099.73
+      }
+    },
+    "rerank_depth": {
+      "10": {
+        "recall@3": 0.5677,
+        "hit@3": 0.9219,
+        "mrr@10": 0.8302,
+        "ndcg@10": 0.6982,
+        "latency_p50_ms": 155.94
+      },
+      "20": {
+        "recall@3": 0.5495,
+        "hit@3": 0.9219,
+        "mrr@10": 0.8275,
+        "ndcg@10": 0.7067,
+        "latency_p50_ms": 277.61
+      },
+      "50": {
+        "recall@3": 0.5495,
+        "hit@3": 0.9062,
+        "mrr@10": 0.824,
+        "ndcg@10": 0.713,
+        "latency_p50_ms": 724.94
+      }
+    },
+    "rerank_candidate_source": {
+      "BM25 top-20 -> rerank": {
+        "recall@3": 0.5521,
+        "hit@3": 0.9062,
+        "mrr@10": 0.8198,
+        "ndcg@10": 0.6996,
+        "latency_p50_ms": 294.33
+      },
+      "dense top-20 -> rerank": {
+        "recall@3": 0.5495,
+        "hit@3": 0.9062,
+        "mrr@10": 0.8286,
+        "ndcg@10": 0.6946,
+        "latency_p50_ms": 275.67
+      },
+      "hybrid (RRF) top-20 -> rerank": {
+        "recall@3": 0.5495,
+        "hit@3": 0.9219,
+        "mrr@10": 0.8275,
+        "ndcg@10": 0.7067,
+        "latency_p50_ms": 288.6
+      }
+    },
+    "fusion_end_to_end": {
+      "dev": {
+        "rrf": {
+          "full": 1.0,
+          "single_log": 0.9524,
+          "metrics_only": 0.9286
+        },
+        "minmax": {
+          "full": 1.0,
+          "single_log": 0.881,
+          "metrics_only": 0.9762
+        }
+      },
+      "test": {
+        "rrf": {
+          "full": 1.0,
+          "single_log": 0.9714,
+          "metrics_only": 0.9571
+        },
+        "minmax": {
+          "full": 1.0,
+          "single_log": 0.9714,
+          "metrics_only": 1.0
+        }
+      }
+    }
+  }
+}

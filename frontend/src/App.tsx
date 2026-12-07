@@ -10,6 +10,7 @@ import { ModelIntelligencePage } from './pages/ModelIntelligencePage';
 import { EvaluationPage } from './pages/EvaluationPage';
 import { FaultLabPage } from './pages/FaultLabPage';
 import { SettingsPage } from './pages/SettingsPage';
+import { KnowledgePage } from './pages/KnowledgePage';
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -32,6 +33,7 @@ export const App: React.FC = () => {
             <Route path="services" element={<ServiceMapPage />} />
             <Route path="models" element={<ModelIntelligencePage />} />
             <Route path="evaluations" element={<EvaluationPage />} />
+            <Route path="knowledge" element={<KnowledgePage />} />
             <Route path="fault-lab" element={<FaultLabPage />} />
             <Route path="settings" element={<SettingsPage />} />
             <Route path="*" element={<Navigate to="/" replace />} />

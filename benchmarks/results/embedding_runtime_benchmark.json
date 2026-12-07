@@ -1,0 +1,84 @@
+{
+  "model": "BAAI/bge-small-en-v1.5",
+  "runs": {
+    "torch": {
+      "backend": "torch",
+      "interpreter_rss_mib": 28.3,
+      "load_seconds": 5.82,
+      "rss_after_load_mib": 572.7,
+      "peak_rss_mib": 767.1,
+      "corpus_embed_seconds": 11.12,
+      "corpus_chunks": 244,
+      "query_latency_ms_p50": 39.29,
+      "query_latency_ms_p95": 782.01,
+      "dense_retrieval": {
+        "recall@3": 0.4557,
+        "hit@3": 0.875,
+        "mrr@10": 0.7638
+      },
+      "cosine_vs_torch": {
+        "docs_mean": 1.0,
+        "docs_min": 1.0,
+        "queries_mean": 1.0,
+        "queries_min": 1.0
+      },
+      "top10_overlap_vs_torch": 1.0
+    },
+    "onnx-fp32": {
+      "backend": "onnx-fp32",
+      "interpreter_rss_mib": 28.3,
+      "load_seconds": 0.72,
+      "rss_after_load_mib": 298.5,
+      "peak_rss_mib": 407.3,
+      "corpus_embed_seconds": 5.25,
+      "corpus_chunks": 244,
+      "query_latency_ms_p50": 10.24,
+      "query_latency_ms_p95": 14.26,
+      "dense_retrieval": {
+        "recall@3": 0.4557,
+        "hit@3": 0.875,
+        "mrr@10": 0.7638
+      },
+      "cosine_vs_torch": {
+        "docs_mean": 1.0,
+        "docs_min": 1.0,
+        "queries_mean": 1.0,
+        "queries_min": 1.0
+      },
+      "top10_overlap_vs_torch": 1.0
+    },
+    "onnx-q": {
+      "backend": "onnx-q",
+      "interpreter_rss_mib": 28.3,
+      "load_seconds": 0.61,
+      "rss_after_load_mib": 266.7,
+      "peak_rss_mib": 370.6,
+      "corpus_embed_seconds": 5.85,
+      "corpus_chunks": 244,
+      "query_latency_ms_p50": 10.41,
+      "query_latency_ms_p95": 14.87,
+      "dense_retrieval": {
+        "recall@3": 0.4557,
+        "hit@3": 0.875,
+        "mrr@10": 0.7638
+      },
+      "cosine_vs_torch": {
+        "docs_mean": 0.999999,
+        "docs_min": 0.999997,
+        "queries_mean": 0.999999,
+        "queries_min": 0.999997
+      },
+      "top10_overlap_vs_torch": 1.0
+    }
+  },
+  "installed_package_mib": {
+    "torch": 769.7,
+    "sentence_transformers": 5.2,
+    "transformers": 107.4,
+    "onnxruntime": 76.2,
+    "fastembed": 0.9,
+    "tokenizers": 11.1
+  },
+  "python": "/tmp/claude-1000/s/750074826387/scratchpad/torchenv/bin/python",
+  "generated_at": "2026-12-07 16:43 UTC"
+}

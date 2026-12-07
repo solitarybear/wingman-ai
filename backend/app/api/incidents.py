@@ -297,7 +297,8 @@ async def investigate_incident(
     )
 
     # Run LangGraph State Machine
-    final_state = investigation_graph.invoke(initial_state)
+    # The graph does blocking I/O and ONNX inference; keep it off the event loop.
+    final_state = await asyncio.to_thread(investigation_graph.invoke, initial_state)
 
     # Convert generated hypotheses to dicts
     hyps_data = [h.model_dump() for h in final_state.get("hypotheses", [])]
@@ -340,6 +341,7 @@ async def investigate_incident(
     incident["remediation_proposal"] = final_state.get("remediation_proposal")
     incident["status"] = "IDENTIFIED"
     incident["summary"] = final_state.get("investigation_summary")
+    incident["retrieval"] = final_state.get("retrieval") or {}
 
     top_h = hyps_data[0] if hyps_data else None
     incident["timeline"].append({

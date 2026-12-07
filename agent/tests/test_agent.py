@@ -64,3 +64,49 @@ def test_langgraph_workflow_execution():
     assert len(top_hyp.supporting_evidence_ids) > 0
     assert final_state["remediation_proposal"] is not None
     assert final_state["safety_check_passed"] is True
+
+
+def test_graph_uses_evidence_query_and_records_retrieval():
+    state = InvestigationStateDict(
+        incident_id="inc-test-rag",
+        title="RAG wiring",
+        primary_service_id="order-service",
+        severity="P1_CRITICAL",
+        detected_at="2026-12-07T09:00:00Z",
+        predicted_category="DB_POOL_EXHAUSTION",
+        ml_confidence=0.95,
+    )
+    final_state = investigation_graph.invoke(state)
+    retrieval = final_state["retrieval"]
+    assert "query" in retrieval and "diagnosis" in retrieval
+    # The query must come from evidence, never from the classifier label.
+    assert "DB_POOL_EXHAUSTION" not in retrieval["query"]
+    assert final_state["retrieved_runbooks"], "retrieved chunks are attached to the state"
+
+
+def test_low_confidence_classifier_defers_to_retrieval(monkeypatch):
+    import agent.graph.investigation_graph as g
+
+    def fake_retrieval(service_id, logs, metrics):
+        hit = {"chunk_id": "RB-API-001#symptoms", "doc_type": "runbook", "fault_type": "downstream_latency",
+               "title": "Downstream API Latency and Timeouts", "content": "...", "rank": 1}
+        return {"query": "payment-service: p95 latency 3800ms", "hits": [hit], "mode_used": "hybrid",
+                "mode_requested": "hybrid", "latency_ms": 1.0,
+                "diagnosis": {"fault_type": "downstream_latency", "confidence": 0.9, "votes": {}}}
+
+    monkeypatch.setattr(g, "retrieve_knowledge", fake_retrieval)
+    state = InvestigationStateDict(
+        incident_id="inc-test-lowconf", title="t", primary_service_id="payment-service",
+        severity="P2_HIGH", detected_at="2026-12-07T09:00:00Z",
+        predicted_category="UNKNOWN", ml_confidence=0.2,
+    )
+    final_state = g.investigation_graph.invoke(state)
+    top = final_state["hypotheses"][0]
+    assert "latency" in top.root_cause.lower()
+    assert "RB-API-001#symptoms" in top.explanation
+    assert "knowledge retrieval" in final_state["investigation_summary"]
+    # Retrieval-only diagnosis: not reported as agreement, confidence capped,
+    # and the action matches the runbook (throttle, not restart, for downstream latency).
+    assert "agree" not in final_state["investigation_summary"]
+    assert top.confidence_score <= 0.9
+    assert final_state["remediation_proposal"]["action_type"] == "THROTTLE_TRAFFIC"

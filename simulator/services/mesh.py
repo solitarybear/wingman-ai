@@ -6,6 +6,7 @@ from datetime import datetime, timezone
 from typing import Dict, Any, Optional
 
 from simulator.faults.fault_engine import fault_engine
+from simulator.faults.log_catalog import sample_fault_log, sample_noise_log
 from simulator.telemetry.buffer import (
     telemetry_buffer,
     ServiceMetricPoint,
@@ -110,6 +111,42 @@ class ServiceMesh:
         else:
             await self._flow_user(trace_id, root_span_id, start_time)
 
+        self._emit_side_logs(req_type, trace_id)
+
+    # Faults whose request flows only add latency (no exception) still leave traces in
+    # logs: throttling warnings, consumer lag, client read timeouts, and so on.
+    _LATENCY_ONLY_FAULTS = {"cpu_saturation", "downstream_latency", "queue_backlog"}
+    _REQUEST_SERVICES = {
+        "checkout": ("api-gateway", "checkout-service", "payment-service", "order-service"),
+        "product_catalog": ("api-gateway", "product-service"),
+        "user_auth": ("api-gateway", "user-service"),
+    }
+
+    def _emit_side_logs(self, req_type: str, trace_id: str):
+        touched = self._REQUEST_SERVICES.get(req_type, ())
+        for fault in fault_engine.get_active_faults():
+            if fault.fault_type not in self._LATENCY_ONLY_FAULTS or fault.target_service_id not in touched:
+                continue
+            if random.random() < 0.6 * fault.intensity:
+                level, err_type, msg = sample_fault_log(fault.fault_type)
+                self._record_log(fault.target_service_id, level, msg, trace_id, err_type)
+        # Low-rate benign noise, present with or without incidents.
+        if touched and random.random() < 0.03:
+            level, err_type, msg = sample_noise_log()
+            self._record_log(random.choice(touched), level, msg, trace_id, err_type)
+
+    def _record_log(self, service_id: str, level: str, message: str, trace_id: str, error_type: str):
+        telemetry_buffer.record_log(LogRecord(
+            id=f"log-{uuid.uuid4().hex[:8]}",
+            timestamp=datetime.now(timezone.utc).isoformat(),
+            epoch=time.time(),
+            service_id=service_id,
+            level=level,
+            message=message,
+            trace_id=trace_id,
+            error_type=error_type,
+        ))
+
     # --------------------------------------------------------------------------
     # Request Flows
     # --------------------------------------------------------------------------
@@ -150,7 +187,7 @@ class ServiceMesh:
                 if random.random() < payment_fault.intensity:
                     payment_status = "ERROR"
                     payment_http = 503
-                    payment_err = "PaymentGatewayUnavailableException: 3rd-party acquirer connection refused"
+                    _, payment_err_type, payment_err = sample_fault_log("downstream_failure")
 
         telemetry_buffer.record_span(SpanRecord(
             trace_id=trace_id,
@@ -175,7 +212,7 @@ class ServiceMesh:
                 message=payment_err,
                 trace_id=trace_id,
                 span_id=payment_span_id,
-                error_type="PaymentGatewayUnavailableException",
+                error_type=payment_err_type,
             ))
 
         # 3. Checkout -> Order Service -> DB
@@ -192,7 +229,7 @@ class ServiceMesh:
                     order_status = "ERROR"
                     order_http = 500
                     order_delay += 2500.0
-                    order_err = "ConnectionPoolTimeoutError: Timeout acquiring PostgreSQL connection after 2500ms (pool exhausted: 100/100 active)"
+                    _, order_err_type, order_err = sample_fault_log("db_pool_exhaustion")
             elif order_fault.fault_type == "queue_backlog":
                 order_delay += 800.0 * order_fault.intensity
 
@@ -219,7 +256,7 @@ class ServiceMesh:
                 message=order_err,
                 trace_id=trace_id,
                 span_id=order_span_id,
-                error_type="ConnectionPoolTimeoutError",
+                error_type=order_err_type,
                 details={"active_connections": 100, "max_connections": 100, "wait_queue": 42}
             ))
 
@@ -284,7 +321,7 @@ class ServiceMesh:
             if random.random() < 0.4 * prod_fault.intensity:
                 prod_status = "ERROR"
                 prod_http = 500
-                prod_err = "OutOfMemoryError: Java heap space exceeded in cache indexer"
+                _, prod_err_type, prod_err = sample_fault_log("memory_pressure")
 
         telemetry_buffer.record_span(SpanRecord(
             trace_id=trace_id,
@@ -309,7 +346,7 @@ class ServiceMesh:
                 message=prod_err,
                 trace_id=trace_id,
                 span_id=prod_span_id,
-                error_type="OutOfMemoryError",
+                error_type=prod_err_type,
             ))
 
         # Root gateway span
@@ -338,7 +375,7 @@ class ServiceMesh:
             if random.random() < user_fault.intensity:
                 user_status = "ERROR"
                 user_http = 500
-                user_err = "KeyError: 'JWT_SECRET_KEY' configuration missing in release v2.4.1"
+                _, user_err_type, user_err = sample_fault_log("bad_deployment")
 
         telemetry_buffer.record_span(SpanRecord(
             trace_id=trace_id,
@@ -363,7 +400,7 @@ class ServiceMesh:
                 message=user_err,
                 trace_id=trace_id,
                 span_id=user_span_id,
-                error_type="KeyError",
+                error_type=user_err_type,
             ))
 
         telemetry_buffer.record_span(SpanRecord(

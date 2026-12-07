@@ -60,5 +60,20 @@ def get_incident_history(service_id: str, limit: int = 5) -> Dict[str, Any]:
     return diagnostic_tools.get_incident_history(service_id=service_id, limit=limit)
 
 
+@mcp_server.tool()
+def search_knowledge_base(query: str, mode: str = "hybrid_rerank", top_k: int = 5) -> Dict[str, Any]:
+    """Hybrid search over runbooks, past postmortems and error-code references.
+
+    Pass a raw log line, a metric description or a symptom. Modes: bm25, dense,
+    hybrid (reciprocal rank fusion) or hybrid_rerank (fusion + cross-encoder).
+    Each hit carries a citation, its fault family and per-retriever ranks.
+    """
+    from agent.retrieval.service import get_knowledge_retriever, infer_fault_from_hits
+
+    res = get_knowledge_retriever().search(query, mode=mode, top_k=max(1, min(int(top_k), 20)))
+    res["diagnosis"] = infer_fault_from_hits(res["hits"], k=len(res["hits"]))
+    return res
+
+
 if __name__ == "__main__":
     asyncio.run(mcp_server.run_stdio_async())

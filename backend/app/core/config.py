@@ -40,10 +40,15 @@ class Settings(BaseSettings):
     TEMPO_URL: str = "http://localhost:3200"
     OTEL_EXPORTER_OTLP_ENDPOINT: str = "http://localhost:4317"
 
-    # Vector DB / Embeddings
-    QDRANT_HOST: str = "localhost"
-    QDRANT_PORT: int = 6333
-    QDRANT_STORAGE_PATH: str = "./qdrant_storage"
+    # Knowledge retrieval (hybrid RAG): BM25 + dense (ONNX) fused with RRF, then cross-encoder rerank
+    RETRIEVAL_EMBEDDING_BACKEND: str = "fastembed"  # fastembed (ONNX) | hashing (tests/offline only)
+    RETRIEVAL_EMBEDDING_MODEL: str = "BAAI/bge-small-en-v1.5"
+    RETRIEVAL_QUERY_INSTRUCTION: bool = True  # prepend the BGE query instruction to queries
+    RETRIEVAL_RERANK_MODEL: str = "Xenova/ms-marco-MiniLM-L-6-v2"  # empty string disables reranking
+    RETRIEVAL_VECTOR_STORE: str = "auto"  # auto (pgvector when DATABASE_URL is Postgres) | pgvector | memory
+    RETRIEVAL_DEFAULT_MODE: str = "hybrid"  # bm25 | dense | hybrid | hybrid_rerank (hybrid wins end-to-end; see docs/RETRIEVAL_EVALUATION.md)
+    RETRIEVAL_CACHE_DIR: str = "./data/kb_index"  # embedding cache for the in-memory store
+    RETRIEVAL_WARMUP_ON_STARTUP: bool = True
 
     # MLflow
     MLFLOW_TRACKING_URI: str = "./mlruns"

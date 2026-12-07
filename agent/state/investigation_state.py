@@ -63,6 +63,9 @@ class InvestigationStateDict(BaseModel):
     traces_evidence: List[Dict[str, Any]] = []
     deployments_evidence: List[Dict[str, Any]] = []
     retrieved_runbooks: List[Dict[str, Any]] = []
+    # Hybrid RAG: evidence-derived query, retrieval mode actually used, and the
+    # retrieval-grounded fault vote (independent of the ML classifier).
+    retrieval: Dict[str, Any] = {}
     evidence_ids: List[str] = []
     prefetched_diagnostics: Optional[Dict[str, Any]] = None
 

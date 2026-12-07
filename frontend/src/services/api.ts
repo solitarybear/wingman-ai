@@ -68,6 +68,12 @@ export const api = {
   runEvaluation: (casesCount: number = 24) =>
     fetchApi<any>('/evaluations/run', { method: 'POST', body: JSON.stringify({ cases_count: casesCount }) }),
 
+  // Knowledge Retrieval (hybrid RAG)
+  getRetrievalStatus: () => fetchApi<any>('/retrieval/status'),
+  searchKnowledge: (query: string, mode: string, topK: number = 5) =>
+    fetchApi<any>('/retrieval/search', { method: 'POST', body: JSON.stringify({ query, mode, top_k: topK }) }),
+  getRetrievalEvaluation: () => fetchApi<any>('/retrieval/evaluation'),
+
   // Settings & System Configuration
   getSettings: () => fetchApi<any>('/settings/integrations'),
   testGemini: () => fetchApi<any>('/settings/test-gemini', { method: 'POST' }),

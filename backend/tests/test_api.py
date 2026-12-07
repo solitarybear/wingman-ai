@@ -65,3 +65,26 @@ async def test_fault_injection_lifecycle():
         # 3. Stop fault
         stop_res = await ac.post(f"/api/faults/{fault_id}/stop")
         assert stop_res.status_code == 200
+
+
+@pytest.mark.asyncio
+async def test_retrieval_status_and_search():
+    async with AsyncClient(transport=ASGITransport(app=app), base_url="http://test") as ac:
+        status = await ac.get("/api/retrieval/status")
+        assert status.status_code == 200
+        st = status.json()["data"]
+        assert st["corpus"]["documents"] >= 40
+        assert "bm25" in st["available_modes"]
+
+        res = await ac.post("/api/retrieval/search", json={"query": "FATAL: sorry, too many clients already", "mode": "bm25", "top_k": 3})
+        assert res.status_code == 200
+        data = res.json()["data"]
+        assert data["mode_used"] == "bm25"
+        assert any(h["doc_id"] == "EC-PG-53300" for h in data["hits"])
+        assert "diagnosis" in data
+
+        bad = await ac.post("/api/retrieval/search", json={"query": "x", "mode": "magic"})
+        assert bad.status_code == 422
+
+        chunk = await ac.get("/api/retrieval/chunks/RB-DB-001#symptoms".replace("#", "%23"))
+        assert chunk.status_code == 200 and chunk.json()["data"]["doc_id"] == "RB-DB-001"

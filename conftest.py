@@ -3,6 +3,14 @@ import sys
 
 # Ensure test environment settings
 os.environ.setdefault("ENVIRONMENT", "test")
+
+# Unit tests must not download ONNX models: use the deterministic hashing embedder,
+# no reranker, and in-memory vectors. Real-model quality is measured by
+# benchmarks/benchmark_retrieval.py (and the retrieval-eval CI job), not by unit tests.
+os.environ.setdefault("RETRIEVAL_EMBEDDING_BACKEND", "hashing")
+os.environ.setdefault("RETRIEVAL_RERANK_MODEL", "")
+os.environ.setdefault("RETRIEVAL_VECTOR_STORE", "memory")
+os.environ.setdefault("RETRIEVAL_WARMUP_ON_STARTUP", "false")
 if "ADMIN_API_KEY" not in os.environ or os.environ.get("ADMIN_API_KEY") == "your_admin_secret_key_here":
     os.environ["ADMIN_API_KEY"] = ""
 

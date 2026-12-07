@@ -292,13 +292,37 @@ export const InvestigationPage: React.FC = () => {
                         : 'text-text-muted hover:text-text-secondary'
                     }`}
                   >
-                    Runbook RAG
+                    Knowledge RAG
                   </button>
                 </div>
               </div>
 
               <div className="p-4 space-y-3">
-                {(incident.evidence || []).map((ev: any) => (
+                {activeEvidenceTab === 'RUNBOOKS' && incident.retrieval?.query && (
+                  <div className="p-3 bg-bg-app border border-border-subtle rounded-sm text-[11px] font-mono space-y-1.5">
+                    <div className="text-[10px] uppercase text-text-muted">Agent retrieval query (built from logs + metrics, not the classifier label)</div>
+                    <div className="text-text-secondary break-words">{incident.retrieval.query}</div>
+                    <div className="flex flex-wrap gap-x-4 text-[10px] text-text-muted">
+                      <span>mode: <span className="text-text-secondary">{incident.retrieval.mode_used}</span></span>
+                      <span>latency: {incident.retrieval.latency_ms} ms</span>
+                      {incident.retrieval.diagnosis?.fault_type && (
+                        <span>
+                          retrieval vote: <span className="text-text-secondary">{incident.retrieval.diagnosis.fault_type}</span>{' '}
+                          ({Math.round((incident.retrieval.diagnosis.confidence || 0) * 100)}%)
+                        </span>
+                      )}
+                    </div>
+                  </div>
+                )}
+                {(incident.evidence || [])
+                  .filter((ev: any) =>
+                    activeEvidenceTab === 'METRICS'
+                      ? ev.evidence_type === 'METRIC_SPIKE'
+                      : activeEvidenceTab === 'LOGS'
+                        ? ev.evidence_type === 'LOG_ERROR'
+                        : ev.evidence_type === 'RUNBOOK_MATCH',
+                  )
+                  .map((ev: any) => (
                   <div key={ev.id} className="p-3 bg-bg-raised border border-border-subtle rounded-sm text-xs space-y-1.5 font-mono">
                     <div className="flex items-center justify-between text-[11px]">
                       <div className="flex items-center gap-2">

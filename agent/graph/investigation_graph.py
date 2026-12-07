@@ -9,9 +9,44 @@ from langgraph.graph import StateGraph, END
 from agent.state.investigation_state import InvestigationStateDict, HypothesisItem, HypothesisListResponse
 from agent.tools.diagnostic_tools import diagnostic_tools
 from agent.tools.gemini_service import gemini_service
-from agent.retrieval.runbook_rag import runbook_rag
+from agent.retrieval.query_builder import build_evidence_query
+from agent.retrieval.service import default_mode, get_knowledge_retriever, infer_fault_from_hits
+from simulator.services.mesh import ServiceMesh
 
 logger = logging.getLogger("wingman.investigation")
+
+# Knowledge-base fault families -> ML classifier categories (the classifier merges
+# slow and failing downstreams into one class; retrieval can tell them apart).
+FAULT_TO_CATEGORY = {
+    "db_pool_exhaustion": "DB_POOL_EXHAUSTION",
+    "cpu_saturation": "CPU_SATURATION",
+    "memory_pressure": "MEMORY_PRESSURE",
+    "downstream_latency": "DOWNSTREAM_API_FAILURE",
+    "downstream_failure": "DOWNSTREAM_API_FAILURE",
+    "queue_backlog": "QUEUE_BACKLOG",
+    "bad_deployment": "DEPLOYMENT_REGRESSION",
+}
+CLASSIFIER_TRUST_THRESHOLD = 0.6
+RETRIEVAL_TOP_K = 5
+
+
+def retrieve_knowledge(service_id: str, logs: List[Dict[str, Any]], latest_metrics: Dict[str, Any]) -> Dict[str, Any]:
+    """Build the evidence query, run hybrid retrieval, and vote a retrieval-grounded diagnosis."""
+    evidence = build_evidence_query(
+        service_id, logs, latest_metrics, ServiceMesh.SERVICE_BASELINES.get(service_id, {})
+    )
+    retriever = get_knowledge_retriever()
+    res = retriever.search(evidence.text, mode=default_mode(), top_k=RETRIEVAL_TOP_K)
+    diagnosis = infer_fault_from_hits(res["hits"], k=RETRIEVAL_TOP_K)
+    return {
+        "query": evidence.text,
+        "evidence": evidence.to_dict(),
+        "mode_requested": res["mode_requested"],
+        "mode_used": res["mode_used"],
+        "latency_ms": res["latency_ms"],
+        "hits": res["hits"],
+        "diagnosis": diagnosis,
+    }
 
 
 # ==============================================================================
@@ -51,19 +86,29 @@ def node_investigation_planner(state: InvestigationStateDict) -> Dict[str, Any]:
     svc = state.primary_service_id
     cat = state.predicted_category
 
-    # Optimization: Concurrent dispatch across all 5 diagnostic observability subsystems
+    # Concurrent dispatch across the observability subsystems. Knowledge retrieval
+    # depends on logs + metrics (the query is built from them, not from the
+    # classifier label), so it starts as soon as those two complete.
     f_metrics = _diag_executor.submit(diagnostic_tools.get_service_metrics, svc, 20)
-    f_logs = _diag_executor.submit(diagnostic_tools.search_logs, svc, "ERROR", None, 15)
+    f_logs = _diag_executor.submit(diagnostic_tools.search_logs, svc, None, None, 60)
     f_traces = _diag_executor.submit(diagnostic_tools.get_recent_traces, svc, None, 5)
     f_deploys = _diag_executor.submit(diagnostic_tools.get_recent_deployments, svc)
-    f_runbooks = _diag_executor.submit(runbook_rag.retrieve, f"{cat} {svc}", svc, 2)
 
+    metrics = f_metrics.result()
+    all_logs = f_logs.result()
+    try:
+        retrieval = retrieve_knowledge(svc, all_logs.get("logs", []), metrics.get("latest_summary", {}))
+    except Exception as exc:  # retrieval must never break the investigation
+        logger.warning(f"Knowledge retrieval failed: {exc}")
+        retrieval = {"query": "", "hits": [], "diagnosis": {"fault_type": None, "confidence": 0.0, "votes": {}}, "error": str(exc)}
+
+    error_logs = {**all_logs, "logs": [l for l in all_logs.get("logs", []) if l.get("level") == "ERROR"][:15]}
     prefetched = {
-        "metrics": f_metrics.result(),
-        "logs": f_logs.result(),
+        "metrics": metrics,
+        "logs": error_logs,
         "traces": f_traces.result(),
         "deploys": f_deploys.result(),
-        "runbooks": f_runbooks.result(),
+        "retrieval": retrieval,
     }
     return {
         "current_node": "INVESTIGATION_PLANNER",
@@ -158,11 +203,15 @@ def node_deployment_investigation(state: InvestigationStateDict) -> Dict[str, An
 def node_runbook_retrieval(state: InvestigationStateDict) -> Dict[str, Any]:
     """Node 9: Runbook Retrieval — Performs hybrid RAG retrieval for operational runbooks."""
     prefetched = state.prefetched_diagnostics or {}
-    query = f"{state.predicted_category} {state.primary_service_id}"
-    matched_runbooks = prefetched.get("runbooks") or runbook_rag.retrieve(query=query, service_id=state.primary_service_id, top_k=2)
+    retrieval = prefetched.get("retrieval")
+    if retrieval is None:
+        metrics = diagnostic_tools.get_service_metrics(state.primary_service_id, limit=20)
+        logs = diagnostic_tools.search_logs(service_id=state.primary_service_id, limit=60)
+        retrieval = retrieve_knowledge(state.primary_service_id, logs.get("logs", []), metrics.get("latest_summary", {}))
     evidence_id = f"ev-rb-{uuid.uuid4().hex[:6]}"
     return {
-        "retrieved_runbooks": matched_runbooks,
+        "retrieved_runbooks": retrieval.get("hits", []),
+        "retrieval": {k: v for k, v in retrieval.items() if k != "hits"},
         "evidence_ids": state.evidence_ids + [evidence_id],
         "current_node": "RUNBOOK_RETRIEVAL",
     }
@@ -188,11 +237,16 @@ DIAGNOSTIC EVIDENCE COLLECTED:
 - Evidence IDs: {state.evidence_ids}
 - Recent Error Logs: {json.dumps(state.logs_evidence[:3] if state.logs_evidence else [], default=str)}
 - Recent Deployments: {json.dumps(state.deployments_evidence, default=str)}
-- Retrieved Runbook Citations: {json.dumps([rb.get('citation') for rb in state.retrieved_runbooks], default=str)}
+- Knowledge-base retrieval query (built from logs + metrics): {state.retrieval.get('query', '')}
+- Retrieval-grounded fault vote (independent of the classifier): {json.dumps(state.retrieval.get('diagnosis', {}), default=str)}
+
+RETRIEVED KNOWLEDGE-BASE PASSAGES (runbooks, past postmortems, error-code references):
+{chr(10).join(f"[{rb.get('chunk_id')}] ({rb.get('doc_type')}, fault: {rb.get('fault_type')}) {rb.get('content', '')[:700]}" for rb in state.retrieved_runbooks[:4])}
 
 INSTRUCTIONS:
 1. Provide up to 3 ranked hypotheses explaining the root cause.
 2. Every hypothesis MUST cite at least one verified evidence ID from the provided list {state.evidence_ids}.
+   When a retrieved passage supports the hypothesis, mention its [chunk id] in the explanation.
 3. DO NOT hallucinate nonexistent trace IDs or error messages.
 4. Recommend a safe, predefined remediation action (e.g., RESTART_SERVICE, RESET_CONNECTION_POOL, ROLLBACK_DEPLOYMENT, THROTTLE_TRAFFIC, DRAIN_QUEUE).
 
@@ -229,9 +283,18 @@ FORMAT YOUR JSON RESPONSE EXACTLY AS:
 
     # Fallback to deterministic evidence-grounded hypothesis if Gemini call did not return hypotheses
     if not hypotheses:
-        category = state.predicted_category
         primary = state.primary_service_id
         ev_ids = state.evidence_ids[:2]
+        diag = state.retrieval.get("diagnosis", {}) if state.retrieval else {}
+        rag_fault = diag.get("fault_type")
+        rag_category = FAULT_TO_CATEGORY.get(rag_fault or "")
+        category = state.predicted_category
+        classifier_trusted = category not in ("UNKNOWN", "NORMAL") and state.ml_confidence >= CLASSIFIER_TRUST_THRESHOLD
+        # Agreement is only meaningful when the classifier made a trusted call of its own.
+        agreement = (rag_category == category) if (rag_category and classifier_trusted) else None
+        if not classifier_trusted and rag_category:
+            logger.info(f"Classifier not trusted ({category}, {state.ml_confidence}); using retrieval diagnosis {rag_fault}")
+            category = rag_category
 
         if category == "DB_POOL_EXHAUSTION":
             root_cause = f"PostgreSQL database connection pool exhaustion on {primary}"
@@ -241,18 +304,41 @@ FORMAT YOUR JSON RESPONSE EXACTLY AS:
             root_cause = f"Compute resource exhaustion on {primary}"
             explanation = "CPU utilization exceeded 95% threshold causing severe latency degradation."
             remediation = f"Execute graceful container restart on {primary}."
+        elif category == "DOWNSTREAM_API_FAILURE" and rag_fault == "downstream_latency":
+            root_cause = f"3rd-party payment gateway latency downstream of {primary}"
+            explanation = "Outbound calls to the acquirer are slow (multi-second responses and client timeouts) while local resources are healthy."
+            remediation = "Shorten the outbound timeout, tighten the circuit breaker and route to the secondary acquirer; restarting will not help."
         elif category == "DOWNSTREAM_API_FAILURE":
             root_cause = f"3rd-party payment gateway outage downstream of {primary}"
             explanation = "Upstream banking partner returned persistent HTTP 503 errors and connection timeouts."
-            remediation = f"Enable payment fallback circuit-breaker and restart {primary}."
+            remediation = "Open the payment circuit breaker, fail over to the secondary acquirer and throttle non-critical traffic; restarting will not help."
         elif category == "DEPLOYMENT_REGRESSION":
             root_cause = f"Configuration regression in recent deployment on {primary}"
             explanation = "Recent deployment missing required environment configuration causing fatal runtime errors."
             remediation = f"Execute immediate deployment rollback on {primary}."
+        elif category == "MEMORY_PRESSURE":
+            root_cause = f"Heap memory pressure / probable leak on {primary}"
+            explanation = "Memory utilisation is climbing toward the container limit with GC pauses inflating latency."
+            remediation = f"Rolling restart of {primary} to reclaim memory, then capture a heap profile to find the leak."
+        elif category == "QUEUE_BACKLOG":
+            root_cause = f"Message queue backlog / consumer starvation on {primary}"
+            explanation = "Queue depth is growing far above baseline because consumers cannot keep up with producers."
+            remediation = f"Drain or shed the backlog and scale consumers for {primary}; throttle producers if depth keeps rising."
         else:
             root_cause = f"Telemetry anomaly detected on {primary}"
             explanation = f"Isolation Forest identified significant deviation from service baseline."
             remediation = f"Restart {primary} and verify telemetry recovery."
+
+        top_hit = state.retrieved_runbooks[0] if state.retrieved_runbooks else None
+        if top_hit and FAULT_TO_CATEGORY.get(top_hit.get("fault_type", "")) == category:
+            explanation += f" Consistent with [{top_hit['chunk_id']}] {top_hit.get('title', '')}."
+        if classifier_trusted:
+            confidence = max(0.85, state.ml_confidence)
+            if agreement is False:
+                confidence = min(confidence, 0.75)
+        else:
+            # Retrieval-only diagnosis: the vote share is evidence, not certainty.
+            confidence = min(0.9, max(0.5, 0.9 * float(diag.get("confidence", 0.0))))
 
         hypotheses = [
             HypothesisItem(
@@ -260,13 +346,38 @@ FORMAT YOUR JSON RESPONSE EXACTLY AS:
                 rank=1,
                 root_cause=root_cause,
                 explanation=explanation,
-                confidence_score=round(max(0.85, state.ml_confidence), 2),
+                confidence_score=round(confidence, 2),
                 supporting_evidence_ids=ev_ids,
                 affected_services=state.affected_service_ids or [primary],
                 recommended_remediation=remediation,
             )
         ]
-        summary = f"Automated root-cause analysis verified {category} on {primary} with high confidence."
+        # Classifier and retrieval disagree: keep the retrieval reading as a ranked alternative.
+        if agreement is False and rag_fault:
+            alt_hit = next((h for h in state.retrieved_runbooks if h.get("fault_type") == rag_fault), None)
+            alt_expl = "Retrieved knowledge matches this pattern" + (
+                f": [{alt_hit['chunk_id']}] {alt_hit.get('title', '')}." if alt_hit else ".")
+            hypotheses.append(
+                HypothesisItem(
+                    id=f"hyp-{uuid.uuid4().hex[:6]}",
+                    rank=2,
+                    root_cause=f"{rag_fault.replace('_', ' ').title()} on {primary} (knowledge-base match)",
+                    explanation=alt_expl,
+                    confidence_score=round(min(0.7, max(0.3, float(diag.get("confidence", 0.0)))), 2),
+                    supporting_evidence_ids=ev_ids,
+                    affected_services=state.affected_service_ids or [primary],
+                    recommended_remediation="Follow the cited runbook's diagnosis steps before acting.",
+                )
+            )
+        if agreement:
+            source = "classifier and knowledge retrieval agree"
+        elif agreement is False and classifier_trusted:
+            source = "classifier; knowledge retrieval suggests an alternative"
+        elif not classifier_trusted and rag_category:
+            source = "knowledge retrieval (classifier below confidence threshold)"
+        else:
+            source = "classifier"
+        summary = f"Automated root-cause analysis identified {category} on {primary} ({source})."
 
     return {
         "hypotheses": hypotheses,
@@ -309,11 +420,18 @@ def node_hypothesis_ranking(state: InvestigationStateDict) -> Dict[str, Any]:
 def node_remediation_recommendation(state: InvestigationStateDict) -> Dict[str, Any]:
     """Node 13: Remediation Recommendation — Synthesizes safe remediation proposal."""
     top_hyp = state.hypotheses[0] if state.hypotheses else None
-    action_type = "RESTART_SERVICE"
-    if "pool" in state.predicted_category.lower():
-        action_type = "RESET_CONNECTION_POOL"
-    elif "deployment" in state.predicted_category.lower():
-        action_type = "ROLLBACK_DEPLOYMENT"
+    category = state.predicted_category
+    rag_category = FAULT_TO_CATEGORY.get((state.retrieval.get("diagnosis") or {}).get("fault_type") or "")
+    if (category in ("UNKNOWN", "NORMAL") or state.ml_confidence < CLASSIFIER_TRUST_THRESHOLD) and rag_category:
+        category = rag_category
+    # Action per category, consistent with the knowledge-base runbooks (RB-DB-001,
+    # RB-DEPLOY-001, RB-API-001 / RB-PAY-002, RB-QUEUE-001, RB-CPU-001 / RB-MEM-001).
+    action_type = {
+        "DB_POOL_EXHAUSTION": "RESET_CONNECTION_POOL",
+        "DEPLOYMENT_REGRESSION": "ROLLBACK_DEPLOYMENT",
+        "DOWNSTREAM_API_FAILURE": "THROTTLE_TRAFFIC",
+        "QUEUE_BACKLOG": "DRAIN_QUEUE",
+    }.get(category, "RESTART_SERVICE")
 
     proposal = {
         "id": f"rem-{uuid.uuid4().hex[:6]}",
