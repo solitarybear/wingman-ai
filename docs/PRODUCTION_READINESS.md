@@ -29,7 +29,7 @@ A comprehensive production-readiness audit and full-stack containerized deployme
 
 | Check # | Audit Item | Status | Evidence / Verification Output |
 | :---: | :--- | :---: | :--- |
-| **DOC-01** | Docker Daemon Connectivity | **VERIFIED** | Docker Desktop 4.55.0 (Engine v29.1.3, arm64) connected via `unix:///Users/dheerajalamuri/.docker/run/docker.sock`. 90 GiB host disk space verified. |
+| **DOC-01** | Docker Daemon Connectivity | **VERIFIED** | Docker Desktop 4.55.0 (Engine v29.1.3, arm64) connected via the local Docker socket (`unix:///var/run/docker.sock`). 90 GiB host disk space verified. |
 | **DOC-02** | Docker Compose Validation | **VERIFIED** | `docker compose config` parsed 3 core services (`postgres`, `backend`, `frontend`) and 2 observability profiles (`prometheus`, `loki`) with 0 errors. |
 | **DOC-03** | Full-Stack Container Build | **VERIFIED** | Clean `docker compose build` executed without cache errors. Images created: `wingmanai-backend:latest` and `wingmanai-frontend:latest`. |
 | **DOC-04** | Container Health Probes | **VERIFIED** | All 3 containers transitioned to `healthy` state:<br>• `wingman-postgres`: `pg_isready -U wingman -d wingman`<br>• `wingman-backend`: `curl -f http://localhost:8000/api/health/ready`<br>• `wingman-frontend`: `wget -q --spider http://127.0.0.1/` |

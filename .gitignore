@@ -67,3 +67,6 @@ coverage.xml
 *.log
 .claude/settings.local.json
 mlflow.db
+
+# Private planning notes
+FUTURE_PLANS.md

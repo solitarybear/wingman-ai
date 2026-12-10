@@ -252,7 +252,7 @@ Output:
 ```text
 ============================= test session starts ==============================
 platform darwin -- Python 3.11.14, pytest-9.2.0, pluggy-1.7.0
-rootdir: /Users/dheerajalamuri/Documents/Wingman AI
+rootdir: /path/to/wingman-ai
 configfile: pytest.ini
 plugins: langsmith-0.14.17, anyio-4.16.0, asyncio-1.4.1.post1
 collected 17 items
